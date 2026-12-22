@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-22
-Summary: Built on NeoForge 26.3 and approved by Casey; banners, listing and gallery are ready; the CurseForge project is made, the wiki is live and CI is green; sounds and first beta are left.
+Summary: Built on NeoForge 26.3 and approved by Casey; banners, listing and gallery are ready; the CurseForge project is made, the wiki is live and CI is green; sounds are in, built from Minecraft's own; the first beta is left.
 Spend: none
 
 ## Artwork
@@ -24,6 +24,7 @@ Spend: none
 - [x] Headless self test passes locally (w:2)
 - [x] Playthrough fixes: sliced food, recipes needing it, isometric block icons, food-only plates, counter tools including the mortar (w:3)
 - [x] Casey has played it and approved it (w:1)
+- [x] Sounds: our own events playing Minecraft's sounds, pitched, for hand tools, cutting and working stations (w:2)
 
 ## Branding and listing
 - [x] Banners, CurseForge description and listing kit (w:2)

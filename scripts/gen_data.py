@@ -552,6 +552,32 @@ def trades(data):
         write(data.root / "minecraft/tags/villager_trade" / f"{tag}.json", {"values": ids})
 
 
+# the mod's sound events: Minecraft's own sounds, pitched; no audio files of ours
+SOUNDS = {
+    "whisk": ("Whisk swishes", [("item.brush.brushing.generic", 1.5, 0.8), ("item.brush.brushing.generic", 1.7, 0.8)]),
+    "churn": ("Butter churns", [("item.bucket.empty", 0.7, 0.6), ("block.honey_block.slide", 0.8, 1.0)]),
+    "press": ("Cheese press creaks", [("block.barrel.close", 0.6, 0.7), ("block.honey_block.place", 0.7, 0.8)]),
+    "mortar": ("Pestle grinds", [("block.grindstone.use", 1.6, 0.4), ("block.grindstone.use", 1.8, 0.4)]),
+    "chop": ("Knife chops", [("block.pumpkin.carve", 1.4, 0.7)]),
+    "chop_board": ("Knife chops", [("block.wood.hit", 0.8, 1.0)]),
+    "cheese_cut": ("Cheese is cut", [("block.honey_block.break", 1.3, 0.8), ("block.wool.break", 1.4, 0.8)]),
+    "stove": ("Stove crackles", [("block.furnace.fire_crackle", 1.2, 0.4)]),
+    "grill": ("Grill crackles", [("block.campfire.crackle", 1.3, 0.5)]),
+    "still": ("Still bubbles", [("block.brewing_stand.brew", 0.7, 0.25)]),
+    "smoker": ("Wood smoker smolders", [("block.smoker.smoke", 0.8, 0.45)]),
+}
+
+
+def sounds(m):
+    events = {}
+    for name, (subtitle, parts) in SOUNDS.items():
+        events[name] = {"subtitle": f"subtitles.{ID}.{name}",
+                        "sounds": [{"type": "event", "name": f"minecraft:{vanilla}", "pitch": pitch, "volume": volume}
+                                   for vanilla, pitch, volume in parts]}
+        m.lang[f"subtitles.{ID}.{name}"] = subtitle
+    m.write("sounds.json", events)
+
+
 def lang(m, data):
     m.lang.update({
         f"recipe_type.{ID}.cooking": "Cooking",
@@ -581,6 +607,7 @@ def run(m):
     loot(data)
     trades(data)
     lang(m, data)
+    sounds(m)
     effect_icon(m, "slow_hunger", "items/food/sourdough.png")
     effect_icon(m, "warmth", "items/drink/hot_chocolate.png")
     m.write("foods.json", data.foods)

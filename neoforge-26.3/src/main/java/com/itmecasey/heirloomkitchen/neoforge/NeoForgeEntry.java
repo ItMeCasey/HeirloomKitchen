@@ -11,6 +11,7 @@ import net.neoforged.fml.common.Mod;
 public final class NeoForgeEntry {
     public NeoForgeEntry() {
         Settings.register();
+        KitchenSounds.register();
         Content.register();
         KitchenContent.register();
         // only by face: a lookup with no face would reach the ingredients and tools

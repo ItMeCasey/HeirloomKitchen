@@ -167,8 +167,8 @@ public final class ButcherBlock extends StationBlock implements EntityBlock {
         }
         level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, ItemStackTemplate.fromNonEmptyStack(food)),
                 pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 8, 0.18, 0.05, 0.18, 0.04);
-        level.playSound(null, pos, SoundEvents.PUMPKIN_CARVE, SoundSource.BLOCKS, 0.7F, 1.4F);
-        level.playSound(null, pos, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 1.0F, 0.8F);
+        KitchenSounds.play(level, pos, "chop");
+        KitchenSounds.play(level, pos, "chop_board");
         block.chop(mixed.isPresent() ? mixed.get().result().create() : cut.orElseThrow().result());
     }
 }

@@ -392,5 +392,16 @@
  "meal.heirloomkitchen.part.water_bucket": "Water",
  "meal.heirloomkitchen.plate": "Plate",
  "meal.heirloomkitchen.with": "%1$s with %2$s %3$s",
- "recipe_type.heirloomkitchen.cooking": "Cooking"
+ "recipe_type.heirloomkitchen.cooking": "Cooking",
+ "subtitles.heirloomkitchen.cheese_cut": "Cheese is cut",
+ "subtitles.heirloomkitchen.chop": "Knife chops",
+ "subtitles.heirloomkitchen.chop_board": "Knife chops",
+ "subtitles.heirloomkitchen.churn": "Butter churns",
+ "subtitles.heirloomkitchen.grill": "Grill crackles",
+ "subtitles.heirloomkitchen.mortar": "Pestle grinds",
+ "subtitles.heirloomkitchen.press": "Cheese press creaks",
+ "subtitles.heirloomkitchen.smoker": "Wood smoker smolders",
+ "subtitles.heirloomkitchen.still": "Still bubbles",
+ "subtitles.heirloomkitchen.stove": "Stove crackles",
+ "subtitles.heirloomkitchen.whisk": "Whisk swishes"
 }

@@ -198,7 +198,9 @@ public final class KitchenBlocks {
         void cut(BlockState state, Level level, BlockPos pos) {
             String wheel = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(this).getPath();
             popResource(level, pos, new ItemStack(Content.item(wheel.substring(0, wheel.length() - "_wheel".length()))));
-            level.playSound(null, pos, SoundEvents.PUMPKIN_CARVE, SoundSource.BLOCKS, 0.7F, 1.2F);
+            if (level instanceof ServerLevel server) {
+                KitchenSounds.play(server, pos, "cheese_cut");
+            }
             int slices = state.getValue(SLICES) + 1;
             if (slices > 3) {
                 level.removeBlock(pos, false);

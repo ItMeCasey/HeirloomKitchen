@@ -1,6 +1,11 @@
 package com.itmecasey.heirloomkitchen.neoforge.dev;
 
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.itmecasey.heirloomkitchen.ModInfo;
+import com.itmecasey.heirloomkitchen.neoforge.KitchenSounds;
+import java.nio.charset.StandardCharsets;
+import net.minecraft.resources.Identifier;
 import com.itmecasey.barelycore.api.event.BarelyCoreEvents;
 import com.itmecasey.heirloomkitchen.neoforge.ButcherSelfTest;
 import com.itmecasey.heirloomkitchen.neoforge.Content;
@@ -29,6 +34,31 @@ public final class SelfTest {
             failures++;
         }
         System.out.println("SELFTEST " + (ok ? "PASS " : "FAIL ") + name);
+    }
+
+    /** Every event is registered, has a subtitle, and names only sounds Minecraft has. */
+    private static void sounds() throws java.io.IOException {
+        JsonObject events = asset("sounds.json");
+        JsonObject lang = asset("lang/en_us.json");
+        check(KitchenSounds.ALL.size() + " sound events match sounds.json", KitchenSounds.ALL.keySet().equals(events.keySet()));
+        KitchenSounds.ALL.forEach((name, sound) -> {
+            boolean ok = BuiltInRegistries.SOUND_EVENT.containsKey(Identifier.fromNamespaceAndPath(ModInfo.ID, name))
+                    && events.has(name) && lang.has(events.getAsJsonObject(name).get("subtitle").getAsString());
+            if (ok) {
+                for (var entry : events.getAsJsonObject(name).getAsJsonArray("sounds")) {
+                    JsonObject part = entry.getAsJsonObject();
+                    ok &= part.get("type").getAsString().equals("event")
+                            && BuiltInRegistries.SOUND_EVENT.containsKey(Identifier.parse(part.get("name").getAsString()));
+                }
+            }
+            check("sound " + name + " is registered and plays Minecraft's own", ok);
+        });
+    }
+
+    private static JsonObject asset(String path) throws java.io.IOException {
+        try (var in = SelfTest.class.getResourceAsStream("/assets/" + ModInfo.ID + "/" + path)) {
+            return JsonParser.parseString(new String(in.readAllBytes(), StandardCharsets.UTF_8)).getAsJsonObject();
+        }
     }
 
     private static void run(MinecraftServer server) {
@@ -62,6 +92,7 @@ public final class SelfTest {
             ButcherSelfTest.run(level, SelfTest::check);
             KitchenSelfTest.run(level, SelfTest::check);
             MealSelfTest.run(level, SelfTest::check);
+            sounds();
         } catch (Throwable t) {
             t.printStackTrace();
             check("self test threw " + t, false);

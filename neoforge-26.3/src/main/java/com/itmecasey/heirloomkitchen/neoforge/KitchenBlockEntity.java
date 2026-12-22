@@ -16,8 +16,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
@@ -210,9 +208,7 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
         strokes++;
         lastStroke = server.getGameTime();
         String time = recipe.value().time();
-        var sound = time.equals("whisk") ? SoundEvents.BUCKET_FILL : time.equals("churn") ? SoundEvents.BUCKET_EMPTY
-                : time.equals("press") ? SoundEvents.WOOD_PLACE : SoundEvents.GRINDSTONE_USE;
-        server.playSound(null, worldPosition, sound, SoundSource.BLOCKS, 0.6F, 1.0F + server.getRandom().nextFloat() * 0.3F);
+        KitchenSounds.play(server, worldPosition, time.equals("whisk") || time.equals("churn") || time.equals("press") ? time : "mortar");
         server.sendParticles(ParticleTypes.POOF, worldPosition.getX() + 0.5, worldPosition.getY() + 1.05, worldPosition.getZ() + 0.5,
                 2, 0.15, 0.02, 0.15, 0.005);
         BlockState standing = server.getBlockState(worldPosition.above());
@@ -355,6 +351,7 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
             if (recipe != null && !recipe.value().handsOn() && fits() && powered(server)
                     && (station != Station.ICE_BOX || iceLeft > 0)) {
                 busy = true;
+                KitchenSounds.working(server, worldPosition, station);
                 // long batches go on while the chunk is away
                 progress += Math.min(elapsed, recipe.value().duration());
                 if (progress >= recipe.value().duration()) {
