@@ -399,7 +399,7 @@ def pantry(data):
     data.shaped("empty_flask", [" L ", "# #", " # "], {"#": glass, "L": "minecraft:leather"}, 2)
     data.shaped("empty_jam_jar", [" S ", "# #", "###"], {"#": glass, "S": plank}, 4)
     data.shaped("empty_spice_jar", [" S ", "# #", " # "], {"#": glass, "S": plank}, 4)
-    data.shaped("empty_stew_bowl", ["# #", "###"], {"#": brick}, 3)
+    data.shaped("empty_stew_bowl", ["#C#", " # "], {"#": brick, "C": clay}, 3)
     data.shaped("plate", ["###"], {"#": clay}, 3)
     data.shaped("knife", [" I", "S "], {"I": iron, "S": stick})
     data.shaped("cheese_knife", [" I ", " I ", " S "], {"I": "minecraft:iron_nugget", "S": stick})

@@ -2,11 +2,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "misc",
  "pattern": [
-  "# #",
-  "###"
+  "#C#",
+  " # "
  ],
  "key": {
-  "#": "minecraft:brick"
+  "#": "minecraft:brick",
+  "C": "minecraft:clay_ball"
  },
  "result": {
   "id": "heirloomkitchen:empty_stew_bowl",
