@@ -1,5 +1,5 @@
 {
- "type": "minecraft:crafting_shapeless",
+ "type": "heirloomkitchen:shapeless",
  "category": "misc",
  "ingredients": [
   "#heirloomkitchen:jar/chili_flakes_jar",

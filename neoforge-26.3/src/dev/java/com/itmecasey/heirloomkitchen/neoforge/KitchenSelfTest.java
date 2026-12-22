@@ -279,8 +279,8 @@ public final class KitchenSelfTest {
         player = fresh();
         ItemStack bowl = stack("mushroom_soup", 1).finishUsingItem(level, player);
         var after = stack("mushroom_soup", 1).get(net.minecraft.core.component.DataComponents.USE_REMAINDER);
-        check.accept("eating a soup counts and leaves its bowl", player.getFoodData().getFoodLevel() > 2 && bowl.isEmpty() && after != null
-                && is(after.convertInto().create(), "empty_stew_bowl"));
+        check.accept("eating a soup counts and leaves its bowl", player.getFoodData().getFoodLevel() > 2 && after != null
+                && is(bowl, "empty_stew_bowl"));
         player.removeAllEffects();
     }
 
@@ -377,6 +377,18 @@ public final class KitchenSelfTest {
             }
         }
         check.accept("every block drops itself", missing == 0);
+        var lower = Content.block("larder").defaultBlockState()
+                .setValue(TallStationBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER);
+        check.accept("the upper half of a larder drops nothing", Block.getDrops(lower, level, BlockPos.ZERO, null).isEmpty());
+        java.util.Set<String> found = new java.util.HashSet<>();
+        for (Block plant : new Block[] {Blocks.JUNGLE_LEAVES, Blocks.SHORT_GRASS}) {
+            for (int i = 0; i < 3000; i++) {
+                Block.getDrops(plant.defaultBlockState(), level, BlockPos.ZERO, null)
+                        .forEach(s -> found.add(BuiltInRegistries.ITEM.getKey(s.getItem()).getPath()));
+            }
+        }
+        check.accept("nutmeg, cloves and cumin are found in leaves and grass",
+                found.contains("nutmeg") && found.contains("cloves") && found.contains("cumin_seeds"));
         var tables = level.getServer().reloadableRegistries();
         for (String extra : new String[] {"nutmeg_from_jungle_leaves", "cloves_from_jungle_leaves", "cumin_from_grass"}) {
             var key = net.minecraft.resources.ResourceKey.create(Registries.LOOT_TABLE,

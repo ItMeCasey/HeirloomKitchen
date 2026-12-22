@@ -107,7 +107,7 @@
   "minutes": 5,
   "buffs": "minecraft:absorption@1",
   "alcohol": false,
-  "spoil": "cooked"
+  "spoil": "none"
  },
  "buffalo_mozzarella": {
   "drink": false,
@@ -147,7 +147,7 @@
   "minutes": 3,
   "buffs": "minecraft:absorption@2",
   "alcohol": false,
-  "spoil": "cooked"
+  "spoil": "none"
  },
  "gouda": {
   "drink": false,
@@ -157,7 +157,7 @@
   "minutes": 5,
   "buffs": "minecraft:absorption@2",
   "alcohol": false,
-  "spoil": "cooked"
+  "spoil": "none"
  },
  "edam": {
   "drink": false,
@@ -167,7 +167,7 @@
   "minutes": 3,
   "buffs": "minecraft:absorption@2",
   "alcohol": false,
-  "spoil": "cooked"
+  "spoil": "none"
  },
  "swiss": {
   "drink": false,
@@ -177,7 +177,7 @@
   "minutes": 3,
   "buffs": "minecraft:absorption@2",
   "alcohol": false,
-  "spoil": "cooked"
+  "spoil": "none"
  },
  "gruyere": {
   "drink": false,
@@ -187,7 +187,7 @@
   "minutes": 5,
   "buffs": "minecraft:absorption@2",
   "alcohol": false,
-  "spoil": "cooked"
+  "spoil": "none"
  },
  "parmesan": {
   "drink": false,
@@ -197,7 +197,7 @@
   "minutes": 5,
   "buffs": "minecraft:absorption@2",
   "alcohol": false,
-  "spoil": "cooked"
+  "spoil": "none"
  },
  "provolone": {
   "drink": false,
@@ -207,7 +207,7 @@
   "minutes": 3,
   "buffs": "minecraft:absorption@2",
   "alcohol": false,
-  "spoil": "cooked"
+  "spoil": "none"
  },
  "havarti": {
   "drink": false,
@@ -217,7 +217,7 @@
   "minutes": 3,
   "buffs": "minecraft:absorption@2",
   "alcohol": false,
-  "spoil": "cooked"
+  "spoil": "none"
  },
  "monterey_jack": {
   "drink": false,
@@ -227,7 +227,7 @@
   "minutes": 3,
   "buffs": "minecraft:absorption@2",
   "alcohol": false,
-  "spoil": "cooked"
+  "spoil": "none"
  },
  "colby": {
   "drink": false,
@@ -237,7 +237,7 @@
   "minutes": 3,
   "buffs": "minecraft:absorption@2",
   "alcohol": false,
-  "spoil": "cooked"
+  "spoil": "none"
  },
  "pepper_jack": {
   "drink": false,
@@ -247,7 +247,7 @@
   "minutes": 3,
   "buffs": "minecraft:absorption@2,minecraft:fire_resistance@1",
   "alcohol": false,
-  "spoil": "cooked"
+  "spoil": "none"
  },
  "muenster": {
   "drink": false,
@@ -257,7 +257,7 @@
   "minutes": 3,
   "buffs": "minecraft:absorption@2",
   "alcohol": false,
-  "spoil": "cooked"
+  "spoil": "none"
  },
  "smoked_gouda": {
   "drink": false,
@@ -267,7 +267,7 @@
   "minutes": 3,
   "buffs": "minecraft:absorption@2",
   "alcohol": false,
-  "spoil": "cooked"
+  "spoil": "none"
  },
  "brie": {
   "drink": false,
@@ -277,7 +277,7 @@
   "minutes": 3,
   "buffs": "minecraft:absorption@2",
   "alcohol": false,
-  "spoil": "cooked"
+  "spoil": "none"
  },
  "camembert": {
   "drink": false,
@@ -287,7 +287,7 @@
   "minutes": 5,
   "buffs": "minecraft:absorption@2",
   "alcohol": false,
-  "spoil": "cooked"
+  "spoil": "none"
  },
  "blue_cheese": {
   "drink": false,
@@ -297,7 +297,7 @@
   "minutes": 3,
   "buffs": "minecraft:absorption@2,minecraft:luck@1",
   "alcohol": false,
-  "spoil": "cooked"
+  "spoil": "none"
  },
  "stilton": {
   "drink": false,
@@ -307,7 +307,7 @@
   "minutes": 5,
   "buffs": "minecraft:absorption@2,minecraft:luck@1",
   "alcohol": false,
-  "spoil": "cooked"
+  "spoil": "none"
  },
  "manchego": {
   "drink": false,
@@ -317,7 +317,7 @@
   "minutes": 5,
   "buffs": "minecraft:absorption@2",
   "alcohol": false,
-  "spoil": "cooked"
+  "spoil": "none"
  },
  "pecorino": {
   "drink": false,
@@ -327,7 +327,7 @@
   "minutes": 5,
   "buffs": "minecraft:absorption@2",
   "alcohol": false,
-  "spoil": "cooked"
+  "spoil": "none"
  },
  "sheep_cheese": {
   "drink": false,
@@ -337,7 +337,7 @@
   "minutes": 3,
   "buffs": "minecraft:absorption@2",
   "alcohol": false,
-  "spoil": "cooked"
+  "spoil": "none"
  },
  "vanilla_ice_cream": {
   "drink": false,

@@ -3,43 +3,44 @@
  "pools": [
   {
    "rolls": 1,
+   "condition": {
+    "type": "minecraft:all_of",
+    "terms": [
+     {
+      "type": "minecraft:survives_explosion"
+     },
+     {
+      "type": "minecraft:match_block",
+      "blocks": "heirloomkitchen:stilton_wheel",
+      "state": {
+       "slices": "0"
+      }
+     }
+    ]
+   },
    "entries": [
     {
      "type": "minecraft:item",
      "name": "heirloomkitchen:stilton_wheel"
     }
-   ],
-   "conditions": [
-    {
-     "condition": "minecraft:survives_explosion"
-    },
-    {
-     "type": "minecraft:match_block",
-     "blocks": "heirloomkitchen:stilton_wheel",
-     "state": {
-      "slices": "0"
-     }
-    }
    ]
   },
   {
    "rolls": 1,
-   "conditions": [
-    {
-     "type": "minecraft:match_block",
-     "blocks": "heirloomkitchen:stilton_wheel",
-     "state": {
-      "slices": "1"
-     }
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "heirloomkitchen:stilton_wheel",
+    "state": {
+     "slices": "1"
     }
-   ],
+   },
    "entries": [
     {
      "type": "minecraft:item",
      "name": "heirloomkitchen:stilton",
-     "functions": [
+     "modifier": [
       {
-       "function": "minecraft:set_count",
+       "type": "minecraft:set_count",
        "count": 3
       }
      ]
@@ -48,22 +49,20 @@
   },
   {
    "rolls": 1,
-   "conditions": [
-    {
-     "type": "minecraft:match_block",
-     "blocks": "heirloomkitchen:stilton_wheel",
-     "state": {
-      "slices": "2"
-     }
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "heirloomkitchen:stilton_wheel",
+    "state": {
+     "slices": "2"
     }
-   ],
+   },
    "entries": [
     {
      "type": "minecraft:item",
      "name": "heirloomkitchen:stilton",
-     "functions": [
+     "modifier": [
       {
-       "function": "minecraft:set_count",
+       "type": "minecraft:set_count",
        "count": 2
       }
      ]
@@ -72,22 +71,20 @@
   },
   {
    "rolls": 1,
-   "conditions": [
-    {
-     "type": "minecraft:match_block",
-     "blocks": "heirloomkitchen:stilton_wheel",
-     "state": {
-      "slices": "3"
-     }
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "heirloomkitchen:stilton_wheel",
+    "state": {
+     "slices": "3"
     }
-   ],
+   },
    "entries": [
     {
      "type": "minecraft:item",
      "name": "heirloomkitchen:stilton",
-     "functions": [
+     "modifier": [
       {
-       "function": "minecraft:set_count",
+       "type": "minecraft:set_count",
        "count": 1
       }
      ]

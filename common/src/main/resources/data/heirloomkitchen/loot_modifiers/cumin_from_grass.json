@@ -1,27 +1,25 @@
 {
  "type": "neoforge:add_table",
  "table": "heirloomkitchen:extra/cumin_from_grass",
- "conditions": [
-  {
-   "condition": "minecraft:any_of",
-   "terms": [
-    {
-     "condition": "neoforge:loot_table_id",
-     "loot_table_id": "minecraft:blocks/short_grass"
-    },
-    {
-     "condition": "neoforge:loot_table_id",
-     "loot_table_id": "minecraft:blocks/tall_grass"
-    },
-    {
-     "condition": "neoforge:loot_table_id",
-     "loot_table_id": "minecraft:blocks/short_dry_grass"
-    },
-    {
-     "condition": "neoforge:loot_table_id",
-     "loot_table_id": "minecraft:blocks/tall_dry_grass"
-    }
-   ]
-  }
- ]
+ "condition": {
+  "type": "minecraft:any_of",
+  "terms": [
+   {
+    "type": "neoforge:loot_table_id",
+    "loot_table_id": "minecraft:blocks/short_grass"
+   },
+   {
+    "type": "neoforge:loot_table_id",
+    "loot_table_id": "minecraft:blocks/tall_grass"
+   },
+   {
+    "type": "neoforge:loot_table_id",
+    "loot_table_id": "minecraft:blocks/short_dry_grass"
+   },
+   {
+    "type": "neoforge:loot_table_id",
+    "loot_table_id": "minecraft:blocks/tall_dry_grass"
+   }
+  ]
+ }
 }

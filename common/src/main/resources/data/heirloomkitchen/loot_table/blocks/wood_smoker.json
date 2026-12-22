@@ -3,22 +3,25 @@
  "pools": [
   {
    "rolls": 1,
+   "condition": {
+    "type": "minecraft:all_of",
+    "terms": [
+     {
+      "type": "minecraft:survives_explosion"
+     },
+     {
+      "type": "minecraft:match_block",
+      "blocks": "heirloomkitchen:wood_smoker",
+      "state": {
+       "half": "lower"
+      }
+     }
+    ]
+   },
    "entries": [
     {
      "type": "minecraft:item",
      "name": "heirloomkitchen:wood_smoker"
-    }
-   ],
-   "conditions": [
-    {
-     "condition": "minecraft:survives_explosion"
-    },
-    {
-     "type": "minecraft:match_block",
-     "blocks": "heirloomkitchen:wood_smoker",
-     "state": {
-      "half": "lower"
-     }
     }
    ]
   }

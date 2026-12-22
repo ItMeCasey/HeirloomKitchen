@@ -132,8 +132,7 @@ SWEETS = "chocolate_bar chocolate_truffles caramels peanut_brittle candied_nuts 
 KEEPS = set(SWEETS) | set(ALCOHOL) | set("""salt flour_sack dried_noodles hardtack dried_fruit_pouch trail_mix travel_ration pretzel tofu
         strawberry_jam blueberry_jam apricot_jam orange_marmalade apple_butter pickled_cucumbers pickled_onions pickled_beets sauerkraut kimchi
         mustard salami prosciutto pork_sausages smoked_bacon salted_pork black_pudding beef_jerky venison_jerky smoked_fish pemmican cheese_and_crackers
-        biscotti almond_biscotti""".split())
-AGED = set()  # filled from the aged cheeses below
+        almond_biscotti feta""".split())
 
 # tier: hunger, saturation
 TIERS = {"snack": (3, 2), "simple": (5, 6), "meal": (8, 10), "hearty": (10, 13), "feast": (14, 18), "drink": (2, 2)}
@@ -232,7 +231,7 @@ class Data:
                                        "result": {"id": f"{ID}:{result}", "count": count}})
 
     def shapeless(self, path, ingredients, result, count=1):
-        self.recipe(f"gear/{path}", {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": ingredients,
+        self.recipe(f"gear/{path}", {"type": f"{ID}:shapeless", "category": "misc", "ingredients": ingredients,
                                      "result": {"id": f"{ID}:{result}", "count": count}})
 
 
@@ -257,8 +256,8 @@ def effect_icon(m, ident, source):
 
 def dishes(data, rows):
     m = data.m
-    aged = {name.replace(" ", "_") for _, name, station, *_ in rows if station in ("press, then rack", "rack") and name != "dried noodles"
-            and _ == "cheese"}
+    aged = {name.replace(" ", "_") for sheet, name, station, *_ in rows
+            if sheet == "cheese" and (station in ("press, then rack", "rack") or name == "smoked gouda")}
     for sheet, name, station, parts, buffs, minutes in rows:
         ident = name.replace(" ", "_")
         parts = [(n, t) for n, t in parts]
@@ -453,19 +452,23 @@ def loot(data):
     wheels = {b["id"] for b in m.blocks if b["id"].endswith("_wheel")}
     for block in m.blocks:
         ident = block["id"]
-        entry = {"type": "minecraft:item", "name": f"{ID}:{ident}"}
-        pool = {"rolls": 1, "entries": [entry], "conditions": [{"condition": "minecraft:survives_explosion"}]}
-        state = lambda values: {"condition": {"type": "minecraft:match_block", "blocks": f"{ID}:{ident}", "state": values}}
+
+        def state(values):
+            return {"type": "minecraft:match_block", "blocks": f"{ID}:{ident}", "state": values}
+
+        terms = [{"type": "minecraft:survives_explosion"}]
         if block["type"] == "tall":
-            pool["conditions"].append(state({"half": "lower"})["condition"])
-        pools = [pool]
+            terms.append(state({"half": "lower"}))
+        if ident in wheels:
+            terms.append(state({"slices": "0"}))
+        pools = [{"rolls": 1, "condition": terms[0] if len(terms) == 1 else {"type": "minecraft:all_of", "terms": terms},
+                  "entries": [{"type": "minecraft:item", "name": f"{ID}:{ident}"}]}]
         if ident in wheels:
             cheese = ident[:-len("_wheel")]
-            pool["conditions"].append(state({"slices": "0"})["condition"])
             for cut in (1, 2, 3):
-                pools.append({"rolls": 1, "conditions": [state({"slices": str(cut)})["condition"]], "entries": [{
+                pools.append({"rolls": 1, "condition": state({"slices": str(cut)}), "entries": [{
                     "type": "minecraft:item", "name": f"{ID}:{cheese}",
-                    "functions": [{"function": "minecraft:set_count", "count": 4 - cut}]}]})
+                    "modifier": [{"type": "minecraft:set_count", "count": 4 - cut}]}]})
         write(data.root / ID / "loot_table/blocks" / f"{ident}.json", {"type": "minecraft:block", "pools": pools})
     # spices found in the world
     for name, blocks, item, chance in (("nutmeg_from_jungle_leaves", ["minecraft:jungle_leaves"], "nutmeg", 0.01),
@@ -473,12 +476,11 @@ def loot(data):
                                        ("cumin_from_grass", ["minecraft:short_grass", "minecraft:tall_grass", "minecraft:short_dry_grass",
                                                              "minecraft:tall_dry_grass"], "cumin_seeds", 0.01)):
         write(data.root / ID / "loot_table/extra" / f"{name}.json", {"type": "minecraft:block", "pools": [{
-            "rolls": 1, "conditions": [{"condition": "minecraft:random_chance", "chance": chance}],
+            "rolls": 1, "condition": {"type": "minecraft:random_chance", "chance": chance},
             "entries": [{"type": "minecraft:item", "name": f"{ID}:{item}"}]}]})
-        tables = [f"minecraft:blocks/{b.split(':')[1]}" for b in blocks]
+        terms = [{"type": "neoforge:loot_table_id", "loot_table_id": f"minecraft:blocks/{b.split(':')[1]}"} for b in blocks]
         write(data.root / ID / "loot_modifiers" / f"{name}.json", {
-            "type": "neoforge:add_table", "table": f"{ID}:extra/{name}",
-            "conditions": [{"condition": "minecraft:any_of", "terms": [{"condition": "neoforge:loot_table_id", "loot_table_id": t} for t in tables]}]})
+            "type": "neoforge:add_table", "table": f"{ID}:extra/{name}", "condition": {"type": "minecraft:any_of", "terms": terms}})
 
 
 def trades(data):
