@@ -1,6 +1,11 @@
 package com.itmecasey.heirloomkitchen.neoforge.compat.rei;
 
+import com.itmecasey.heirloomkitchen.neoforge.KitchenContent;
+import com.itmecasey.heirloomkitchen.neoforge.Meal;
 import com.itmecasey.heirloomkitchen.neoforge.compat.Pages;
+import me.shedaniel.rei.api.client.registry.display.DynamicDisplayGenerator;
+import me.shedaniel.rei.api.common.entry.EntryStack;
+import me.shedaniel.rei.api.common.entry.comparison.ItemComparatorRegistry;
 import com.mojang.serialization.MapCodec;
 import java.util.ArrayList;
 import java.util.List;
@@ -34,6 +39,14 @@ public class KitchenReiPlugin implements REIClientPlugin {
         return CategoryIdentifier.of(Pages.category(station));
     }
 
+    @Override
+    public void registerItemComparators(ItemComparatorRegistry registry) {
+        for (Meal.Vessel vessel : Meal.Vessel.values()) {
+            registry.register((context, stack) -> java.util.Objects.hashCode(stack.get(KitchenContent.MEAL.get())),
+                    BuiltInRegistries.ITEM.getValue(Pages.category(vessel.item)));
+        }
+    }
+
     private static ItemStack block(String station) {
         return new ItemStack(BuiltInRegistries.ITEM.getValue(Pages.category(Pages.block(station))));
     }
@@ -49,6 +62,14 @@ public class KitchenReiPlugin implements REIClientPlugin {
     @Override
     public void registerDisplays(DisplayRegistry registry) {
         Pages.pages().forEach(page -> registry.add(new PageDisplay(page)));
+        // looking up any composed meal shows what went into that one
+        registry.registerDisplayGenerator(id("assembly"), new DynamicDisplayGenerator<PageDisplay>() {
+            @Override
+            public java.util.Optional<java.util.List<PageDisplay>> getRecipeFor(EntryStack<?> entry) {
+                return entry.getValue() instanceof ItemStack stack && stack.has(KitchenContent.MEAL.get()) && !Pages.shown(stack)
+                        ? java.util.Optional.of(java.util.List.of(new PageDisplay(Pages.meal(stack)))) : java.util.Optional.empty();
+            }
+        });
     }
 
     @Override

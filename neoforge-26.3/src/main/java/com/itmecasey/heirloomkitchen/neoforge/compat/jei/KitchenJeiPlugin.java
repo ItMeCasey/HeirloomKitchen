@@ -2,8 +2,11 @@ package com.itmecasey.heirloomkitchen.neoforge.compat.jei;
 
 import com.itmecasey.barelycore.api.compat.BarelyCoreMods;
 import com.itmecasey.heirloomkitchen.ModInfo;
+import com.itmecasey.heirloomkitchen.neoforge.KitchenContent;
+import com.itmecasey.heirloomkitchen.neoforge.Meal;
 import com.itmecasey.heirloomkitchen.neoforge.compat.Pages;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
@@ -12,6 +15,11 @@ import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
+import mezz.jei.api.ingredients.ITypedIngredient;
+import mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter;
+import mezz.jei.api.recipe.advanced.ISimpleRecipeManagerPlugin;
+import mezz.jei.api.registration.IAdvancedRegistration;
+import mezz.jei.api.registration.ISubtypeRegistration;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.category.IRecipeCategory;
@@ -45,6 +53,11 @@ public class KitchenJeiPlugin implements IModPlugin {
         return BarelyCoreMods.isLoaded("bei");
     }
 
+    /** BEI has its own categories for the stations; composed meals need this plugin's lookups, so they stay here. */
+    private static boolean own(String station) {
+        return !bei() || station.equals("assembly");
+    }
+
     private static ItemStack block(String station) {
         return new ItemStack(BuiltInRegistries.ITEM.getValue(Pages.category(Pages.block(station))));
     }
@@ -54,10 +67,50 @@ public class KitchenJeiPlugin implements IModPlugin {
         return Identifier.fromNamespaceAndPath(ModInfo.ID, "jei");
     }
 
+    /** Every composed meal is one of three items; its contents tell them apart. */
+    @Override
+    public void registerItemSubtypes(ISubtypeRegistration registration) {
+        ISubtypeInterpreter<ItemStack> contents = (stack, context) -> stack.get(KitchenContent.MEAL.get());
+        for (Meal.Vessel vessel : Meal.Vessel.values()) {
+            registration.registerSubtypeInterpreter(BuiltInRegistries.ITEM.getValue(Pages.category(vessel.item)), contents);
+        }
+    }
+
+    /** Looking any plate up shows what went into that one. */
+    @Override
+    public void registerAdvanced(IAdvancedRegistration registration) {
+        registration.addTypedRecipeManagerPlugin(TYPES.get("assembly"), new ISimpleRecipeManagerPlugin<Pages.Page>() {
+            @Override
+            public boolean isHandledInput(ITypedIngredient<?> input) {
+                return false;
+            }
+
+            @Override
+            public boolean isHandledOutput(ITypedIngredient<?> output) {
+                return output.getIngredient() instanceof ItemStack stack && stack.has(KitchenContent.MEAL.get()) && !Pages.shown(stack);
+            }
+
+            @Override
+            public List<Pages.Page> getRecipesForInput(ITypedIngredient<?> input) {
+                return List.of();
+            }
+
+            @Override
+            public List<Pages.Page> getRecipesForOutput(ITypedIngredient<?> output) {
+                return isHandledOutput(output) ? List.of(Pages.meal((ItemStack) output.getIngredient())) : List.of();
+            }
+
+            @Override
+            public List<Pages.Page> getAllRecipes() {
+                return List.of();
+            }
+        });
+    }
+
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
-        if (!bei()) {
-            for (String station : Pages.STATIONS) {
+        for (String station : Pages.STATIONS) {
+            if (own(station)) {
                 registration.addRecipeCategories(new Category(registration.getJeiHelpers().getGuiHelper(), station));
             }
         }
@@ -65,8 +118,8 @@ public class KitchenJeiPlugin implements IModPlugin {
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
-        if (!bei()) {
-            for (String station : Pages.STATIONS) {
+        for (String station : Pages.STATIONS) {
+            if (own(station)) {
                 registration.addRecipes(TYPES.get(station), Pages.pages(station));
             }
         }
@@ -74,8 +127,8 @@ public class KitchenJeiPlugin implements IModPlugin {
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
-        if (!bei()) {
-            for (String station : Pages.STATIONS) {
+        for (String station : Pages.STATIONS) {
+            if (own(station)) {
                 registration.addCraftingStation(TYPES.get(station), block(station).getItem());
             }
         }

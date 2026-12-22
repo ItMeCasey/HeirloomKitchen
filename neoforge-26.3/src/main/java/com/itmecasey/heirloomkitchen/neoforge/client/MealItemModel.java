@@ -17,6 +17,7 @@ import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.resources.model.ResolvableModel;
+import net.minecraft.client.resources.model.cuboid.ItemTransform;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.ItemOwner;
@@ -26,7 +27,10 @@ import net.minecraft.world.item.Items;
 // core-bypass: Barely Core has no item model registration
 import net.neoforged.neoforge.client.event.RegisterItemModelsEvent;
 import org.joml.Matrix4f;
+import org.joml.Matrix3f;
 import org.joml.Matrix4fc;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -106,31 +110,59 @@ public final class MealItemModel implements ItemModel {
         if (kind != Meal.Vessel.PLATE) {
             liquid(output, meal, resolver, context, level, owner, seed, vessel);
         }
+        List<Identifier> parts = meal.parts();
+        if (parts.isEmpty()) {
+            return;
+        }
         List<List<Spot>> table = SPOTS.get(kind);
-        List<Spot> spots = table.get(Math.min(meal.parts().size(), table.size()) - 1);
+        List<Spot> spots = table.get(Math.min(parts.size(), table.size()) - 1);
         // the last first, so the main one lies on top
-        for (int i = meal.parts().size() - 1; i >= 0; i--) {
+        for (int i = parts.size() - 1; i >= 0; i--) {
             Spot spot = spots.get(Math.min(i, spots.size() - 1));
             float shift = i < spots.size() ? 0 : (i - spots.size() + 1) * 2.0F;
-            ItemStack part = new ItemStack(Meal.item(meal.parts().get(i)));
+            ItemStack part = new ItemStack(Meal.item(parts.get(i)));
             int from = output.activeLayerCount;
             resolver.appendItemLayers(output, part, ItemDisplayContext.GUI, level, owner, seed);
-            float depth = 0.62F + (meal.parts().size() - i) * 0.04F;
             for (int n = from; n < output.activeLayerCount; n++) {
                 var layer = output.layers[n];
-                PoseStack pose = new PoseStack();
-                layer.itemTransform.apply(false, pose.last());
-                Matrix4f placed = new Matrix4f().translate((spot.x() + shift) / 16, spot.y() / 16, depth).scale(spot.size() / 16)
-                        .mul(pose.last().pose()).mul(layer.localTransform);
-                layer.localTransform.set(placed);
-                layer.itemTransform = vessel;
+                // a block stands proud of the picture; a flat icon lies just over it
+                float depth = layer.usesBlockLight ? 0.75F : 0.55F + (meal.parts().size() - i) * 0.015F;
+                layer.itemTransform = place(vessel, context.leftHand(), layer, (spot.x() + shift) / 16, spot.y() / 16, depth,
+                        spot.size() / 16);
+                layer.localTransform.identity();
                 layer.setUsesBlockLight(false);
             }
         }
     }
 
+    /**
+     * One transform that is the vessel's, then a place and size on it, then the part's own inventory look. It has to be an
+     * item transform: a scale given as a plain matrix leaves the normals too short and draws the icon dark.
+     */
+    private static ItemTransform place(ItemTransform vessel, boolean leftHand, ItemStackRenderState.LayerRenderState layer, float x,
+            float y, float z, float size) {
+        PoseStack pose = new PoseStack();
+        vessel.apply(leftHand, pose.last());
+        pose.last().translate(x, y, z);
+        pose.last().scale(size, size, size);
+        layer.itemTransform.apply(false, pose.last());
+        Matrix4f all = new Matrix4f(pose.last().pose()).mul(layer.localTransform);
+        Matrix3f linear = new Matrix3f(all);
+        float scale = linear.getColumn(0, new Vector3f()).length();
+        Vector3f turn = new Matrix3f(linear).scale(1 / scale).getNormalizedRotation(new Quaternionf())
+                .getEulerAnglesXYZ(new Vector3f()).mul((float) (180 / Math.PI));
+        Vector3f move = linear.transform(new Vector3f(0.5F, 0.5F, 0.5F)).add(all.m30(), all.m31(), all.m32());
+        if (leftHand) {
+            // applying mirrors these again
+            move.x = -move.x;
+            turn.y = -turn.y;
+            turn.z = -turn.z;
+        }
+        return new ItemTransform(turn, move, new Vector3f(scale, scale, scale));
+    }
+
     private void liquid(ItemStackRenderState output, Meal meal, ItemModelResolver resolver, ItemDisplayContext context,
-            @Nullable ClientLevel level, @Nullable ItemOwner owner, int seed, net.minecraft.client.resources.model.cuboid.ItemTransform vessel) {
+            @Nullable ClientLevel level, @Nullable ItemOwner owner, int seed, ItemTransform vessel) {
         String shape = meal.kind() == Meal.Vessel.BOWL ? "bowl" : meal.vessel().getPath().equals("empty_glass") ? "glass" : "mug";
         ItemStack marker = new ItemStack(Items.STICK);
         marker.set(DataComponents.ITEM_MODEL, id("meal_liquid_" + shape));
@@ -152,9 +184,10 @@ public final class MealItemModel implements ItemModel {
         int red = 0;
         int green = 0;
         int blue = 0;
-        int count = meal.kind() == Meal.Vessel.CUP ? 1 : meal.parts().size();
+        List<Identifier> parts = meal.parts();
+        int count = meal.kind() == Meal.Vessel.CUP ? 1 : Math.max(1, parts.size());
         for (int i = 0; i < count; i++) {
-            int color = color(meal.parts().get(i), resolver, level, owner, seed);
+            int color = color(parts.get(i), resolver, level, owner, seed);
             red += color >> 16 & 0xFF;
             green += color >> 8 & 0xFF;
             blue += color & 0xFF;

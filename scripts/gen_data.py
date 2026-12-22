@@ -541,6 +541,7 @@ def lang(m, data):
         f"food.{ID}.stale": "Stale",
         f"gui.{ID}.hands": "By Hand",
         f"gui.{ID}.chopping": "Chopping",
+        f"gui.{ID}.assembly": "Plates, Bowls and Cups",
         f"gui.{ID}.easy": "Easy Recipes",
         f"gui.{ID}.seconds": "%s s",
         f"gui.{ID}.minutes": "%s min",

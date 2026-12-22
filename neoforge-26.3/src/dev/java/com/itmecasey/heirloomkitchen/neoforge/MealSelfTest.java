@@ -3,7 +3,11 @@ package com.itmecasey.heirloomkitchen.neoforge;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiConsumer;
-import net.minecraft.core.component.DataComponents;
+import com.mojang.brigadier.StringReader;
+import net.minecraft.commands.CommandBuildContext;
+import net.minecraft.commands.arguments.item.ItemArgument;
+import net.minecraft.resources.RegistryOps;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
@@ -49,7 +53,7 @@ public final class MealSelfTest {
         long now = level.getGameTime();
         ItemStack plate = craft(level, "plate", "roast_chicken", "mashed_potatoes", "garden_salad");
         Meal meal = plate.get(KitchenContent.MEAL.get());
-        check.accept("a plate of three dishes composes", is(plate, "meal_plate") && meal != null && meal.parts().size() == 3);
+        check.accept("a plate of three dishes composes", is(plate, "meal_plate") && meal != null && meal.parts().size() == 3 && meal.drink().isEmpty());
         String name = plate.getHoverName().getString();
         check.accept("the plate is named main first: " + name, name.startsWith("Roast Chicken") && name.endsWith("Plate"));
         int hunger = 0;
@@ -93,8 +97,6 @@ public final class MealSelfTest {
                 "minecraft:apple").isEmpty());
         check.accept("a stick is no food", craft(level, "plate", "minecraft:stick").isEmpty());
 
-        var use = plate.get(DataComponents.USE_REMAINDER);
-        check.accept("the plate comes back after eating", use != null && is(use.convertInto().create(), "plate"));
         ItemStack left = plate.copy().finishUsingItem(level, net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(level));
         check.accept("eating it leaves the plate", is(left, "plate"));
         var player = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(level);
@@ -104,11 +106,48 @@ public final class MealSelfTest {
         check.accept("eating fills and buffs", player.getFoodData().getFoodLevel() > 0 && !player.getActiveEffects().isEmpty());
         player.removeAllEffects();
 
+        linkable(level, check);
+
         ItemStack old = bowl.copy();
         Spoilage.age(old, now, 0);
         check.accept("a bowl with fresh fish or bread spoils", Spoilage.spoils(old) && old.has(KitchenContent.MADE.get()));
         check.accept("and goes stale", Spoilage.stale(old, now + Settings.days(100)) && Buffs.of(old, now + Settings.days(100)).isEmpty());
         ItemStack compost = Spoilage.age(old, now + Settings.days(100), 0);
         check.accept("then compost, and the bowl is handed back", compost != old && is(Spoilage.container(old), "empty_stew_bowl"));
+    }
+
+    /** A meal is one thing however it was put together, and can be written down and matched. */
+    private static void linkable(ServerLevel level, BiConsumer<String, Boolean> check) {
+        ItemStack one = craft(level, "plate", "minecraft:cooked_beef", "minecraft:baked_potato", "minecraft:carrot");
+        ItemStack other = craft(level, grid(stack("minecraft:carrot"), ItemStack.EMPTY, stack("minecraft:baked_potato"),
+                ItemStack.EMPTY, stack("plate"), ItemStack.EMPTY, stack("minecraft:cooked_beef")));
+        check.accept("the same foods in other places make the same plate", ItemStack.isSameItemSameComponents(one, other));
+        ItemStack swapped = craft(level, "empty_mug", "minecraft:apple", "minecraft:milk_bucket");
+        ItemStack straight = craft(level, "empty_mug", "minecraft:milk_bucket", "minecraft:apple");
+        check.accept("and the same cup", ItemStack.isSameItemSameComponents(swapped, straight));
+        try {
+            var argument = ItemArgument.item(CommandBuildContext.simple(level.registryAccess(), level.enabledFeatures()));
+            String written = "heirloomkitchen:meal_plate[heirloomkitchen:meal={vessel:'heirloomkitchen:plate',"
+                    + "foods:['minecraft:cooked_beef','minecraft:carrot','minecraft:baked_potato']}]";
+            ItemStack given = argument.parse(new StringReader(written)).createItemStack(1);
+            check.accept("a plate written for /give equals the crafted one", ItemStack.isSameItemSameComponents(given, one));
+            check.accept("and has its name: " + given.getHoverName().getString(),
+                    given.getHoverName().getString().equals(one.getHoverName().getString())
+                            && given.get(KitchenContent.MEAL.get()).lines(given).size() == 3);
+            var ops = RegistryOps.create(com.mojang.serialization.JsonOps.INSTANCE, level.registryAccess());
+            var json = com.google.gson.JsonParser.parseString("{\"neoforge:ingredient_type\":\"neoforge:components\","
+                    + "\"items\":\"heirloomkitchen:meal_plate\",\"components\":{\"heirloomkitchen:meal\":{\"vessel\":"
+                    + "\"heirloomkitchen:plate\",\"foods\":[\"minecraft:baked_potato\",\"minecraft:carrot\","
+                    + "\"minecraft:cooked_beef\"]}}}");
+            Ingredient wanted = Ingredient.CODEC.parse(ops, json).getOrThrow();
+            check.accept("a recipe ingredient matches that plate and no other",
+                    wanted.test(one) && !wanted.test(craft(level, "plate", "minecraft:cooked_beef")));
+        } catch (com.mojang.brigadier.exceptions.CommandSyntaxException e) {
+            check.accept("a plate written for /give parses: " + e.getMessage(), false);
+        }
+        var api = new com.itmecasey.heirloomkitchen.neoforge.script.Scripts.Api("server");
+        ItemStack built = api.buildMeal("plate", List.of("minecraft:carrot", "minecraft:baked_potato", "minecraft:cooked_beef"));
+        check.accept("a script builds and reads the same plate", built != null && ItemStack.isSameItemSameComponents(built, one)
+                && api.readMeal(built).get("vessel").equals("heirloomkitchen:plate"));
     }
 }

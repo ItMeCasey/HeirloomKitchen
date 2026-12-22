@@ -56,6 +56,7 @@ Plates, bowls and drinks are also built freely, as ordinary crafting-grid recipe
 - Buff: the main ingredient's food group (`group/*` tags, else a named dish's own first buff): meat Strength, fish Water Breathing, grain slower hunger, vegetable Resistance, fruit Speed, dairy Absorption. Three groups, grade stars and one spice lengthen it. Food values add up. Same one-meal, one-drink limit. Spoils as its fastest-spoiling ingredient does.
 - Numbers are in the `meals` config section: 5 minute buff, x1.5 for 3 groups, cap 20.
 - Recipe viewers show example plates, bowls and cups on their own page.
+- Each combination is its own linkable thing: the `heirloomkitchen:meal` component holds only vessel, drink and foods (sorted by id), viewers tell meals apart by it and show the recipe of the one looked up, and commands, datapacks, quests and ModJS can name it (docs/scripting.md). Lore is drawn from the component, so a meal given by command has it too.
 - Barely Core has no item model registration, so the icon's model type is registered on NeoForge directly (`core-bypass`).
 
 ## First iteration

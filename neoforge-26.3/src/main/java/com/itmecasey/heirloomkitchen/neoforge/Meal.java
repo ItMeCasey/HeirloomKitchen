@@ -6,6 +6,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.Optional;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -20,26 +21,41 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potions;
-import net.minecraft.world.item.component.ItemLore;
-import net.minecraft.world.item.component.UseRemainder;
 
 /**
- * A plate, bowl or cup put together from any foods: what it is in, what is on it (the main one first) and how it spoils.
- * Buffs, food values, name and icon are all worked out from these, so config changes reach dishes already made.
+ * A plate, bowl or cup put together from any foods. The component holds only what is in it, in one fixed form: the vessel,
+ * a cup's drink, and the other foods sorted by id. The same ingredients always give the same component, so identical meals
+ * stack, compare equal and can be named in commands, recipes and quests. Order on the plate, buffs, food values, name,
+ * spoiling and icon are all worked out from it, so config changes reach meals already made.
  */
-public record Meal(Identifier vessel, List<Identifier> parts, int spoil, boolean alcohol) {
+public record Meal(Identifier vessel, Optional<Identifier> drink, List<Identifier> foods) {
+    public Meal {
+        foods = foods.stream().sorted(Comparator.comparing(Identifier::toString)).toList();
+    }
+
     public static final Codec<Meal> CODEC = RecordCodecBuilder.create(i -> i.group(
             Identifier.CODEC.fieldOf("vessel").forGetter(Meal::vessel),
-            Identifier.CODEC.listOf().fieldOf("parts").forGetter(Meal::parts),
-            Codec.INT.optionalFieldOf("spoil", 0).forGetter(Meal::spoil),
-            Codec.BOOL.optionalFieldOf("alcohol", false).forGetter(Meal::alcohol)).apply(i, Meal::new));
+            Identifier.CODEC.optionalFieldOf("drink").forGetter(Meal::drink),
+            Identifier.CODEC.listOf().optionalFieldOf("foods", List.of()).forGetter(Meal::foods)).apply(i, Meal::new));
     public static final StreamCodec<ByteBuf, Meal> STREAM_CODEC = StreamCodec.composite(
-            Identifier.STREAM_CODEC, Meal::vessel, Identifier.STREAM_CODEC.apply(ByteBufCodecs.list()), Meal::parts,
-            ByteBufCodecs.VAR_INT, Meal::spoil, ByteBufCodecs.BOOL, Meal::alcohol, Meal::new);
+            Identifier.STREAM_CODEC, Meal::vessel, ByteBufCodecs.optional(Identifier.STREAM_CODEC), Meal::drink,
+            Identifier.STREAM_CODEC.apply(ByteBufCodecs.list()), Meal::foods, Meal::new);
+
+    /** The ingredients, main one first: a cup's drink, then the most filling. */
+    public List<Identifier> parts() {
+        List<Identifier> parts = new ArrayList<>(foods);
+        parts.sort(Comparator.<Identifier>comparingDouble(part -> -values(item(part))[0])
+                .thenComparingInt(part -> {
+                    Group group = group(item(part));
+                    return group == null ? Group.values().length : group.ordinal();
+                })
+                .thenComparing(Identifier::toString));
+        drink.ifPresent(liquid -> parts.add(0, liquid));
+        return parts;
+    }
 
     /** How a meal spoils, as raw meat and fish, fruit and vegetables, or a cooked dish does. */
     public static final int KEEPS = 0;
@@ -173,7 +189,7 @@ public record Meal(Identifier vessel, List<Identifier> parts, int spoil, boolean
 
     public int hunger() {
         float sum = 0;
-        for (Identifier part : parts) {
+        for (Identifier part : parts()) {
             sum += values(item(part))[0];
         }
         return Math.min(Settings.mealHungerCap.get(), Math.round(sum * Settings.mealHunger.get().floatValue()));
@@ -181,7 +197,7 @@ public record Meal(Identifier vessel, List<Identifier> parts, int spoil, boolean
 
     public float saturation() {
         float sum = 0;
-        for (Identifier part : parts) {
+        for (Identifier part : parts()) {
             sum += values(item(part))[1];
         }
         return Math.min(Settings.mealHungerCap.get(), sum * Settings.mealSaturation.get().floatValue());
@@ -189,7 +205,7 @@ public record Meal(Identifier vessel, List<Identifier> parts, int spoil, boolean
 
     /** The group that decides the buff: the main ingredient's, or the next one's that has a group. */
     public Group buffGroup() {
-        for (Identifier part : parts) {
+        for (Identifier part : parts()) {
             Group group = group(item(part));
             if (group != null) {
                 return group;
@@ -199,16 +215,31 @@ public record Meal(Identifier vessel, List<Identifier> parts, int spoil, boolean
     }
 
     public long groups() {
-        Set<Group> groups = parts.stream().map(part -> group(item(part))).filter(java.util.Objects::nonNull).collect(Collectors.toSet());
+        Set<Group> groups = parts().stream().map(part -> group(item(part))).filter(java.util.Objects::nonNull).collect(Collectors.toSet());
         return groups.size();
     }
 
     private static int spoilOf(ItemStack stack) {
-        Meal made = stack.get(KitchenContent.MEAL.get());
-        if (made != null) {
-            return made.spoil;
-        }
         return stack.is(Spoilage.FRESH) ? FRESH : stack.is(Spoilage.PRODUCE) ? PRODUCE : stack.is(Spoilage.COOKED) ? COOKED : KEEPS;
+    }
+
+    /** As the ingredient that goes off soonest. */
+    public int spoil() {
+        int spoil = KEEPS;
+        for (Identifier part : parts()) {
+            int own = spoilOf(new ItemStack(item(part)));
+            if (own != KEEPS && staleDays(own) < staleDays(spoil)) {
+                spoil = own;
+            }
+        }
+        return spoil;
+    }
+
+    public boolean alcohol() {
+        return parts().stream().anyMatch(part -> {
+            Foods.Food food = kitchenFood(item(part));
+            return food != null && food.alcohol();
+        });
     }
 
     private static double staleDays(int spoil) {
@@ -220,60 +251,57 @@ public record Meal(Identifier vessel, List<Identifier> parts, int spoil, boolean
         };
     }
 
-    /**
-     * The composed item for a vessel and what goes in it, main first. {@code foods} are one of each, in grid order; for a cup
-     * the drink comes first.
-     */
+    /** The composed item for an empty vessel and one of each food; a cup's drink is picked out of them. */
     public static ItemStack compose(ItemStack vessel, List<ItemStack> foods, boolean seasoned) {
         Vessel kind = vessel(vessel);
-        List<ItemStack> ordered = new ArrayList<>(foods);
-        // the most filling is the main one; a cup is named for its drink
-        Comparator<ItemStack> filling = Comparator.<ItemStack>comparingDouble(stack -> -values(stack.getItem())[0])
-                .thenComparingInt(stack -> {
-                    Group group = group(stack.getItem());
-                    return group == null ? Group.values().length : group.ordinal();
-                });
-        ordered.subList(kind == Vessel.CUP ? 1 : 0, ordered.size()).sort(filling);
-        int spoil = KEEPS;
+        Optional<Identifier> drink = kind != Vessel.CUP ? Optional.empty()
+                : foods.stream().filter(Meal::isDrink).map(stack -> BuiltInRegistries.ITEM.getKey(stack.getItem()))
+                        .min(Comparator.comparing(Identifier::toString));
+        List<Identifier> rest = new ArrayList<>(foods.stream().map(stack -> BuiltInRegistries.ITEM.getKey(stack.getItem())).toList());
+        drink.ifPresent(rest::remove);
         Long made = null;
-        boolean alcohol = false;
         int stars = 0;
-        for (ItemStack stack : ordered) {
-            int own = spoilOf(stack);
-            if (own != KEEPS && staleDays(own) < staleDays(spoil)) {
-                spoil = own;
-            }
+        for (ItemStack stack : foods) {
             Long age = stack.get(KitchenContent.MADE.get());
             if (age != null && (made == null || age < made)) {
                 made = age;
             }
-            Foods.Food food = kitchenFood(stack.getItem());
-            alcohol |= food != null && food.alcohol();
             stars += Grade.of(stack);
         }
-        stars = Math.round((float) stars / ordered.size());
+        stars = Math.round((float) stars / foods.size());
         ItemStack result = new ItemStack(Content.item(kind.item));
-        Meal meal = new Meal(BuiltInRegistries.ITEM.getKey(vessel.getItem()),
-                ordered.stream().map(stack -> BuiltInRegistries.ITEM.getKey(stack.getItem())).toList(), spoil, alcohol);
-        result.set(KitchenContent.MEAL.get(), meal);
-        result.set(DataComponents.USE_REMAINDER, new UseRemainder(new ItemStackTemplate(vessel.getItem())));
+        result.set(KitchenContent.MEAL.get(), new Meal(BuiltInRegistries.ITEM.getKey(vessel.getItem()), drink, rest));
         if (made != null) {
             result.set(KitchenContent.MADE.get(), made);
         }
-        List<Component> lines = new ArrayList<>();
-        for (ItemStack stack : ordered) {
-            lines.add(gray(partName(BuiltInRegistries.ITEM.getKey(stack.getItem())).copy()));
-        }
         if (stars > 1) {
             result.set(KitchenContent.GRADE.get(), stars);
-            lines.add(gray(Component.literal("\u2605".repeat(stars) + "\u2606".repeat(5 - stars))));
         }
         if (seasoned) {
             result.set(KitchenContent.SEASONED.get(), true);
+        }
+        return result;
+    }
+
+    /** The empty vessel, which is handed back. */
+    public ItemStack emptied() {
+        return new ItemStack(item(vessel));
+    }
+
+    /** A meal's lore: each ingredient's name, its stars and whether it is seasoned. */
+    public List<Component> lines(ItemStack stack) {
+        List<Component> lines = new ArrayList<>();
+        for (Identifier part : parts()) {
+            lines.add(gray(partName(part).copy()));
+        }
+        int stars = Grade.of(stack);
+        if (stars > 1) {
+            lines.add(gray(Component.literal("\u2605".repeat(stars) + "\u2606".repeat(5 - stars))));
+        }
+        if (stack.has(KitchenContent.SEASONED.get())) {
             lines.add(gray(Component.translatable("food.heirloomkitchen.seasoned")));
         }
-        result.set(DataComponents.LORE, new ItemLore(lines));
-        return result;
+        return lines;
     }
 
     private static Component gray(net.minecraft.network.chat.MutableComponent text) {
@@ -292,7 +320,7 @@ public record Meal(Identifier vessel, List<Identifier> parts, int spoil, boolean
 
     /** "Roast Chicken with Mashed Potatoes and Salad Plate", or a count of the rest when that would run too long. */
     public Component name() {
-        List<Component> names = parts.stream().map(Meal::partName).toList();
+        List<Component> names = parts().stream().map(Meal::partName).toList();
         Component holder = Component.translatable("meal.heirloomkitchen." + vessel.getPath().replace("empty_", "").replace("stew_", ""));
         if (names.size() == 1) {
             return Component.translatable("meal.heirloomkitchen.one", names.get(0), holder);

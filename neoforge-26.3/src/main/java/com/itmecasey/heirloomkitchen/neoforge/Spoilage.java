@@ -90,6 +90,10 @@ public final class Spoilage {
 
     /** The container a spoiled stack leaves behind, such as a bucket or a bowl. */
     public static ItemStack container(ItemStack spoiled) {
+        Meal meal = spoiled.get(KitchenContent.MEAL.get());
+        if (meal != null) {
+            return meal.emptied().copyWithCount(spoiled.getCount());
+        }
         ItemStackTemplate remainder = spoiled.getItem().getCraftingRemainder(spoiled);
         if (remainder != null) {
             return remainder.create().copyWithCount(spoiled.getCount());

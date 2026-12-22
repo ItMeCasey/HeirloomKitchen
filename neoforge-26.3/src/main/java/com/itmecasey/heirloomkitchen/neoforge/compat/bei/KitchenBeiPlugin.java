@@ -31,6 +31,9 @@ public class KitchenBeiPlugin implements IBeiPlugin {
     @Override
     public void registerCategories(ICategoryRegistration registration) {
         for (String station : Pages.STATIONS) {
+            if (station.equals("assembly")) {
+                continue;
+            }
             ItemStack block = new ItemStack(BuiltInRegistries.ITEM.getValue(Pages.category(Pages.block(station))));
             RecipeCategory.Builder builder = RecipeCategory.builder(Pages.category(station)).title(Pages.title(station))
                     .station(block).size(Pages.WIDTH, Pages.HEIGHT).input(2, 2);

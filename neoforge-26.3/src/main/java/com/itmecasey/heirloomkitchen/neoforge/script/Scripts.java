@@ -3,6 +3,8 @@ package com.itmecasey.heirloomkitchen.neoforge.script;
 import com.itmecasey.heirloomkitchen.neoforge.Buffs;
 import com.itmecasey.heirloomkitchen.neoforge.Grade;
 import com.itmecasey.heirloomkitchen.neoforge.KitchenBlockEntity;
+import com.itmecasey.heirloomkitchen.neoforge.KitchenContent;
+import com.itmecasey.heirloomkitchen.neoforge.Meal;
 import com.itmecasey.heirloomkitchen.neoforge.Settings;
 import com.itmecasey.heirloomkitchen.neoforge.Spoilage;
 import java.util.ArrayList;
@@ -13,6 +15,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -105,6 +108,37 @@ public final class Scripts {
 
         public List<String> buffs(Level level, ItemStack stack) {
             return Buffs.of(stack, level.getGameTime()).stream().map(buff -> buff.effect().toString()).toList();
+        }
+
+        /**
+         * A composed plate, bowl or cup: {@code vessel} is plate, empty_stew_bowl, empty_mug or empty_glass, and the list is
+         * one id for each food; a cup's drink is picked out of them. Null when the vessel or a food is not one.
+         */
+        public ItemStack buildMeal(String vessel, List<String> foods) {
+            ItemStack empty = stack(vessel.contains(":") ? vessel : "heirloomkitchen:" + vessel);
+            List<ItemStack> parts = foods.stream().map(Api::stack).toList();
+            if (Meal.vessel(empty) == null || parts.isEmpty()
+                    || !parts.stream().allMatch(part -> Meal.isFood(part) || Meal.isDrink(part))) {
+                return null;
+            }
+            return Meal.compose(empty, parts, false);
+        }
+
+        private static ItemStack stack(String id) {
+            Identifier name = Identifier.tryParse(id);
+            return name == null ? ItemStack.EMPTY : new ItemStack(Meal.item(name));
+        }
+
+        /** What a composed meal holds, or null: vessel, drink, foods, parts (main first), name, stars, seasoned. */
+        public Map<String, Object> readMeal(ItemStack stack) {
+            Meal meal = stack.get(KitchenContent.MEAL.get());
+            if (meal == null) {
+                return null;
+            }
+            return Map.of("vessel", meal.vessel().toString(), "drink", meal.drink().map(Identifier::toString).orElse(""),
+                    "foods", meal.foods().stream().map(Identifier::toString).toList(),
+                    "parts", meal.parts().stream().map(Identifier::toString).toList(), "name", meal.name().getString(),
+                    "stars", Grade.of(stack), "seasoned", stack.has(KitchenContent.SEASONED.get()));
         }
 
         /** A station's contents, or null: station, recipe, servings, items. */

@@ -69,9 +69,20 @@ public final class KitchenItems {
         @Override
         public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
             ItemStack eaten = stack.copyWithCount(1);
+            Meal meal = eaten.get(KitchenContent.MEAL.get());
             ItemStack left = super.finishUsingItem(stack, level, entity);
             if (entity instanceof ServerPlayer player) {
                 Buffs.eatMeal(player, eaten);
+            }
+            // the vessel comes back, whichever way the meal was made
+            if (meal == null || entity instanceof Player player && player.hasInfiniteMaterials()) {
+                return left;
+            }
+            if (left.isEmpty()) {
+                return meal.emptied();
+            }
+            if (entity instanceof Player player) {
+                player.handleExtraItemsCreatedOnUse(meal.emptied());
             }
             return left;
         }

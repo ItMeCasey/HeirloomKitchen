@@ -3,6 +3,7 @@ package com.itmecasey.heirloomkitchen.neoforge.compat;
 import com.itmecasey.heirloomkitchen.ModInfo;
 import com.itmecasey.heirloomkitchen.neoforge.ChoppingRecipe;
 import com.itmecasey.heirloomkitchen.neoforge.CookingRecipe;
+import com.itmecasey.heirloomkitchen.neoforge.KitchenContent;
 import com.itmecasey.heirloomkitchen.neoforge.KitchenShapeless;
 import com.itmecasey.heirloomkitchen.neoforge.Meal;
 import java.util.ArrayList;
@@ -178,12 +179,32 @@ public final class Pages {
             for (int n = 1; n < examples[i].length; n++) {
                 foods.add(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(examples[i][n]))));
             }
-            List<List<ItemStack>> inputs = new ArrayList<>();
-            inputs.add(List.of(vessel));
-            foods.forEach(food -> inputs.add(List.of(food)));
-            pages.add(new Page(category("assembly/" + i), "assembly", inputs, ItemStack.EMPTY, Meal.compose(vessel, foods, false), ""));
+            pages.add(meal(Meal.compose(vessel, foods, false)));
         }
         return pages;
+    }
+
+    /** The page that makes one particular composed meal, or null when the stack is not one. */
+    public static Page meal(ItemStack stack) {
+        Meal meal = stack.get(KitchenContent.MEAL.get());
+        if (meal == null) {
+            return null;
+        }
+        List<List<ItemStack>> inputs = new ArrayList<>();
+        inputs.add(List.of(meal.emptied()));
+        meal.parts().forEach(part -> inputs.add(List.of(new ItemStack(Meal.item(part)))));
+        if (stack.has(KitchenContent.SEASONED.get())) {
+            inputs.add(BuiltInRegistries.ITEM.stream().map(ItemStack::new)
+                    .filter(spice -> spice.is(CookingRecipe.SEASONINGS)).toList());
+        }
+        return new Page(category("assembly/" + Integer.toHexString(meal.toString().hashCode())), "assembly", inputs, ItemStack.EMPTY,
+                stack.copyWithCount(1), "grid");
+    }
+
+    /** The example page that already shows this meal, if one does. */
+    public static boolean shown(ItemStack stack) {
+        Meal meal = stack.get(KitchenContent.MEAL.get());
+        return pages("assembly").stream().anyMatch(page -> meal != null && meal.equals(page.output().get(KitchenContent.MEAL.get())));
     }
 
     private static boolean possible(List<Ingredient> ingredients, Set<Item> results, Set<Item> made) {
@@ -208,6 +229,9 @@ public final class Pages {
 
     /** The line a page shows for its time. */
     public static Component timeLine(Page page) {
+        if (page.time().equals("grid")) {
+            return Component.empty();
+        }
         if (page.time().isEmpty() || page.time().equals("hands")) {
             return Component.translatable("gui." + ModInfo.ID + ".hands");
         }

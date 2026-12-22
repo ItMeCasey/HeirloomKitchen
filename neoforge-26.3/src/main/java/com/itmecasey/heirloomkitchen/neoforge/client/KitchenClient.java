@@ -21,7 +21,13 @@ public final class KitchenClient {
     public static void init() {
         BarelyCoreClient.screen(KitchenContent.MENU, KitchenScreen::new);
         BarelyCoreClient.blockEntityRenderer(() -> KitchenContent.STATION.get(), StationRenderer::new);
-        BarelyCoreClient.itemTooltip((stack, context, flag, lines) -> lines(stack, lines));
+        BarelyCoreClient.itemTooltip((stack, context, flag, lines) -> {
+            var meal = stack.get(KitchenContent.MEAL.get());
+            if (meal != null) {
+                lines.addAll(1, meal.lines(stack));
+            }
+            lines(stack, lines);
+        });
     }
 
     /** The buffs a dish gives, as a potion lists its effects, and whether it has gone stale. */
