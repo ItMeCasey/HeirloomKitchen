@@ -2,9 +2,9 @@
 
 | Field | CurseForge |
 |---|---|
-| Project ID | not created yet |
+| Project ID | 1894841 |
 | Name | Heirloom Kitchen |
-| Slug / URL | `heirloom-kitchen` (proposed) |
+| Slug / URL | `heirloom-kitchen` |
 | Mod id | `heirloomkitchen` |
 | Icon / logo | `branding/icon/icon_512.png` |
 | Class | Mods |
