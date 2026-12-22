@@ -1,17 +1,19 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-22
-Summary: Art made and stations and foods registered on NeoForge 26.3; no mechanics yet.
+Summary: Rebuilt blocks, cheeses, spices and tool items registered on NeoForge 26.3; no mechanics yet.
 Spend: none
 
 ## Artwork
-- [~] Food, drink and empty container sprites, unapproved by Casey (w:4)
-- [~] Station models, unapproved (w:3)
+- [x] Food, drink, cheese, spice and tool sprites approved for building (w:4)
+- [x] Block, tool and whisk concept art (w:2)
+- [~] Block and cheese wheel models rebuilt from the concepts, unseen in game (w:3)
 
 ## Foundation
 - [x] Repository, pinned scaffold and Command Center entry (w:1)
-- [~] Stations and foods registered with art, unseen by Casey in game (w:3)
-- [ ] Cooking, food bonuses and spoilage (w:5)
+- [~] Blocks, tools and foods registered with art, unseen by Casey in game (w:3)
+- [ ] Cooking, tools on blocks, food bonuses and spoilage (w:5)
+- [ ] Easy recipes option, wandering trader staples and viewer hiding (w:3)
 
 ## First iteration
 - [ ] Feature code (w:5)

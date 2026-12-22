@@ -1,91 +1,436 @@
-"""Kitchen station models, built from vanilla block textures. Run from anywhere: python art/scripts/blocks.py"""
-import io
+"""Kitchen block models: boxes with painted materials, baked into one atlas per block. python art/scripts/blocks.py
+
+Writes art/models/blocks/<name>_{idle,busy}.json and art/textures/blocks/<name>.png. The front faces north."""
+import itertools
 import json
-import zipfile
+import math
+import random
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 ART = Path(__file__).resolve().parent.parent
-JAR = zipfile.ZipFile(Path.home() / ".gradle/caches/fabric-loom/26.3/minecraft-client.jar")
+PPU = 2  # texture pixels per model unit: 32 px a block
+FACES = {"north": (0, 1), "south": (0, 1), "east": (2, 1), "west": (2, 1), "up": (0, 2), "down": (0, 2)}
+
+# name: (color, pattern)
+MATERIALS = {
+    "oak": ((168, 112, 64), "plank"), "oak_post": ((140, 90, 50), "post"), "dark": ((104, 66, 40), "plank"),
+    "dark_post": ((82, 52, 32), "post"), "stave": ((150, 96, 52), "post"), "pale": ((196, 150, 96), "plank"),
+    "endgrain": ((188, 130, 74), "endgrain"), "board": ((150, 100, 58), "plank"),
+    "iron": ((66, 68, 78), "metal"), "black": ((34, 34, 40), "metal"), "steel": ((164, 170, 182), "metal"),
+    "brass": ((212, 164, 66), "metal"), "copper": ((196, 106, 62), "metal"), "copper_hi": ((226, 140, 88), "metal"),
+    "brick": ((168, 78, 58), "brick"), "stone": ((132, 130, 128), "cobble"), "marble": ((196, 196, 200), "speckle"),
+    "soot": ((28, 24, 24), "speckle"), "coal": ((48, 40, 40), "cobble"),
+    "ember": ((255, 128, 32), "fire"), "flame": ((255, 196, 64), "fire"),
+    "mesh": ((70, 66, 66), "mesh"), "glass": ((200, 234, 244), "glass"), "ice": ((168, 214, 244), "speckle"),
+    "cloth": ((168, 46, 44), "weave"), "linen": ((222, 210, 184), "weave"), "cream": ((232, 220, 192), "speckle"),
+    "cheese": ((242, 184, 46), "speckle"), "cheese_in": ((250, 222, 122), "speckle"),
+    "rind_red": ((170, 44, 40), "speckle"), "meat": ((150, 56, 44), "speckle"), "sausage": ((128, 52, 36), "speckle"),
+    "ham": ((196, 110, 96), "speckle"), "bread": ((204, 142, 66), "speckle"), "crust": ((160, 98, 40), "speckle"),
+    "fish": ((140, 154, 170), "speckle"), "apple": ((190, 40, 38), "speckle"), "green": ((92, 140, 56), "speckle"),
+    "carrot": ((232, 130, 36), "speckle"), "salt": ((236, 240, 244), "speckle"), "milk": ((240, 244, 248), "speckle"),
+    "spice_red": ((186, 44, 30), "speckle"), "spice_gold": ((222, 160, 36), "speckle"), "spice_brown": ((132, 84, 46), "speckle"),
+}
+GLOWING = {"ember", "flame"}
 
 
-def box(x0, y0, z0, x1, y1, z1, tex):
-    faces = {f: {"texture": "#" + tex} for f in ("north", "south", "east", "west", "up", "down")}
-    return {"from": [x0, y0, z0], "to": [x1, y1, z1], "faces": faces}
+def box(x0, y0, z0, x1, y1, z1, material):
+    return {"from": [x0, y0, z0], "to": [x1, y1, z1], "material": material}
 
 
-def model(name, textures, elements):
-    textures = {k: f"minecraft:block/{v}" for k, v in textures.items()}
-    textures["particle"] = textures[next(iter(textures))]
-    (ART / "models" / "blocks").mkdir(parents=True, exist_ok=True)
-    (ART / "models" / "blocks" / f"{name}.json").write_text(
-        json.dumps({"parent": "minecraft:block/block", "textures": textures, "elements": elements}, indent=1) + "\n", encoding="utf-8")
+def shade(c, a):
+    return tuple(max(0, min(255, int(v + a))) for v in c[:3])
 
 
-def legs(tex, height, inset=1, width=2):
+def paint(material, w, h, rng):
+    base, pattern = MATERIALS[material]
+    image = Image.new("RGBA", (w, h))
+    grain = 14 if pattern in ("speckle", "cobble", "endgrain") else 7
+    for y in range(h):
+        for x in range(w):
+            image.putpixel((x, y), shade(base, rng.randint(-grain, grain)) + (255,))
+    d = ImageDraw.Draw(image)
+
+    def line(x0, y0, x1, y1, a):
+        d.line([x0, y0, x1, y1], fill=shade(base, a) + (255,))
+
+    if pattern == "glass":
+        d.rectangle([0, 0, w - 1, h - 1], fill=base + (60,), outline=base + (210,))
+        d.line([w // 4, h - 2, w // 4, 1], fill=(255, 255, 255, 140))
+        return image
+    if pattern == "plank":
+        for y in range(0, h, 7):
+            line(0, y, w, y, -46)
+            line(0, y + 1, w, y + 1, 20)
+            for _ in range(w // 8):
+                x = rng.randrange(w)
+                line(x, y + rng.randint(2, 5), x + rng.randint(3, 8), y + rng.randint(2, 5), rng.choice((-24, 18)))
+    elif pattern == "post":
+        for x in range(0, w, 6):
+            line(x, 0, x, h, -42)
+            line(x + 1, 0, x + 1, h, 22)
+            for _ in range(h // 8):
+                y = rng.randrange(h)
+                line(x + rng.randint(2, 4), y, x + rng.randint(2, 4), y + rng.randint(3, 7), -22)
+    elif pattern == "endgrain":
+        for y in range(0, h, 6):
+            for x in range(0, w, 6):
+                tone = 26 if (x // 6 + y // 6) % 2 else -30
+                for yy in range(y, min(h, y + 6)):
+                    for xx in range(x, min(w, x + 6)):
+                        image.putpixel((xx, yy), shade(base, tone + rng.randint(-8, 8)) + (255,))
+                d.rectangle([x + 2, y + 2, x + 3, y + 3], outline=shade(base, tone - 24) + (255,))
+    elif pattern == "brick":
+        for row, y in enumerate(range(0, h, 6)):
+            d.line([0, y, w, y], fill=(186, 172, 158, 255))
+            for x in range(row % 2 * 5, w, 10):
+                d.line([x, y, x, y + 5], fill=(186, 172, 158, 255))
+            line(0, y + 1, w, y + 1, 24)
+    elif pattern == "cobble":
+        for _ in range(w * h // 22 + 1):
+            x, y = rng.randrange(w), rng.randrange(h)
+            d.ellipse([x - 3, y - 2, x + 3, y + 2], fill=shade(base, rng.randint(-24, 28)) + (255,), outline=shade(base, -48) + (255,))
+    elif pattern == "weave":
+        for y in range(h):
+            for x in range(y % 2, w, 2):
+                image.putpixel((x, y), shade(base, -16) + (255,))
+    elif pattern == "mesh":
+        for y in range(h):
+            for x in range(w):
+                if (x + y) % 4 == 0 or (x - y) % 4 == 0:
+                    image.putpixel((x, y), (150, 144, 138, 255))
+    elif pattern == "fire":
+        for y in range(h):
+            for x in range(w):
+                heat = (y / max(1, h - 1)) * 90 - 50 + rng.randint(-40, 40)
+                image.putpixel((x, y), shade(base, heat) + (255,))
+    if pattern in ("metal", "plank", "post", "speckle", "weave") and w > 2 and h > 2:
+        k = 1.0 if pattern == "metal" else 0.6
+        line(0, 0, w - 1, 0, int(44 * k))
+        line(0, 0, 0, h - 1, int(26 * k))
+        line(0, h - 1, w - 1, h - 1, int(-44 * k))
+        line(w - 1, 0, w - 1, h - 1, int(-30 * k))
+    if pattern == "metal" and w >= 14 and h >= 14:
+        for x in (2, w - 4):
+            for y in (2, h - 4):
+                d.rectangle([x, y, x + 1, y + 1], fill=shade(base, -40) + (255,))
+                d.point((x, y), fill=shade(base, 70) + (255,))
+    return image
+
+
+def face_size(e, face):
+    return tuple(max(1, int(math.ceil((e["to"][i] - e["from"][i]) * PPU - 1e-6))) for i in FACES[face])
+
+
+def bake(name, models):
+    """One atlas for all of a block's models; faces of the same material and size share a patch."""
+    keys = sorted({(e["material"], *face_size(e, f)) for elements in models.values() for e in elements for f in FACES},
+                  key=lambda k: (-k[2], -k[1], k[0]))
+    size = 64
+    while True:
+        spots, x, y, row = {}, 0, 0, 0
+        for key in keys:
+            _, w, h = key
+            if x + w > size:
+                x, y, row = 0, y + row, 0
+            spots[key] = (x, y)
+            x, row = x + w, max(row, h)
+        if y + row <= size and max(k[1] for k in keys) <= size:
+            break
+        size *= 2
+    atlas = Image.new("RGBA", (size, size))
+    for (material, w, h), spot in spots.items():
+        atlas.paste(paint(material, w, h, random.Random(f"{material}{w}x{h}")), spot)
+    (ART / "textures/blocks").mkdir(parents=True, exist_ok=True)
+    atlas.save(ART / f"textures/blocks/{name}.png")
+    unit = 16 / size
+    texture = f"heirloomkitchen:block/{name}"
+    for model, elements in models.items():
+        out = []
+        for e in elements:
+            faces = {}
+            for f in FACES:
+                w, h = face_size(e, f)
+                x, y = spots[(e["material"], w, h)]
+                faces[f] = {"uv": [x * unit, y * unit, (x + w) * unit, (y + h) * unit], "texture": "#atlas"}
+            element = {"from": [round(v, 3) for v in e["from"]], "to": [round(v, 3) for v in e["to"]], "faces": faces}
+            if e["material"] in GLOWING:
+                element["light_emission"] = 15
+            out.append(element)
+        (ART / f"models/blocks/{model}.json").write_text(json.dumps(
+            {"parent": "minecraft:block/block", "textures": {"atlas": texture, "particle": texture}, "elements": out},
+            separators=(",", ":")) + "\n", encoding="utf-8")
+
+
+def settle(elements):
+    """Insets a face by 0.02 wherever two boxes share a plane, face the same way and overlap, which would flicker."""
+    boxes = [{**e, "from": list(e["from"]), "to": list(e["to"])} for e in elements]
+    for _ in range(40):
+        moved = False
+        for a, b in itertools.combinations(boxes, 2):
+            for axis in range(3):
+                for end, step in (("from", 0.02), ("to", -0.02)):
+                    if abs(a[end][axis] - b[end][axis]) < 1e-6 and all(
+                            min(a["to"][o], b["to"][o]) - max(a["from"][o], b["from"][o]) > 1e-6 for o in range(3) if o != axis):
+                        b[end][axis] = round(b[end][axis] + step, 3)
+                        moved = True
+        if not moved:
+            return boxes
+    raise ValueError("faces still share a plane")
+
+
+# ---- shapes
+
+def disc(cx, cz, r, y0, y1, material):
+    """Three slabs that read as a round shape seen from above."""
+    a, b = r * 0.45, r * 0.75
+    return [box(cx - r, y0, cz - a, cx + r, y1, cz + a, material),
+            box(cx - b, y0 + 0.02, cz - b, cx + b, y1 - 0.02, cz + b, material),
+            box(cx - a, y0 + 0.04, cz - r, cx + a, y1 - 0.04, cz + r, material)]
+
+
+def legs(material, y1, inset=1, width=2, y0=0):
     a, b = inset, 16 - inset - width
-    return [box(x, 0, z, x + width, height, z + width, tex) for x in (a, b) for z in (a, b)]
+    return [box(x, y0, z, x + width, y1, z + width, material) for x in (a, b) for z in (a, b)]
 
 
-def walls(tex, x0, y0, z0, x1, y1, z1, t=2):
-    return [box(x0, y0, z0, x1, y0 + t, z1, tex), box(x0, y0 + t, z0, x1, y1, z0 + t, tex), box(x0, y0 + t, z1 - t, x1, y1, z1, tex),
-            box(x0, y0 + t, z0 + t, x0 + t, y1, z1 - t, tex), box(x1 - t, y0 + t, z0 + t, x1, y1, z1 - t, tex)]
+def frame(x0, y0, x1, y1, z0, z1, material, t=1):
+    """Four bars around an opening in the front."""
+    return [box(x0, y0, z0, x1, y0 + t, z1, material), box(x0, y1 - t, z0, x1, y1, z1, material),
+            box(x0, y0 + t, z0, x0 + t, y1 - t, z1, material), box(x1 - t, y0 + t, z0, x1, y1 - t, z1, material)]
 
 
-def station(name, textures, idle, busy=None):
-    model(f"{name}_idle" if busy else name, textures, idle)
-    if busy:
-        model(f"{name}_busy", textures, idle + busy)
+# ---- the blocks: each returns (always there, added when in use)
+
+def butcher_block():
+    e = [box(0, 10, 0, 16, 14, 16, "endgrain"), box(0.5, 9, 0.5, 15.5, 10, 15.5, "dark")] + legs("dark_post", 9, 1, 2.5)
+    e += [box(3.5, 6.5, 2, 12.5, 8.5, 3, "dark"), box(3.5, 6.5, 13, 12.5, 8.5, 14, "dark"),
+          box(2, 2, 3.5, 3, 4, 12.5, "dark"), box(13, 2, 3.5, 14, 4, 12.5, "dark"), box(3, 2.5, 7, 13, 3.5, 9, "dark")]
+    # knife rail with a cleaver on the right side
+    e += [box(16, 11, 3, 16.4, 12, 13, "iron"), box(16.4, 7.5, 6, 16.8, 10.5, 10, "steel"), box(16.4, 10.5, 9, 16.8, 13, 10, "oak_post")]
+    busy = [box(3, 14, 4, 7, 15, 8, "apple"), box(8, 14, 5, 9, 15.2, 9, "cream"), box(9.6, 14, 5, 10.6, 15, 9, "cream"),
+            box(11, 14, 3, 13, 14.6, 5, "apple"), box(3, 14, 11, 10, 14.4, 13, "steel"), box(10, 14, 11.4, 13.5, 14.8, 12.6, "dark")]
+    return e, busy
 
 
-station("cutting_board", {"wood": "stripped_oak_log", "iron": "iron_block", "grip": "dark_oak_planks", "veg": "melon_side"},
-        [box(2, 0, 4, 14, 1, 12, "wood"), box(10, 1, 10, 14, 2, 11, "iron"), box(6, 1, 10, 10, 2, 11, "grip")],
-        [box(4, 1, 5, 9, 3, 8, "veg")])
-station("stove", {"body": "smooth_stone", "top": "iron_block", "door": "furnace_front", "fire": "furnace_front_on", "knob": "coal_block"},
-        [box(0, 0, 1, 16, 13, 16, "body"), box(0, 13, 0, 16, 14, 16, "top"), box(3, 14, 3, 7, 15, 7, "knob"), box(9, 14, 9, 13, 15, 13, "knob"),
-         box(3, 2, 0, 13, 9, 1, "door")], [box(4, 3, -0.1, 12, 8, 0, "fire")])
-station("cooking_pot", {"iron": "cauldron_side", "rim": "iron_block", "stew": "brown_mushroom_block"},
-        walls("iron", 2, 0, 2, 14, 10, 14) + [box(0, 7, 6, 2, 8, 10, "rim"), box(14, 7, 6, 16, 8, 10, "rim")],
-        [box(4, 2, 4, 12, 8, 12, "stew")])
-station("oven", {"brick": "bricks", "dark": "coal_block", "fire": "campfire_fire", "bread": "hay_block_side", "stone": "smooth_stone"},
-        [box(0, 0, 0, 16, 4, 16, "stone"), box(0, 4, 0, 3, 12, 16, "brick"), box(13, 4, 0, 16, 12, 16, "brick"), box(3, 4, 13, 13, 12, 16, "brick"),
-         box(0, 12, 0, 16, 16, 16, "brick"), box(3, 4, 12, 13, 12, 13, "dark")],
-        [box(4, 4, 8, 12, 6, 12, "fire"), box(5, 4, 3, 11, 7, 7, "bread")])
-station("grill", {"stone": "cobblestone", "iron": "iron_block", "coal": "coal_block", "ember": "magma", "meat": "nether_wart_block"},
-        walls("stone", 1, 0, 1, 15, 8, 15) + [box(3, 2, 3, 13, 4, 13, "coal")] + [box(x, 8, 2, x + 1, 9, 14, "iron") for x in (3, 6, 9, 12)],
-        [box(3, 4, 3, 13, 5, 13, "ember"), box(4, 9, 4, 8, 11, 9, "meat"), box(9, 9, 8, 12, 11, 12, "meat")])
-station("wood_smoker", {"wood": "spruce_planks", "log": "spruce_log", "iron": "iron_block", "dark": "coal_block", "fire": "campfire_fire"},
-        legs("log", 3) + [box(2, 3, 2, 14, 14, 14, "wood"), box(1, 14, 1, 15, 15, 15, "log"), box(10, 15, 10, 13, 16, 13, "iron"),
-                          box(5, 5, 1, 11, 12, 2, "dark")], [box(6, 5, 0.5, 10, 8, 1, "fire")])
-station("fermenting_crock", {"clay": "brown_terracotta", "lid": "terracotta", "foam": "mushroom_stem"},
-        [box(3, 0, 3, 13, 2, 13, "clay"), box(2, 2, 2, 14, 10, 14, "clay"), box(3, 10, 3, 13, 12, 13, "clay"), box(4, 12, 4, 12, 13, 12, "lid"),
-         box(7, 13, 7, 9, 15, 9, "lid")], [box(2, 10, 6, 3, 12, 10, "foam"), box(10, 13, 6, 12, 14, 8, "foam")])
-shelves = legs("post", 16, 0, 2) + [box(0, y, 0, 16, y + 1, 16, "wood") for y in (1, 8, 15)]
-station("aging_rack", {"wood": "spruce_planks", "post": "stripped_spruce_log", "cheese": "yellow_terracotta", "meat": "red_terracotta"}, shelves,
-        [box(2, 2, 3, 7, 5, 8, "cheese"), box(9, 2, 8, 14, 5, 13, "cheese"), box(4, 9, 5, 7, 14, 8, "meat"), box(10, 9, 9, 13, 14, 12, "meat")])
-station("butter_churn", {"wood": "spruce_planks", "band": "iron_block", "handle": "stripped_oak_log", "butter": "yellow_concrete"},
-        [box(4, 0, 4, 12, 11, 12, "wood"), box(3, 2, 3, 13, 3, 13, "band"), box(3, 8, 3, 13, 9, 13, "band"), box(5, 11, 5, 11, 12, 11, "wood"),
-         box(7, 12, 7, 9, 16, 9, "handle")], [box(5, 12, 5, 11, 13, 11, "butter")])
-station("cheese_press", {"wood": "oak_planks", "post": "stripped_oak_log", "iron": "iron_block", "curd": "mushroom_stem"},
-        [box(1, 0, 3, 15, 3, 13, "wood"), box(1, 3, 6, 3, 16, 10, "post"), box(13, 3, 6, 15, 16, 10, "post"), box(3, 14, 6, 13, 16, 10, "post"),
-         box(7, 10, 7, 9, 14, 9, "iron"), box(4, 9, 4, 12, 10, 12, "wood")], [box(5, 3, 5, 11, 9, 11, "curd")])
-station("mixing_bowl", {"clay": "white_terracotta", "rim": "light_blue_terracotta", "dough": "birch_planks", "handle": "stripped_oak_log"},
-        walls("clay", 3, 0, 3, 13, 7, 13) + [box(3, 7, 3, 13, 8, 4, "rim"), box(3, 7, 12, 13, 8, 13, "rim")],
-        [box(5, 2, 5, 11, 6, 11, "dough"), box(9, 6, 7, 10, 13, 8, "handle")])
-station("kettle", {"copper": "copper_block", "dark": "coal_block", "steam": "white_wool"},
-        [box(4, 0, 4, 12, 7, 12, "copper"), box(5, 7, 5, 11, 8, 11, "copper"), box(7, 8, 7, 9, 9, 9, "dark"), box(12, 3, 7, 15, 4, 9, "copper"),
-         box(14, 4, 7, 15, 7, 9, "copper"), box(3, 9, 7, 4, 11, 9, "dark"), box(3, 11, 7, 13, 12, 9, "dark"), box(12, 8, 7, 13, 11, 9, "dark")],
-        [box(14, 8, 7, 16, 10, 9, "steam")])
-station("still", {"copper": "copper_block", "pipe": "cut_copper", "stone": "smooth_stone", "glass": "glass", "spirit": "honey_block_top"},
-        [box(1, 0, 3, 10, 3, 13, "stone"), box(2, 3, 4, 9, 10, 12, "copper"), box(3, 10, 5, 8, 12, 11, "copper"), box(5, 12, 7, 7, 15, 9, "pipe"),
-         box(7, 14, 7, 14, 15, 9, "pipe"), box(13, 7, 7, 14, 14, 9, "pipe"), box(11, 0, 6, 16, 7, 11, "glass")], [box(12, 1, 7, 15, 5, 10, "spirit")])
-station("curing_barrel", {"wood": "barrel_side", "top": "barrel_top", "open": "barrel_top_open", "salt": "calcite"},
-        walls("wood", 2, 0, 2, 14, 14, 14), [box(4, 2, 4, 12, 12, 12, "salt")])
-station("ice_box", {"wood": "birch_planks", "iron": "iron_block", "ice": "packed_ice", "trim": "stripped_birch_log"},
-        [box(1, 0, 1, 15, 2, 15, "trim"), box(1, 2, 2, 15, 14, 15, "wood"), box(1, 14, 1, 15, 16, 15, "trim"), box(12, 7, 1, 13, 11, 2, "iron"),
-         box(2, 9, 1.5, 4, 10, 2, "iron"), box(2, 3, 1.5, 4, 4, 2, "iron")], [box(3, 2, 1.4, 13, 3, 2, "ice")])
-station("feast_table", {"wood": "dark_oak_planks", "leg": "stripped_dark_oak_log", "cloth": "red_wool", "plate": "quartz_block_top",
-                        "food": "hay_block_side", "meat": "nether_wart_block"},
-        legs("leg", 11, 1, 3) + [box(0, 11, 0, 16, 13, 16, "wood"), box(5, 13, 0, 11, 13.2, 16, "cloth")],
-        [box(2, 13, 2, 6, 14, 6, "plate"), box(10, 13, 10, 14, 14, 14, "plate"), box(6, 13.2, 6, 11, 16, 10, "meat"), box(11, 13, 3, 14, 15, 6, "food")])
+def stove():
+    e = legs("black", 2, 0.5, 2) + [box(0.5, 2, 1, 15.5, 13, 15, "iron"), box(0, 13, 0, 16, 14, 16, "black"),
+                                     box(0, 1.6, 0.6, 16, 2, 15.4, "black")]
+    e += [box(1, 11.2, 0, 15, 11.8, 0.6, "brass"), box(2, 11.3, 0.6, 2.6, 11.7, 1, "brass"), box(13.4, 11.3, 0.6, 14, 11.7, 1, "brass")]
+    e += frame(3, 3, 13, 10, 0.3, 1, "black") + [box(5, 8, 0, 11, 8.6, 0.3, "brass")]
+    e += [box(4, 4, 0.6, 12, 5, 1, "iron"), box(4, 6, 0.6, 12, 6.6, 1, "iron")]
+    for x in (1.5, 13):
+        e += [box(x, 5, 0.4, x + 1.5, 6.5, 1, "brass"), box(x, 8, 0.4, x + 1.5, 9.5, 1, "brass")]
+    for x in (4.5, 11.5):
+        e += disc(x, 6, 2.8, 14, 14.5, "iron") + disc(x, 6, 1.4, 14.5, 14.8, "soot")
+    e += disc(12, 13, 1.6, 14, 20, "black") + disc(12, 13, 2.1, 20, 21, "iron")
+    e += [box(15.5, 4, 4, 15.8, 10, 12, "black"), box(0.2, 4, 4, 0.5, 10, 12, "black"), box(3, 3, 15, 13, 11, 15.4, "black")]
+    busy = [box(4, 4.2, 0.65, 12, 5.8, 0.95, "ember"), box(5, 6.8, 0.7, 11, 8, 0.96, "flame")]
+    busy += disc(4.5, 6, 2.2, 14.8, 15, "ember")
+    return e, busy
+
+
+def oven():
+    e = [box(0, 0, 0, 16, 2, 16, "stone"), box(0.5, 2, 0.5, 15.5, 4, 15.5, "stone"), box(0, 4, 0, 16, 5, 16, "marble")]
+    e += [box(1, 5, 1, 4, 12, 15, "brick"), box(12, 5, 1, 15, 12, 15, "brick"), box(4, 5, 12, 12, 12, 15, "brick"),
+          box(4, 5, 11.5, 12, 12, 12, "soot")]
+    # the arched mouth and dome, stepped
+    e += [box(4, 10, 1, 5.5, 12, 12, "brick"), box(10.5, 10, 1, 12, 12, 12, "brick"), box(5.5, 11, 1, 10.5, 12, 12, "brick")]
+    e += [box(1.5, 12, 1.5, 14.5, 14, 14.5, "brick"), box(3, 14, 3, 13, 15.5, 13, "brick"), box(5, 15.5, 5, 11, 16.5, 11, "brick")]
+    e += [box(3.5, 5, 0.3, 4.3, 10.5, 1, "stone"), box(11.7, 5, 0.3, 12.5, 10.5, 1, "stone"), box(5, 11.2, 0.3, 11, 12.4, 1, "stone"),
+          box(4.3, 10.2, 0.4, 5.6, 11.5, 1, "stone"), box(10.4, 10.2, 0.4, 11.7, 11.5, 1, "stone")]
+    e += disc(11, 11, 1.6, 15, 19, "stone")
+    busy = [box(4.5, 5, 9, 11.5, 6, 11.4, "coal"), box(5, 6, 10, 7, 8.5, 11, "flame"), box(7, 6, 10.2, 9, 9.5, 11.2, "ember"),
+            box(9, 6, 10, 11, 8, 11, "flame"), box(5.5, 5, 0, 10.5, 5.5, 7, "pale"), box(6, 5.5, 2, 10, 7.5, 6, "bread"),
+            box(6.8, 7.5, 2.5, 9.2, 8, 5.5, "crust")]
+    return e, busy
+
+
+def grill():
+    e = [box(1, 0, 1, 15, 3, 15, "stone"), box(1, 3, 1, 3, 10, 15, "stone"), box(13, 3, 1, 15, 10, 15, "stone"),
+         box(3, 3, 13, 13, 10, 15, "stone"), box(3, 3, 1, 13, 5, 3, "stone"), box(3, 3, 3, 13, 4, 13, "coal")]
+    e += [box(0.5, 10, 0.5, 3.5, 11, 15.5, "marble"), box(12.5, 10, 0.5, 15.5, 11, 15.5, "marble"), box(3.5, 10, 13, 12.5, 11, 15.5, "marble")]
+    e += [box(x, 9, 1, x + 0.6, 9.6, 13, "iron") for x in (3.4, 5.2, 7, 8.8, 10.6, 12)]
+    e += [box(3, 8.6, 1.4, 13, 9, 2, "black"), box(3, 8.6, 11.8, 13, 9, 12.4, "black"), box(4, 7.5, 0.2, 12, 8.3, 1, "black")]
+    busy = [box(3.5, 4, 3.5, 12.5, 5, 12.5, "ember"), box(5, 5, 6, 7, 6.5, 8, "flame"),
+            box(3.8, 9.6, 3, 5.4, 11, 11, "sausage"), box(6.2, 9.6, 3, 7.8, 11, 11, "sausage"),
+            box(8.6, 9.6, 4, 12, 10.8, 10, "meat"), box(9.2, 10.8, 5, 11.4, 11, 9, "sausage")]
+    return e, busy
+
+
+def kitchen_counter():
+    e = [box(1, 0, 2, 15, 1.5, 15, "black"), box(0.5, 1.5, 1, 15.5, 13, 16, "dark"), box(0, 13, 0, 16, 15, 16, "marble")]
+    e += frame(1, 9, 15, 12.5, 0.4, 1, "oak", 0.6) + [box(1.6, 9.6, 0.7, 14.4, 11.9, 1, "oak"), box(6, 10.4, 0.1, 10, 11.2, 0.7, "brass")]
+    for x0, x1, knob in ((1, 7.8, 6.4), (8.2, 15, 9)):
+        e += frame(x0, 2, x1, 8.6, 0.4, 1, "oak", 0.8) + [box(x0 + 0.8, 2.8, 0.7, x1 - 0.8, 7.8, 1, "oak_post"),
+                                                          box(knob, 5.5, 0.1, knob + 0.8, 7, 0.7, "brass")]
+    e += [box(15.5, 3, 3, 15.8, 11, 14, "oak"), box(0.2, 3, 3, 0.5, 11, 14, "oak")]
+    busy = [box(3, 15, 4, 10, 15.6, 11, "pale"), box(4.5, 15.6, 5.5, 8.5, 17, 9.5, "cream"), box(11, 15, 9, 14, 17, 12, "linen")]
+    return e, busy
+
+
+def cellar_barrel():
+    e = [box(1, 0, 2, 3, 3, 14, "dark_post"), box(13, 0, 2, 15, 3, 14, "dark_post"), box(3, 1, 3, 13, 2, 4, "dark"),
+         box(3, 1, 12, 13, 2, 13, "dark")]
+    # lying along z: stacked slabs make the round end
+    for z0, z1, grow, mat in ((1, 4, 0, "stave"), (4, 12, 0.6, "stave"), (12, 15, 0, "stave"),
+                              (2.6, 3.8, 0.3, "iron"), (12.2, 13.4, 0.3, "iron")):
+        for k, (w, y0, y1) in enumerate(((4, 2.6, 4), (5.6, 4, 6), (6.4, 6, 11), (5.6, 11, 13), (4, 13, 14.4))):
+            e.append(box(8 - w - grow, y0 - (grow if k == 0 else 0), z0, 8 + w + grow, y1 + (grow if k == 4 else 0), z1, mat))
+    e += [box(4, 5, 0.7, 12, 12, 1, "pale"), box(7.2, 5.5, -0.5, 8.8, 7, 0.7, "brass"), box(7.6, 4.4, -0.5, 8.4, 5.5, 0.1, "brass"),
+          box(7.4, 7, -0.3, 8.6, 7.6, 0.3, "brass")]
+    busy = [box(6.5, 14.4, 6.5, 9.5, 15.4, 9.5, "cream"), box(7.3, 15.4, 7.3, 8.7, 17, 8.7, "glass"), box(7.7, 3.2, -0.4, 8.3, 4.4, 0, "spice_red")]
+    return e, busy
+
+
+def wood_smoker():
+    e = legs("dark_post", 2, 1.5, 2) + [box(1.5, 2, 2, 14.5, 3, 14.5, "dark"), box(2, 3, 12.5, 14, 13, 14, "dark"),
+                                         box(2, 3, 2.5, 3.5, 13, 12.5, "dark"), box(12.5, 3, 2.5, 14, 13, 12.5, "dark")]
+    e += [box(3.5, 3, 2.5, 12.5, 4, 12.5, "soot"), box(3.5, 12, 2.5, 12.5, 13, 12.5, "dark")]
+    e += frame(2, 3, 14, 13, 1.6, 2.5, "oak", 1.2)
+    # shingled roof with a chimney
+    e += [box(0.5, 13, 0.5, 15.5, 14, 15.5, "board"), box(2, 14, 1, 14, 15, 15, "dark"), box(4, 15, 1.5, 12, 16, 14.5, "board"),
+          box(6, 16, 2, 10, 16.8, 14, "dark")]
+    e += [box(9.5, 16, 9, 12.5, 19, 12, "iron"), box(9, 19, 8.5, 13, 19.6, 12.5, "black")]
+    e += [box(4, 10.6, 6.5, 12, 11, 7, "iron")]
+    busy = [box(5, 6.5, 6, 6.6, 10.6, 7.5, "fish"), box(7.4, 5.8, 6, 9.2, 10.6, 8, "ham"), box(10, 6.8, 6, 11.4, 10.6, 7.5, "sausage"),
+            box(4, 4, 4, 12, 4.8, 11, "coal"), box(5, 4.8, 8, 7, 5.6, 10, "ember"), box(9, 4.8, 5, 11, 5.4, 7, "ember")]
+    return e, busy
+
+
+def still():
+    e = [box(0.5, 0, 2, 10.5, 2, 14, "stone"), box(1.5, 2, 3, 9.5, 3, 13, "brick")]
+    e += disc(5.5, 8, 4.4, 3, 5, "copper") + disc(5.5, 8, 5, 5, 9, "copper_hi") + disc(5.5, 8, 4.2, 9, 11, "copper")
+    e += disc(5.5, 8, 5.2, 6.2, 6.9, "brass") + disc(5.5, 8, 2, 11, 13.5, "copper_hi") + disc(5.5, 8, 2.6, 13.5, 14.2, "brass")
+    e += [box(5, 14.2, 7.5, 6, 16, 8.5, "copper"), box(6, 15, 7.5, 13.5, 16, 8.5, "copper"), box(12.5, 10, 7.5, 13.5, 15, 8.5, "copper")]
+    e += disc(13, 8, 2.8, 0, 9, "stave") + disc(13, 8, 3, 1.5, 2.3, "iron") + disc(13, 8, 3, 6.5, 7.3, "iron")
+    e += [box(11.6, 9, 6.6, 14.4, 9.6, 9.4, "copper"), box(12.6, 3.5, 3.5, 13.4, 4.3, 5.3, "brass")]
+    e += [box(11.5, 0, 1, 14.5, 0.4, 4, "glass"), box(11.5, 0.4, 1, 14.5, 2.6, 4, "glass"), box(12.4, 2.6, 1.9, 13.6, 3.4, 3.1, "glass")]
+    busy = [box(12, 0.6, 1.5, 14, 2.2, 3.5, "spice_gold"), box(12.8, 2.8, 2.6, 13.2, 3.8, 3.4, "spice_gold"),
+            box(2.5, 0.4, 1.6, 8.5, 1.8, 2, "ember")]
+    return e, busy
+
+
+def aging_rack():
+    e = legs("dark_post", 16, 0, 1.6)
+    for y in (1, 6, 11):
+        e += [box(0.4, y, 0.6, 15.6, y + 0.8, 15.4, "oak")]
+    e += [box(1.6, 15, 0.2, 14.4, 16, 1.2, "dark"), box(1.6, 15, 14.8, 14.4, 16, 15.8, "dark")]
+    busy = []
+    for x, y, mat in ((4.2, 1.8, "cheese"), (11.8, 1.8, "rind_red"), (4.2, 6.8, "cream"), (11.8, 6.8, "cheese")):
+        busy += disc(x, 4.6, 3.4, y, y + 3.4, mat)
+    busy += disc(8, 11, 3.4, 11.8, 14.4, "cheese_in")
+    busy += [box(x, 9, 2, x + 0.3, 11, 2.3, "linen") for x in (8, )] + [box(7.4, 6.8, 1.4, 8.9, 9, 2.9, "sausage")]
+    return e, busy
+
+
+def ice_box():
+    e = legs("dark_post", 1.5, 1, 2) + [box(1, 1.5, 2, 15, 14, 15, "pale"), box(0.5, 1.5, 1.5, 15.5, 2.5, 15.5, "oak"),
+                                        box(0.5, 14, 1, 15.5, 16, 15.5, "oak")]
+    e += frame(1.5, 8.5, 14.5, 13.5, 1.2, 2, "oak", 0.8) + frame(1.5, 3, 14.5, 8, 1.2, 2, "oak", 0.8)
+    e += [box(11.5, 10, 0.4, 12.5, 12.4, 2, "steel"), box(11.5, 4.5, 0.4, 12.5, 6.9, 2, "steel")]
+    e += [box(x, y, 0.8, x + 1.2, y + 0.9, 1.2, "iron") for x in (1.6, ) for y in (4, 6.2, 9.5, 11.8)]
+    e += [box(15, 3, 3, 15.3, 13, 14, "oak"), box(0.7, 3, 3, 1, 13, 14, "oak")]
+    busy = [box(3, 2.5, 0.9, 6, 3.6, 2, "ice"), box(6.5, 2.5, 1.1, 8.5, 4.2, 2, "ice"), box(9, 2.5, 0.8, 12, 3.3, 2, "ice"),
+            box(4, 16, 5, 7, 18, 8, "ice"), box(8, 16, 7, 12, 17.4, 11, "ice")]
+    return e, busy
+
+
+def feast_table():
+    e = legs("dark_post", 11, 1, 2.6) + [box(0, 11, 0, 16, 13, 16, "dark"), box(3.6, 2.5, 7, 12.4, 4, 9, "dark"),
+                                         box(1.5, 2.5, 3.6, 3.1, 4, 12.4, "dark"), box(12.9, 2.5, 3.6, 14.5, 4, 12.4, "dark")]
+    e += [box(4.5, 13, -0.2, 11.5, 13.2, 16.2, "cloth"), box(4.5, 9, -0.4, 11.5, 13.2, -0.2, "cloth"),
+          box(4.5, 9, 16.2, 11.5, 13.2, 16.4, "cloth")]
+    busy = disc(8, 8, 3.2, 13.2, 13.7, "steel")
+    busy += [box(6, 13.7, 6.2, 10, 16, 9.8, "crust"), box(5.2, 13.7, 6.4, 6, 14.8, 7.4, "bread"), box(5.2, 13.7, 8.6, 6, 14.8, 9.6, "bread")]
+    for x, z in ((2.5, 3.5), (13.5, 12.5)):
+        busy += disc(x, z, 2, 13, 13.4, "milk") + [box(x - 1, 13.4, z - 1, x + 1, 14.4, z + 1, "green")]
+    busy += disc(13, 3.5, 2.2, 13, 14.6, "bread")
+    busy += [box(2, 13, 12, 3, 15.5, 13, "brass"), box(2.2, 15.5, 12.2, 2.8, 16.6, 12.8, "flame")]
+    return e, busy
+
+
+def larder():
+    e = legs("dark_post", 1.5, 1, 2) + [box(1, 1.5, 2.5, 2, 15, 15, "oak_post"), box(14, 1.5, 2.5, 15, 15, 15, "oak_post"),
+                                        box(2, 1.5, 14, 14, 15, 15, "dark"), box(2, 1.5, 2.5, 14, 2.5, 14, "dark"),
+                                        box(0.5, 15, 1.5, 15.5, 16, 15.5, "oak"), box(1.5, 16, 2.5, 14.5, 16.6, 14.5, "dark")]
+    e += [box(2, y, 3, 14, y + 0.6, 14, "board") for y in (6, 10.5)]
+    closed = []
+    for x0, x1, h in ((2, 7.95, 6.6), (8.05, 14, 8.6)):
+        closed += frame(x0, 2, x1, 15, 1.8, 2.8, "oak", 1) + [box(x0 + 1, 8, 1.9, x1 - 1, 9, 2.7, "oak"),
+                                                             box(x0 + 1, 9, 2.2, x1 - 1, 14, 2.5, "mesh"),
+                                                             box(x0 + 1, 3, 2.2, x1 - 1, 8, 2.5, "oak_post"),
+                                                             box(h, 7.4, 1.2, h + 0.8, 9.6, 1.8, "iron")]
+    for x in (2.2, 13):
+        closed += [box(x, y, 1.5, x + 0.8, y + 1, 1.8, "iron") for y in (3.5, 12.5)]
+    # open: the doors swung out to the sides, shelves stocked
+    stocked = [box(1.2, 2, -3, 2, 15, 2.5, "oak"), box(14, 2, -3, 14.8, 15, 2.5, "oak"),
+               box(2.6, 2.5, 5, 6, 5.6, 9, "linen"), box(7, 2.5, 6, 10, 5, 10, "linen"), box(10.5, 2.5, 4, 13.5, 4.5, 7, "crust")]
+    stocked += disc(5.2, 6, 2.4, 6.6, 9, "cheese") + [box(9, 6.6, 4, 11, 9.4, 6, "spice_red"), box(11.5, 6.6, 4, 13.5, 9.4, 6, "spice_gold")]
+    stocked += [box(x, 11.1, 4, x + 1.8, 13.4, 5.8, m) for x, m in ((2.8, "spice_brown"), (5.2, "green"), (7.6, "cream"))]
+    stocked += [box(x, 11.6, 5, x + 1, 15, 6, "sausage") for x in (10.4, 12.2)]
+    return e, closed, stocked
+
+
+def spice_rack():
+    e = [box(1, 1, 15, 15, 15, 16, "dark"), box(0, 0, 11, 1.2, 16, 16, "oak_post"), box(14.8, 0, 11, 16, 16, 16, "oak_post")]
+    for y in (0.5, 5.5, 10.5):
+        e += [box(1.2, y, 11, 14.8, y + 0.8, 15, "oak"), box(1.2, y + 1.8, 11, 14.8, y + 2.4, 11.5, "oak")]
+    e += [box(1.2, 15, 11, 14.8, 16, 15, "oak")]
+    busy = []
+    fills = ("salt", "soot", "spice_brown", "spice_red", "spice_gold", "green", "spice_red", "cream", "spice_gold", "spice_brown", "green", "salt")
+    for i, fill in enumerate(fills):
+        x, y = 2 + i % 4 * 3.2, (1.3, 6.3, 11.3)[i // 4]
+        busy += [box(x, y, 12, x + 2.4, y + 2.6, 14.4, fill), box(x + 0.4, y + 2.6, 12.4, x + 2, y + 3.4, 14, "pale")]
+    return e, busy
+
+
+# wheel name: (rind, inside)
+WHEELS = {
+    "cheddar": ((240, 140, 20), (250, 176, 44)), "gouda": ((180, 32, 36), (250, 198, 56)), "swiss": ((240, 190, 50), (250, 220, 110)),
+    "parmesan": ((196, 148, 84), (240, 214, 150)), "brie": ((236, 236, 232), (248, 226, 150)), "camembert": ((230, 230, 224), (244, 218, 140)),
+    "blue_cheese": ((216, 206, 170), (228, 224, 196)), "provolone": ((236, 204, 110), (248, 226, 150)), "havarti": ((236, 216, 156), (248, 232, 180)),
+    "monterey_jack": ((240, 230, 196), (248, 242, 216)), "colby": ((236, 140, 24), (250, 190, 70)), "pepper_jack": ((236, 220, 170), (246, 236, 200)),
+    "gruyere": ((168, 120, 40), (232, 190, 80)), "manchego": ((84, 72, 56), (238, 214, 140)), "pecorino": ((40, 36, 36), (236, 212, 136)),
+    "muenster": ((226, 112, 20), (248, 220, 170)), "edam": ((194, 30, 34), (248, 208, 90)), "stilton": ((188, 170, 128), (232, 226, 196)),
+    "smoked_gouda": ((110, 60, 30), (220, 162, 68)), "sheep_cheese": ((216, 200, 164), (244, 236, 208)),
+}
+
+
+def wheel(name):
+    rind, inside = f"rind_{name}", f"inside_{name}"
+    board = disc(8, 8, 7.4, 0, 1.2, "board")
+    whole = disc(8, 8, 6, 1.2, 7, rind)
+    # cut: the front-right quarter is gone, its wedge lies beside the wheel
+    cut = [box(2, 1.2, 5.3, 8, 7, 10.7, rind), box(3.5, 1.24, 3.5, 8, 6.96, 12.5, rind), box(8, 1.22, 8, 14, 6.98, 10.7, rind),
+           box(8, 1.26, 10.7, 12.5, 6.94, 12.5, rind), box(5.3, 1.28, 2, 8, 6.92, 14, rind), box(8, 1.3, 12.5, 10.7, 6.9, 14, rind),
+           box(8, 1.5, 3, 8.2, 6.7, 8, inside), box(8.2, 1.5, 7.8, 13.6, 6.7, 8, inside),
+           box(10.5, 1.2, 2.5, 13, 5, 5.5, inside), box(13, 1.22, 2.5, 13.6, 4.98, 5.5, rind)]
+    return board, whole, cut
+
+
+STATIONS = (butcher_block, stove, oven, grill, kitchen_counter, cellar_barrel, wood_smoker, still, aging_rack, ice_box, feast_table,
+            larder, spice_rack)
+
+
+def main():
+    out = ART / "models/blocks"
+    out.mkdir(parents=True, exist_ok=True)
+    for folder in (out, ART / "textures/blocks"):
+        for old in folder.glob("*"):
+            old.unlink()
+    for build in STATIONS:
+        name, parts = build.__name__, build()
+        idle = parts[0] + parts[1] if len(parts) == 3 else parts[0]
+        busy = parts[0] + parts[-1]
+        bake(name, {f"{name}_idle": settle(idle), f"{name}_busy": settle(busy)})
+    for cheese, (rind, inside) in WHEELS.items():
+        MATERIALS[f"rind_{cheese}"] = (rind, "speckle")
+        MATERIALS[f"inside_{cheese}"] = (inside, "speckle")
+        board, whole, cut = wheel(cheese)
+        bake(f"{cheese}_wheel", {f"{cheese}_wheel_idle": settle(board + whole), f"{cheese}_wheel_busy": settle(board + cut)})
+
+
+if __name__ == "__main__":
+    main()

@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "heirloomkitchen:block/kettle_idle"
+  "model": "heirloomkitchen:item/kettle"
  }
 }

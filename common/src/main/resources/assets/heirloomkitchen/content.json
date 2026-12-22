@@ -1,100 +1,169 @@
 {
  "blocks": [
   {
-   "id": "cutting_board",
-   "type": "staged",
-   "item": true,
-   "stages": 2
+   "id": "butcher_block",
+   "type": "station",
+   "item": true
   },
   {
    "id": "stove",
-   "type": "staged",
-   "item": true,
-   "stages": 2
-  },
-  {
-   "id": "cooking_pot",
-   "type": "staged",
-   "item": true,
-   "stages": 2
+   "type": "station",
+   "item": true
   },
   {
    "id": "oven",
-   "type": "staged",
-   "item": true,
-   "stages": 2
+   "type": "station",
+   "item": true
   },
   {
    "id": "grill",
-   "type": "staged",
-   "item": true,
-   "stages": 2
+   "type": "station",
+   "item": true
+  },
+  {
+   "id": "kitchen_counter",
+   "type": "station",
+   "item": true
+  },
+  {
+   "id": "cellar_barrel",
+   "type": "station",
+   "item": true
   },
   {
    "id": "wood_smoker",
-   "type": "staged",
-   "item": true,
-   "stages": 2
-  },
-  {
-   "id": "fermenting_crock",
-   "type": "staged",
-   "item": true,
-   "stages": 2
-  },
-  {
-   "id": "aging_rack",
-   "type": "staged",
-   "item": true,
-   "stages": 2
-  },
-  {
-   "id": "butter_churn",
-   "type": "staged",
-   "item": true,
-   "stages": 2
-  },
-  {
-   "id": "cheese_press",
-   "type": "staged",
-   "item": true,
-   "stages": 2
-  },
-  {
-   "id": "mixing_bowl",
-   "type": "staged",
-   "item": true,
-   "stages": 2
-  },
-  {
-   "id": "kettle",
-   "type": "staged",
-   "item": true,
-   "stages": 2
+   "type": "station",
+   "item": true
   },
   {
    "id": "still",
-   "type": "staged",
-   "item": true,
-   "stages": 2
+   "type": "station",
+   "item": true
   },
   {
-   "id": "curing_barrel",
-   "type": "staged",
-   "item": true,
-   "stages": 2
+   "id": "aging_rack",
+   "type": "station",
+   "item": true
   },
   {
    "id": "ice_box",
-   "type": "staged",
-   "item": true,
-   "stages": 2
+   "type": "station",
+   "item": true
   },
   {
    "id": "feast_table",
-   "type": "staged",
-   "item": true,
-   "stages": 2
+   "type": "station",
+   "item": true
+  },
+  {
+   "id": "larder",
+   "type": "station",
+   "item": true
+  },
+  {
+   "id": "spice_rack",
+   "type": "station",
+   "item": true
+  },
+  {
+   "id": "blue_cheese_wheel",
+   "type": "station",
+   "item": true
+  },
+  {
+   "id": "brie_wheel",
+   "type": "station",
+   "item": true
+  },
+  {
+   "id": "camembert_wheel",
+   "type": "station",
+   "item": true
+  },
+  {
+   "id": "cheddar_wheel",
+   "type": "station",
+   "item": true
+  },
+  {
+   "id": "colby_wheel",
+   "type": "station",
+   "item": true
+  },
+  {
+   "id": "edam_wheel",
+   "type": "station",
+   "item": true
+  },
+  {
+   "id": "gouda_wheel",
+   "type": "station",
+   "item": true
+  },
+  {
+   "id": "gruyere_wheel",
+   "type": "station",
+   "item": true
+  },
+  {
+   "id": "havarti_wheel",
+   "type": "station",
+   "item": true
+  },
+  {
+   "id": "manchego_wheel",
+   "type": "station",
+   "item": true
+  },
+  {
+   "id": "monterey_jack_wheel",
+   "type": "station",
+   "item": true
+  },
+  {
+   "id": "muenster_wheel",
+   "type": "station",
+   "item": true
+  },
+  {
+   "id": "parmesan_wheel",
+   "type": "station",
+   "item": true
+  },
+  {
+   "id": "pecorino_wheel",
+   "type": "station",
+   "item": true
+  },
+  {
+   "id": "pepper_jack_wheel",
+   "type": "station",
+   "item": true
+  },
+  {
+   "id": "provolone_wheel",
+   "type": "station",
+   "item": true
+  },
+  {
+   "id": "sheep_cheese_wheel",
+   "type": "station",
+   "item": true
+  },
+  {
+   "id": "smoked_gouda_wheel",
+   "type": "station",
+   "item": true
+  },
+  {
+   "id": "stilton_wheel",
+   "type": "station",
+   "item": true
+  },
+  {
+   "id": "swiss_wheel",
+   "type": "station",
+   "item": true
   }
  ],
  "items": [
@@ -126,12 +195,24 @@
   "caesar_salad",
   "cake_batter",
   "calzone",
+  "camembert",
   "candied_nuts",
   "caramels",
   "carrot_cake",
   "cheddar",
+  "cheese_and_crackers",
+  "cheese_board",
+  "cheese_bread_roll",
+  "cheese_danish",
+  "cheese_fondue",
+  "cheese_omelette",
+  "cheese_pizza_slice",
+  "cheese_quesadilla",
+  "cheese_sauce",
   "cheese_straws",
+  "cheeseburger",
   "cheesecake",
+  "cheesy_baked_potato",
   "cherry_pie",
   "chicken_noodle_soup",
   "chicken_sandwich",
@@ -145,11 +226,14 @@
   "cinnamon_bread",
   "cinnamon_roll",
   "coconut_macaroons",
+  "colby",
   "coleslaw",
   "corn_chowder",
   "corn_flatbread",
   "cornbread",
+  "cottage_cheese",
   "crayfish_boil",
+  "cream_cheese",
   "cream_jug",
   "cream_puff",
   "crepe",
@@ -162,13 +246,17 @@
   "dried_fruit_pouch",
   "dried_noodles",
   "dumplings",
+  "edam",
   "egg_fried_rice",
+  "feta",
   "fettuccine",
   "fig_galette",
   "fish_sandwich",
   "flour_sack",
+  "french_onion_soup",
   "french_toast",
   "fried_catfish",
+  "fried_cheese_sticks",
   "fried_eggs",
   "fruit_cake",
   "fruit_leather",
@@ -178,14 +266,19 @@
   "gingerbread_cookie",
   "glazed_ham",
   "goat_cheese",
+  "gouda",
   "greek_salad",
   "grilled_cheese",
   "grilled_trout",
+  "gruyere",
+  "halloumi",
   "ham_sandwich",
   "hardtack",
   "harvest_feast",
+  "havarti",
   "hazelnut_torte",
   "herb_focaccia",
+  "herbed_goat_cheese",
   "honey_cake",
   "honey_drops",
   "honey_fruit_yogurt",
@@ -197,15 +290,22 @@
   "leek_potato_soup",
   "lemon_meringue_pie",
   "lime_tart",
+  "loaded_nachos",
   "lollipop",
   "macaron",
+  "macaroni_and_cheese",
+  "macaroni_gratin",
+  "manchego",
   "mango_sorbet",
   "maple_butter",
   "margherita_pizza",
   "marzipan",
+  "mascarpone",
   "mashed_potatoes",
   "mayonnaise",
   "meat_pot_pie",
+  "monterey_jack",
+  "muenster",
   "mushroom_burger",
   "mushroom_pizza",
   "mushroom_risotto",
@@ -221,11 +321,14 @@
   "orange_marmalade",
   "paella",
   "pancakes",
+  "parmesan",
   "pasta_sheets",
   "peach_tart",
   "peanut_brittle",
   "pecan_pie",
+  "pecorino",
   "pemmican",
+  "pepper_jack",
   "pesto",
   "pesto_pasta",
   "pickled_beets",
@@ -237,6 +340,7 @@
   "pork_sausages",
   "pretzel",
   "prosciutto",
+  "provolone",
   "pulled_pork_bun",
   "pumpkin_hand_pie",
   "quiche",
@@ -245,6 +349,7 @@
   "raspberry_danish",
   "raspberry_tart",
   "rice_and_beans",
+  "ricotta",
   "roast_chicken",
   "roast_duck",
   "roast_lamb_rack",
@@ -263,17 +368,21 @@
   "sliced_brisket",
   "smoked_bacon",
   "smoked_fish",
+  "smoked_gouda",
   "soba_noodles",
   "sourdough",
   "spinach_pear_salad",
   "sticky_bun",
+  "stilton",
   "strawberry_ice_cream",
   "strawberry_jam",
   "strawberry_tart",
+  "string_cheese",
   "strudel",
   "stuffed_goose",
   "stuffed_peppers",
   "sushi_rolls",
+  "swiss",
   "taco",
   "tofu",
   "tomato_sauce",
@@ -329,6 +438,40 @@
   "empty_mug",
   "empty_stew_bowl",
   "empty_teacup",
-  "empty_wine_bottle"
+  "empty_wine_bottle",
+  "butter_churn",
+  "cheese_knife",
+  "cheese_press",
+  "cheese_wax",
+  "cheesecloth",
+  "cooking_pot",
+  "fermenting_crock",
+  "kettle",
+  "knife",
+  "mixing_bowl",
+  "mortar_and_pestle",
+  "rennet",
+  "whisk",
+  "black_pepper_jar",
+  "chili_flakes_jar",
+  "cinnamon_jar",
+  "clove_jar",
+  "cloves",
+  "cumin_jar",
+  "cumin_seeds",
+  "dried_herbs_jar",
+  "empty_spice_jar",
+  "ginger_jar",
+  "ground_cloves",
+  "ground_cumin",
+  "ground_nutmeg",
+  "nutmeg",
+  "nutmeg_jar",
+  "paprika",
+  "paprika_jar",
+  "saffron_jar",
+  "salt",
+  "salt_jar",
+  "turmeric_jar"
  ]
 }

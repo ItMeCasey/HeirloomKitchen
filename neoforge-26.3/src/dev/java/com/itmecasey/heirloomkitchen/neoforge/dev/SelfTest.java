@@ -32,6 +32,11 @@ public final class SelfTest {
                     !Content.BLOCKS.isEmpty() && Content.BLOCKS.stream().allMatch(b -> BuiltInRegistries.BLOCK.getKey(b.get()).getNamespace().equals(ModInfo.ID)));
             check(Content.ITEMS.size() + " items registered",
                     !Content.ITEMS.isEmpty() && Content.ITEMS.stream().allMatch(i -> BuiltInRegistries.ITEM.getKey(i.get()).getNamespace().equals(ModInfo.ID)));
+            long facing = Content.BLOCKS.stream()
+                    .filter(b -> b.get().getStateDefinition().getProperty("facing") != null
+                            && b.get().getStateDefinition().getPossibleStates().size() == 8)
+                    .count();
+            check(facing + " kitchen blocks face four ways with two looks", facing == Content.BLOCKS.size());
         } catch (Throwable t) {
             t.printStackTrace();
             check("self test threw " + t, false);

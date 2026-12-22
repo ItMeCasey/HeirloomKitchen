@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,stage=0": {
+   "model": "heirloomkitchen:block/spice_rack_idle"
+  },
+  "facing=north,stage=1": {
+   "model": "heirloomkitchen:block/spice_rack_busy"
+  },
+  "facing=east,stage=0": {
+   "model": "heirloomkitchen:block/spice_rack_idle",
+   "y": 90
+  },
+  "facing=east,stage=1": {
+   "model": "heirloomkitchen:block/spice_rack_busy",
+   "y": 90
+  },
+  "facing=south,stage=0": {
+   "model": "heirloomkitchen:block/spice_rack_idle",
+   "y": 180
+  },
+  "facing=south,stage=1": {
+   "model": "heirloomkitchen:block/spice_rack_busy",
+   "y": 180
+  },
+  "facing=west,stage=0": {
+   "model": "heirloomkitchen:block/spice_rack_idle",
+   "y": 270
+  },
+  "facing=west,stage=1": {
+   "model": "heirloomkitchen:block/spice_rack_busy",
+   "y": 270
+  }
+ }
+}

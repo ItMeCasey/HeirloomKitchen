@@ -92,6 +92,13 @@ class Mod:
         self.variants(ident, {(f"stage={i}" if len(models) > 1 else ""): {"model": m} for i, m in enumerate(models)})
         self.block(ident, "staged", sprite=sprite, model=models[0], has_item=has_item, label=label, stages=len(models))
 
+    def facing(self, ident, models, sprite=None):
+        """A two-stage block that faces the player who places it; models are drawn facing north."""
+        turns = (("north", 0), ("east", 90), ("south", 180), ("west", 270))
+        self.variants(ident, {f"facing={face},stage={i}": {"model": model, **({"y": y} if y else {})}
+                              for face, y in turns for i, model in enumerate(models)})
+        self.block(ident, "station", sprite=sprite, model=models[0])
+
     def vanilla(self, path):
         return self.jar.read(f"assets/minecraft/{path}").decode("utf-8")
 

@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "heirloomkitchen:block/cooking_pot_idle"
+  "model": "heirloomkitchen:item/cooking_pot"
  }
 }

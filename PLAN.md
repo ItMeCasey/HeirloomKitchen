@@ -10,7 +10,18 @@ Cooking stations and dishes with food bonuses.
 Cooking stations and about 200 dishes and drinks with food bonuses.
 
 ## Content
-14 stations, about 200 dishes and drinks, signature effects and free-form dishes.
+14 stations reworked (2026-12-22) into 13 blocks and 9 tool items, about 200 dishes and drinks, signature effects and free-form dishes.
+
+- Blocks: butcher block, stove, oven, grill, kitchen counter, cellar barrel, wood smoker, still, aging rack, ice box, feast table, larder, spice rack.
+- Tool items, used at a block and part of its recipes, not consumed: knife, cooking pot, kettle, mixing bowl, whisk, butter churn, cheese press, fermenting crock, mortar and pestle.
+- Butcher block: place a food (its icon lies on top), right-click with the knife; chop animation and sound; the icon splits into slices.
+- Mixing bowl: right-click with the whisk to stir, with an animation.
+- Larder block: stores food and slows spoilage.
+- Cheese: about 30 kinds; aged cheeses come as wheels that can be placed and cut.
+- Spices: salt, nutmeg, cloves, paprika and cumin join the ones Fields and Orchards grow, with spice jars. Sources not decided for salt, nutmeg, cloves and cumin; paprika is ground from peppers.
+- Spice rack block: stores and shows jars. Mortar and pestle: tool item for grinding.
+- Works on its own (no other Heirloom mod required): spices are optional in most recipes and add an extra bonus; a wandering trader sells salt, spices and staples vanilla lacks (tomatoes, onions, rice and the like) at a high price; recipe viewers hide dishes nobody could make with what is installed.
+- Easy recipes config option (off by default): tool recipes craft in a crafting grid with the tool as a kept ingredient. Timed stations (oven, smoker, still, aging rack, cellar barrel and the like) are still required.
 
 ## How it plays
 Works alone on vanilla ingredients. Food spoils, with a config option to turn spoilage off. Other farming mods' items work through tags.
