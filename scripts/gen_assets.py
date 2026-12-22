@@ -5,7 +5,6 @@ import shutil
 from assetlib import ART, Mod
 import check_zfight
 import gen_data
-import shapes
 
 m = Mod("heirloomkitchen", "Heirloom Kitchen")
 BLOCKS = ("butcher_block stove oven grill kitchen_counter cellar_barrel wood_smoker still aging_rack ice_box feast_table "
@@ -71,5 +70,4 @@ for source, (result, count) in CHOPPING.items():
                {"type": f"{m.id}:chopping", "ingredient": source, "result": {"id": f"{m.id}:{result}", "count": count}, "chops": 4})
 gen_data.run(m)
 m.finish()
-shapes.write(m)
 assert check_zfight.main() == 0, "faces share a plane and would flicker"

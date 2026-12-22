@@ -117,9 +117,10 @@ public final class StationRenderer implements BlockEntityRenderer<KitchenBlockEn
             return;
         }
         int light = state.lightCoords;
-        collector.submitCustomGeometry(pose, RenderTypes.entityCutout(sprite.atlasLocation()), (at, buffer) -> {
+        collector.submitCustomGeometry(pose, RenderTypes.entityCutoutCull(sprite.atlasLocation()), (at, buffer) -> {
             float half = size / 2;
-            // both sides, so it shows from anywhere
+            // both sides, so it shows from anywhere, each culled from behind: two faces in one place that were both drawn
+            // would flicker between lit and shaded
             quad(buffer, at, x - half, x + half, bottom, bottom + size, z, sprite, light, false, turned);
             quad(buffer, at, x - half, x + half, bottom, bottom + size, z, sprite, light, true, turned);
         });

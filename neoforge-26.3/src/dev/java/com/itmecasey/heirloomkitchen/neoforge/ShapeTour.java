@@ -326,6 +326,54 @@ public final class ShapeTour {
         });
     }
 
+    /** The play-test report's three subjects: the spice rack close up, the cleaver on the block, and the knives in hand. */
+    static void report(int floor) {
+        y = floor;
+        Minecraft mc = Minecraft.getInstance();
+        then(0, () -> {
+            mc.getWindow().setWindowed(1280, 720);
+            commands("time set noon", "weather clear", "gamerule advance_time false", "kill @e[type=!player]", "clear @p",
+                    "fill -12 " + (y - 1) + " -6 12 " + (y - 1) + " 14 minecraft:smooth_stone", "gamemode creative @p");
+        });
+        then(80, () -> {
+            mc.gui.toastManager().clear();
+            mc.gui.hud.toggle();
+        });
+        then(5, () -> {
+            clear();
+            commands("setblock 0 " + y + " 4 heirloomkitchen:spice_rack[facing=north]");
+            server(server -> {
+                KitchenBlockEntity rack = (KitchenBlockEntity) server.overworld().getBlockEntity(at());
+                String[] jars = {"salt_jar", "cumin_jar", "nutmeg_jar", "paprika_jar", "clove_jar", "cinnamon_jar", "ginger_jar",
+                        "saffron_jar", "turmeric_jar"};
+                for (int i = 0; i < jars.length; i++) {
+                    rack.setItem(KitchenBlockEntity.STORAGE + i, new ItemStack(Content.item(jars[i])));
+                }
+                rack.sync();
+            });
+        });
+        then(10, () -> look(new Vec3(0.5, y + 0.55, 3.7), new Vec3(0.5, y + 0.5, 4.9)));
+        then(10, () -> shot("spice_front"));
+        then(2, () -> look(new Vec3(-0.25, y + 0.95, 3.85), new Vec3(0.55, y + 0.45, 4.85)));
+        then(10, () -> shot("spice_left"));
+        then(2, () -> look(new Vec3(1.3, y + 0.7, 3.9), new Vec3(0.45, y + 0.5, 4.85)));
+        then(10, () -> shot("spice_right"));
+        then(2, () -> look(new Vec3(0.9, y + 1.0, 2.0), new Vec3(0.5, y + 0.5, 4.9)));
+        then(10, () -> shot("spice_far"));
+        then(5, () -> {
+            clear();
+            commands("setblock 0 " + y + " 4 heirloomkitchen:butcher_block[facing=north]");
+        });
+        then(10, () -> look(new Vec3(2.2, y + 1.1, 4.3), new Vec3(1.0, y + 0.65, 4.5)));
+        then(10, () -> shot("cleaver_side"));
+        then(2, () -> mc.gui.hud.toggle());
+        hands();
+        then(20, () -> {
+            log("DONE");
+            mc.stop();
+        });
+    }
+
     static void plan(int floor) {
         y = floor;
         Minecraft mc = Minecraft.getInstance();

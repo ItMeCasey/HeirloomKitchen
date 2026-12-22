@@ -45,8 +45,8 @@ public final class ButcherBlock extends StationBlock implements EntityBlock {
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         VoxelShape shape = super.getShape(state, level, pos, context);
         if (level.getBlockEntity(pos) instanceof ButcherBlockEntity block
-                && Block.byItem(block.food().getItem()) instanceof KitchenBlocks.Wheel wheel) {
-            return Shapes.or(shape, ModelShapes.onButcherBlock(wheel.defaultBlockState()));
+                && Block.byItem(block.food().getItem()) instanceof KitchenBlocks.Wheel) {
+            return Shapes.or(shape, ModelShapes.onButcherBlock());
         }
         return shape;
     }

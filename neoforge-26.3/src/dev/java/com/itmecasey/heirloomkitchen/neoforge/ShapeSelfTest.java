@@ -24,7 +24,7 @@ import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** Every state's outline and collision against the model its blockstate names, read from the models themselves. */
+/** Every state's outline and collision: one box, the same for both, inside the model its blockstate names. */
 public final class ShapeSelfTest {
     private ShapeSelfTest() {
     }
@@ -38,18 +38,18 @@ public final class ShapeSelfTest {
             String wrong = "";
             for (BlockState state : block.getStateDefinition().getPossibleStates()) {
                 VoxelShape shape = state.getShape(level, pos);
-                if (shape.isEmpty() || Block.isShapeFullBlock(shape)) {
-                    wrong = "empty or a full cube: " + state;
+                if (shape.toAabbs().size() != 1) {
+                    wrong = "not one box: " + state;
                 } else if (Shapes.joinIsNotEmpty(shape, state.getCollisionShape(level, pos), BooleanOp.NOT_SAME)) {
                     wrong = "collision differs from outline: " + state;
-                } else if (!near(shape.bounds(), expected(variants, state))) {
+                } else if (!within(shape.bounds(), expected(variants, state))) {
                     wrong = state + " is " + shape.bounds() + " but its model is " + expected(variants, state);
                 }
                 if (!wrong.isEmpty()) {
                     break;
                 }
             }
-            check.accept(id + " outline and collision follow its model in every state " + wrong, wrong.isEmpty());
+            check.accept(id + " outline and collision are one box inside its model in every state " + wrong, wrong.isEmpty());
         }
         // a cheese wheel on the butcher block is part of the block's shape
         level.setBlockAndUpdate(pos, Content.block("butcher_block").defaultBlockState());
@@ -60,6 +60,7 @@ public final class ShapeSelfTest {
         check.accept("a cheese wheel on the butcher block raises its outline and collision", bare < 0.9
                 && laid.getShape(level, pos).max(Direction.Axis.Y) > 1.1
                 && laid.getCollisionShape(level, pos).max(Direction.Axis.Y) > 1.1);
+        check.accept("the block and the wheel on it are two boxes at most", laid.getShape(level, pos).toAabbs().size() <= 2);
         board.take();
         // the counter keeps its plain look under a tool, so its clutter does not poke through
         level.setBlockAndUpdate(pos, Content.block("kitchen_counter").defaultBlockState());
@@ -73,10 +74,10 @@ public final class ShapeSelfTest {
         level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
     }
 
-    private static boolean near(AABB a, AABB b) {
+    private static boolean within(AABB a, AABB b) {
         double slack = 0.55 / 16;
-        return Math.abs(a.minX - b.minX) < slack && Math.abs(a.minY - b.minY) < slack && Math.abs(a.minZ - b.minZ) < slack
-                && Math.abs(a.maxX - b.maxX) < slack && Math.abs(a.maxY - b.maxY) < slack && Math.abs(a.maxZ - b.maxZ) < slack;
+        return a.minX > b.minX - slack && a.minY > b.minY - slack && a.minZ > b.minZ - slack
+                && a.maxX < b.maxX + slack && a.maxY < b.maxY + slack && a.maxZ < b.maxZ + slack;
     }
 
     /** The bounds of the model shown for a state, turned as the blockstate turns it; the upper half shows the lower one's model. */

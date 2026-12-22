@@ -60,6 +60,8 @@ public final class ChopTour {
                     ShapeTour.plan(y);
                 } else if (System.getenv("HEIRLOOMKITCHEN_TOUR").equals("cracks")) {
                     ShapeTour.cracks(y);
+                } else if (System.getenv("HEIRLOOMKITCHEN_TOUR").equals("report")) {
+                    ShapeTour.report(y);
                 } else {
                     plan();
                 }
