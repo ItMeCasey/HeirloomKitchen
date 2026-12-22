@@ -468,7 +468,6 @@ def loot(data):
                     "functions": [{"function": "minecraft:set_count", "count": 4 - cut}]}]})
         write(data.root / ID / "loot_table/blocks" / f"{ident}.json", {"type": "minecraft:block", "pools": pools})
     # spices found in the world
-    modifiers = []
     for name, blocks, item, chance in (("nutmeg_from_jungle_leaves", ["minecraft:jungle_leaves"], "nutmeg", 0.01),
                                        ("cloves_from_jungle_leaves", ["minecraft:jungle_leaves"], "cloves", 0.01),
                                        ("cumin_from_grass", ["minecraft:short_grass", "minecraft:tall_grass", "minecraft:short_dry_grass",
@@ -480,8 +479,6 @@ def loot(data):
         write(data.root / ID / "loot_modifiers" / f"{name}.json", {
             "type": "neoforge:add_table", "table": f"{ID}:extra/{name}",
             "conditions": [{"condition": "minecraft:any_of", "terms": [{"condition": "neoforge:loot_table_id", "loot_table_id": t} for t in tables]}]})
-        modifiers.append(f"{ID}:{name}")
-    write(data.root / "neoforge/loot_modifiers/global_loot_modifiers.json", {"replace": False, "entries": modifiers})
 
 
 def trades(data):

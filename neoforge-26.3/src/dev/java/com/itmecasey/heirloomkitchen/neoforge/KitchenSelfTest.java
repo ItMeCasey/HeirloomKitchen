@@ -190,21 +190,13 @@ public final class KitchenSelfTest {
         }
         check.accept("four strokes of the mortar grind flour", is(out(counter), "flour_sack")
                 && is(counter.getItem(KitchenBlockEntity.TOOL), "mortar_and_pestle"));
-        for (String[] work : new String[][] {{"butter_churn", "minecraft:milk_bucket", "8"}, {"mixing_bowl", null, "6"}}) {
-            KitchenBlockEntity at = place("kitchen_counter");
-            if (work[1] != null) {
-                fill(at, work[0], stack(work[1], 1));
-            } else {
-                fill(at, work[0], stack("minecraft:egg", 1), stack("heirloomorchards:olive_oil", 0));
-            }
-            if (work[1] == null) {
-                continue; // mayonnaise needs Orchards
-            }
-            for (int i = 0; i < Integer.parseInt(work[2]); i++) {
-                at.stroke(level);
-            }
-            check.accept("the " + work[0] + " works milk by hand", !out(at).isEmpty());
+        KitchenBlockEntity churn = place("kitchen_counter");
+        fill(churn, "butter_churn", stack("minecraft:milk_bucket", 1));
+        for (int i = 0; i < 8; i++) {
+            churn.stroke(level);
         }
+        check.accept("eight strokes of the churn work milk and return the bucket", !out(churn).isEmpty()
+                && churn.getItem(KitchenBlockEntity.LEFTOVER).is(Items.BUCKET));
         KitchenBlockEntity press = place("kitchen_counter");
         fill(press, "cheese_press", stack("curds", 1), stack("salt", 1));
         for (int i = 0; i < 5; i++) {
