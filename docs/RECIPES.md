@@ -41,7 +41,7 @@
 | brie | rack | curds, cream jug | - | Absorption II (3 min) |
 | camembert | rack | curds, salt, cream jug | - | Absorption II (5 min) |
 | blue cheese | rack | curds, salt | - | Absorption II, Luck (3 min) |
-| stilton | rack | curds, cream jug, salt | - | Absorption II, Luck (5 min) |
+| stilton | rack | curds, cream jug, salt, rennet | - | Absorption II, Luck (5 min) |
 | manchego | press, then rack | sheep milk bottle, rennet, salt | Pastures | Absorption II (5 min) |
 | pecorino | press, then rack | sheep milk bottle, rennet, 2 salt | Pastures | Absorption II (5 min) |
 | sheep cheese | press, then rack | sheep milk bottle, rennet | Pastures | Absorption II (3 min) |

@@ -25,6 +25,8 @@ public final class KitchenContent {
     public static Supplier<RecipeType<CookingRecipe>> COOKING;
     public static Supplier<RecipeSerializer<CookingRecipe>> COOKING_SERIALIZER;
     public static Supplier<RecipeSerializer<ShapelessRecipe>> SHAPELESS_SERIALIZER;
+    public static Supplier<DataComponentType<Meal>> MEAL;
+    public static Supplier<RecipeSerializer<MealRecipe>> MEAL_SERIALIZER;
     public static Supplier<BlockEntityType<KitchenBlockEntity>> STATION;
     public static BarelyCoreMenu<KitchenMenu, KitchenMenu.Open> MENU;
 
@@ -38,6 +40,9 @@ public final class KitchenContent {
                 name -> DataComponentType.<Boolean>builder().persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL).build());
         MADE = BarelyCoreRegistrations.register(ModInfo.ID, Registries.DATA_COMPONENT_TYPE, "made",
                 name -> DataComponentType.<Long>builder().persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG).build());
+        MEAL = BarelyCoreRegistrations.register(ModInfo.ID, Registries.DATA_COMPONENT_TYPE, "meal",
+                name -> DataComponentType.<Meal>builder().persistent(Meal.CODEC).networkSynchronized(Meal.STREAM_CODEC.cast()).build());
+        MEAL_SERIALIZER = BarelyCoreRegistrations.register(ModInfo.ID, Registries.RECIPE_SERIALIZER, "meal", name -> MealRecipe.serializer());
         COOKING = BarelyCoreRegistrations.register(ModInfo.ID, Registries.RECIPE_TYPE, "cooking",
                 name -> new RecipeType<CookingRecipe>() {
                     @Override

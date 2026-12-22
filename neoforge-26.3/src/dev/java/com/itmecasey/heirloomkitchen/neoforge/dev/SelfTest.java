@@ -5,6 +5,7 @@ import com.itmecasey.barelycore.api.event.BarelyCoreEvents;
 import com.itmecasey.heirloomkitchen.neoforge.ButcherSelfTest;
 import com.itmecasey.heirloomkitchen.neoforge.Content;
 import com.itmecasey.heirloomkitchen.neoforge.KitchenSelfTest;
+import com.itmecasey.heirloomkitchen.neoforge.MealSelfTest;
 import com.itmecasey.heirloomkitchen.neoforge.TallStationBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
@@ -60,6 +61,7 @@ public final class SelfTest {
             check(tall + " two-block stations", tall == 4);
             ButcherSelfTest.run(level, SelfTest::check);
             KitchenSelfTest.run(level, SelfTest::check);
+            MealSelfTest.run(level, SelfTest::check);
         } catch (Throwable t) {
             t.printStackTrace();
             check("self test threw " + t, false);

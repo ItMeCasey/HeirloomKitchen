@@ -1,0 +1,70 @@
+{
+ "values": [
+  "minecraft:bread",
+  "heirloomkitchen:sourdough",
+  "heirloomkitchen:rye_bread",
+  "heirloomkitchen:oat_bread",
+  "heirloomkitchen:sliced_bread",
+  "heirloomkitchen:sliced_sourdough",
+  "heirloomkitchen:sliced_rye_bread",
+  "minecraft:wheat",
+  {
+   "id": "heirloomfields:cornmeal",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:rolled_oats",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:rye_flour",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:buckwheat_flour",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:white_rice",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:rice",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:barley",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:quinoa",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:corn",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:glass_gem_corn",
+   "required": false
+  },
+  {
+   "id": "#c:crops/corn",
+   "required": false
+  },
+  "heirloomkitchen:tortillas",
+  "heirloomkitchen:hardtack",
+  {
+   "id": "#c:foods/bread",
+   "required": false
+  },
+  {
+   "id": "#c:crops/wheat",
+   "required": false
+  },
+  {
+   "id": "#c:crops/rice",
+   "required": false
+  }
+ ]
+}

@@ -3,10 +3,11 @@
  "category": "misc",
  "pattern": [
   "# #",
-  " # "
+  " B "
  ],
  "key": {
-  "#": "minecraft:clay_ball"
+  "#": "minecraft:clay_ball",
+  "B": "minecraft:bone_meal"
  },
  "result": {
   "id": "heirloomkitchen:empty_teacup",

@@ -46,6 +46,18 @@ Works alone on vanilla ingredients. Food spoils, with a config option to turn sp
 - Food is stamped with its day when carried or in kitchen storage; food in other chests starts aging once seen. Underground slows carried and larder food, not ordinary chests.
 - Arc Effects is not used: none of its presets fits a chopping crumb or a tool stroke, so this mod has no setting for it.
 
+## Plate, bowl and cup builder (asked 2026-12-22)
+Plates, bowls and drinks are also built freely, as ordinary crafting-grid recipes (one special recipe, `heirloomkitchen:meal`), alongside the named dishes.
+
+- Vessels: plate (new item, 3 clay balls in a row makes 3) with up to 3 foods; empty stew bowl with up to 4; empty mug or glass with a drink or liquid and up to 2 additions. Any mod's food or drink counts, by its food and consumable components, the `meal/foods` and `meal/drinks` tags; `meal/excluded` keeps items out.
+- A recipe with a name of its own for the same grid wins. The vessel comes back after eating or drinking, and buckets, bottles and bowls come back from the grid.
+- Icon: drawn at render time from the vessel, a liquid tinted from the contents (bowls and cups) and small copies of each ingredient's icon.
+- Name: main ingredient first (the most filling; the drink for a cup); long names end in "with N More".
+- Buff: the main ingredient's food group (`group/*` tags, else a named dish's own first buff): meat Strength, fish Water Breathing, grain slower hunger, vegetable Resistance, fruit Speed, dairy Absorption. Three groups, grade stars and one spice lengthen it. Food values add up. Same one-meal, one-drink limit. Spoils as its fastest-spoiling ingredient does.
+- Numbers are in the `meals` config section: 5 minute buff, x1.5 for 3 groups, cap 20.
+- Recipe viewers show example plates, bowls and cups on their own page.
+- Barely Core has no item model registration, so the icon's model type is registered on NeoForge directly (`core-bypass`).
+
 ## First iteration
 Tonight: project scaffold with blocks and items registered with their art. No mechanics.
 

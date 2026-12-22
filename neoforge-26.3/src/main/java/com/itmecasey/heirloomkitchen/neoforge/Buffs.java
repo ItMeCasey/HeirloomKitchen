@@ -33,6 +33,10 @@ public final class Buffs {
 
     /** The effects a stack gives now: config numbers, stretched by its grade and seasoning; none when stale. */
     public static List<Buff> of(ItemStack stack, long gameTime) {
+        Meal meal = stack.get(KitchenContent.MEAL.get());
+        if (meal != null) {
+            return ofMeal(stack, meal, gameTime);
+        }
         String id = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
         Settings.FoodNumbers numbers = Settings.FOODS.get(id);
         List<Buff> buffs = new ArrayList<>();
@@ -65,6 +69,37 @@ public final class Buffs {
             }
         }
         return buffs;
+    }
+
+    /** A composed meal's one buff: its main ingredient's group, longer for variety, stars and a spice. */
+    private static List<Buff> ofMeal(ItemStack stack, Meal meal, long gameTime) {
+        Meal.Group group = meal.buffGroup();
+        if (group == null || Spoilage.stale(stack, gameTime)) {
+            return List.of();
+        }
+        double length = Settings.gradeLength(Grade.of(stack))
+                * (stack.has(KitchenContent.SEASONED.get()) ? Settings.seasonedBonus.get() : 1.0)
+                * (meal.groups() >= Settings.varietyGroups.get() ? Settings.varietyBonus.get() : 1.0);
+        int ticks = (int) Math.round(Settings.mealMinutes.get() * 1200 * length);
+        return ticks <= 0 ? List.of() : List.of(new Buff(group.effect, Settings.amplifier(group.effect.toString(), 1), ticks));
+    }
+
+    /** Eating or drinking a composed meal: its parts' food added up, its buff in the meal or drink place. */
+    static void eatMeal(ServerPlayer player, ItemStack stack) {
+        Meal meal = stack.get(KitchenContent.MEAL.get());
+        if (meal == null) {
+            return;
+        }
+        player.getFoodData().eat(new FoodProperties(meal.hunger(), meal.saturation(), true));
+        long now = player.level().getGameTime();
+        List<Buff> buffs = of(stack, now);
+        if (!buffs.isEmpty()) {
+            give(player, meal.kind() == Meal.Vessel.CUP ? "drink" : "meal", buffs, now);
+        }
+        if (meal.alcohol()) {
+            drank(player, now);
+        }
+        Scripts.eaten(player, stack);
     }
 
     /** What eating or drinking one of a dish does: hunger, buffs and, for alcohol, the count toward a wobble. */

@@ -75,6 +75,14 @@ public final class Content {
         content.getAsJsonArray("items").forEach(element -> names.add(element.getAsString()));
         names.sort(java.util.Comparator.comparing(name -> !name.startsWith("empty_")));
         names.forEach(Content::food);
+        for (Meal.Vessel vessel : Meal.Vessel.values()) {
+            BarelyCoreRegistrations.register(ModInfo.ID, Registries.ITEM, vessel.item, name -> {
+                Item.Properties properties = new Item.Properties().setId(ResourceKey.create(Registries.ITEM, name)).stacksTo(16)
+                        .component(DataComponents.CONSUMABLE,
+                                vessel == Meal.Vessel.CUP ? Consumables.DEFAULT_DRINK : Consumables.DEFAULT_FOOD);
+                return new KitchenItems.Composed(properties);
+            });
+        }
         BarelyCoreTabs.register(ModInfo.ID, "main", Component.translatable("itemGroup." + ModInfo.ID),
                 () -> ITEMS.get(0).get(), output -> ITEMS.forEach(item -> output.accept(item.get())));
     }

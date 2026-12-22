@@ -26,6 +26,15 @@ for ident in BLOCKS + WHEELS:
 for folder in ("items/food", "items/drink", "items/empty", "items/tools", "items/spices", "items/sliced"):
     for png in sorted((ART / folder).glob("*.png")):
         m.item(png.stem, f"{folder}/{png.name}")
+# the composed plate, bowl and cup draw themselves; the liquids are tinted by their contents
+for ident, label in (("meal_plate", "Plate"), ("meal_bowl", "Bowl"), ("meal_cup", "Cup")):
+    m.write(f"items/{ident}.json", {"model": {"type": f"{m.id}:meal"}})
+    m.title("item", ident, label)
+for png in sorted((ART / "items/liquid").glob("*.png")):
+    m.sprite(f"meal_liquid_{png.stem}", f"items/liquid/{png.name}")
+m.lang.update({f"meal.{m.id}.{key}": value for key, value in {
+    "plate": "Plate", "bowl": "Bowl", "mug": "Mug", "glass": "Glass", "one": "%1$s %2$s", "with": "%1$s with %2$s %3$s",
+    "comma": "%1$s, %2$s", "and": "%1$s and %2$s", "more": "%1$s %2$s with %3$s More"}.items()})
 # what the butcher block turns each thing into; more can be added or changed by datapack
 CHOPPING = {f"minecraft:{n}": (f"sliced_{n}", 1) for n in "apple carrot potato beetroot porkchop beef chicken mutton rabbit cod salmon bread".split()}
 CHOPPING.update({f"{m.id}:{n}": (f"sliced_{n}", 1) for n in "salami pork_sausages sourdough rye_bread".split()})

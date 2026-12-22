@@ -20,9 +20,9 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * which slows the age. Food is stamped when a player carries it or it lies in kitchen storage.
  */
 public final class Spoilage {
-    private static final TagKey<Item> FRESH = tag("spoils/fresh");
-    private static final TagKey<Item> COOKED = tag("spoils/cooked");
-    private static final TagKey<Item> PRODUCE = tag("spoils/produce");
+    static final TagKey<Item> FRESH = tag("spoils/fresh");
+    static final TagKey<Item> COOKED = tag("spoils/cooked");
+    static final TagKey<Item> PRODUCE = tag("spoils/produce");
 
     private Spoilage() {
     }
@@ -31,18 +31,29 @@ public final class Spoilage {
         return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(ModInfo.ID, path));
     }
 
+    /** A composed meal spoils as its ingredients do; everything else by its tag. */
+    private static int kind(ItemStack stack) {
+        Meal meal = stack.get(KitchenContent.MEAL.get());
+        if (meal != null) {
+            return meal.spoil();
+        }
+        return stack.is(FRESH) ? Meal.FRESH : stack.is(PRODUCE) ? Meal.PRODUCE : stack.is(COOKED) ? Meal.COOKED : Meal.KEEPS;
+    }
+
     public static boolean spoils(ItemStack stack) {
-        return stack.is(FRESH) || stack.is(COOKED) || stack.is(PRODUCE);
+        return kind(stack) != Meal.KEEPS;
     }
 
     private static long staleAfter(ItemStack stack) {
-        return Settings.days(stack.is(FRESH) ? Settings.freshStaleDays.get()
-                : stack.is(PRODUCE) ? Settings.produceStaleDays.get() : Settings.cookedStaleDays.get());
+        int kind = kind(stack);
+        return Settings.days(kind == Meal.FRESH ? Settings.freshStaleDays.get()
+                : kind == Meal.PRODUCE ? Settings.produceStaleDays.get() : Settings.cookedStaleDays.get());
     }
 
     private static long compostAfter(ItemStack stack) {
-        return Settings.days(stack.is(FRESH) ? Settings.freshCompostDays.get()
-                : stack.is(PRODUCE) ? Settings.produceCompostDays.get() : Settings.cookedCompostDays.get());
+        int kind = kind(stack);
+        return Settings.days(kind == Meal.FRESH ? Settings.freshCompostDays.get()
+                : kind == Meal.PRODUCE ? Settings.produceCompostDays.get() : Settings.cookedCompostDays.get());
     }
 
     public static long step() {

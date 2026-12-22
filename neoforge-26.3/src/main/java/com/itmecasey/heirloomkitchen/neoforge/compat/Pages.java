@@ -4,6 +4,7 @@ import com.itmecasey.heirloomkitchen.ModInfo;
 import com.itmecasey.heirloomkitchen.neoforge.ChoppingRecipe;
 import com.itmecasey.heirloomkitchen.neoforge.CookingRecipe;
 import com.itmecasey.heirloomkitchen.neoforge.KitchenShapeless;
+import com.itmecasey.heirloomkitchen.neoforge.Meal;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -35,7 +36,7 @@ public final class Pages {
     public static final int OUTPUT_Y = 7;
     /** Every place a page can come from, in viewer order, with the block that stands for it. */
     public static final List<String> STATIONS = List.of("chopping", "butcher_block", "counter", "stove", "oven", "grill", "smoker", "still",
-            "rack", "barrel", "ice_box", "feast_table");
+            "rack", "barrel", "ice_box", "feast_table", "assembly");
 
     /** One recipe: what each slot accepts, the tool, the result and how long it takes. */
     public record Page(Identifier id, String station, List<List<ItemStack>> inputs, ItemStack tool, ItemStack output, String time) {
@@ -75,13 +76,14 @@ public final class Pages {
             case "barrel" -> "cellar_barrel";
             case "smoker" -> "wood_smoker";
             case "rack" -> "aging_rack";
+            case "assembly" -> "plate";
             default -> station;
         };
     }
 
     public static Component title(String station) {
         Component block = Component.translatable("block." + ModInfo.ID + "." + block(station));
-        return station.equals("chopping") ? Component.translatable("gui." + ModInfo.ID + ".chopping") : block;
+        return station.equals("chopping") || station.equals("assembly") ? Component.translatable("gui." + ModInfo.ID + "." + station) : block;
     }
 
     private record Source(Identifier id, List<Ingredient> ingredients, ItemStackTemplate result) {
@@ -157,8 +159,31 @@ public final class Pages {
                 }
             }
         }
+        pages.addAll(meals());
         pages.sort(Comparator.<Page>comparingInt(page -> STATIONS.indexOf(page.station())).thenComparing(page -> page.id().toString()));
         return new Collected(pages, hidden);
+    }
+
+    /** A few example plates, bowls and cups, put together as the crafting grid would. */
+    private static List<Page> meals() {
+        String[][] examples = {{"plate", "heirloomkitchen:roast_chicken", "heirloomkitchen:mashed_potatoes", "heirloomkitchen:garden_salad"},
+                {"plate", "minecraft:cooked_beef", "minecraft:baked_potato", "minecraft:carrot"},
+                {"empty_stew_bowl", "minecraft:cooked_salmon", "minecraft:bread", "minecraft:beetroot", "minecraft:sweet_berries"},
+                {"empty_mug", "minecraft:milk_bucket", "minecraft:sweet_berries"},
+                {"empty_glass", "heirloomkitchen:apple_juice_glass", "minecraft:melon_slice", "minecraft:glow_berries"}};
+        List<Page> pages = new ArrayList<>();
+        for (int i = 0; i < examples.length; i++) {
+            ItemStack vessel = new ItemStack(BuiltInRegistries.ITEM.getValue(category(examples[i][0])));
+            List<ItemStack> foods = new ArrayList<>();
+            for (int n = 1; n < examples[i].length; n++) {
+                foods.add(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(examples[i][n]))));
+            }
+            List<List<ItemStack>> inputs = new ArrayList<>();
+            inputs.add(List.of(vessel));
+            foods.forEach(food -> inputs.add(List.of(food)));
+            pages.add(new Page(category("assembly/" + i), "assembly", inputs, ItemStack.EMPTY, Meal.compose(vessel, foods, false), ""));
+        }
+        return pages;
     }
 
     private static boolean possible(List<Ingredient> ingredients, Set<Item> results, Set<Item> made) {

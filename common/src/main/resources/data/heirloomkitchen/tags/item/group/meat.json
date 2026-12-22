@@ -1,0 +1,58 @@
+{
+ "values": [
+  "minecraft:porkchop",
+  "heirloomkitchen:sliced_porkchop",
+  "minecraft:beef",
+  "heirloomkitchen:sliced_beef",
+  "minecraft:chicken",
+  "heirloomkitchen:sliced_chicken",
+  "minecraft:mutton",
+  {
+   "id": "heirloompastures:raw_goat",
+   "required": false
+  },
+  "heirloomkitchen:sliced_mutton",
+  "minecraft:cooked_porkchop",
+  "minecraft:cooked_chicken",
+  "minecraft:cooked_beef",
+  {
+   "id": "heirloompastures:raw_venison",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:raw_turkey",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:raw_duck",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:raw_goose",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:snail",
+   "required": false
+  },
+  "minecraft:cooked_mutton",
+  "minecraft:rabbit",
+  "minecraft:cooked_rabbit",
+  {
+   "id": "heirloompastures:raw_buffalo",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:raw_quail",
+   "required": false
+  },
+  {
+   "id": "#c:foods/raw_meat",
+   "required": false
+  },
+  {
+   "id": "#c:foods/cooked_meat",
+   "required": false
+  }
+ ]
+}

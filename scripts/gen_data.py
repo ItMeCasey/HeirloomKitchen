@@ -42,7 +42,7 @@ INGREDIENTS = {
     "water": mc("water_bucket"), "sugar": mc("sugar"), "egg": ["#minecraft:eggs"] + p("duck_egg", "goose_egg", "turkey_egg", "quail_egg", "blue_egg", "brown_egg", "speckled_egg"),
     "honey": mc("honey_bottle") + p("buckwheat_honey", "clover_honey", "lavender_honey", "orchard_honey", "wildflower_honey"),
     "bread": mc("bread") + k("sourdough", "rye_bread", "oat_bread", "sliced_bread", "sliced_sourdough", "sliced_rye_bread"),
-    "wheat": mc("wheat"), "apple": mc("apple") + o("green_apple", "red_apple", "yellow_apple", "russet_apple", "crab_apple") + k("sliced_apple"),
+    "wheat": mc("wheat"), "apple": mc("apple") + o("green_apple", "yellow_apple", "russet_apple", "crab_apple") + k("sliced_apple"),
     "carrot": mc("carrot") + f("purple_carrot") + k("sliced_carrot"), "potato": mc("potato") + k("sliced_potato"),
     "beetroot": mc("beetroot") + k("sliced_beetroot"), "pumpkin": mc("pumpkin"), "cocoa": mc("cocoa_beans"),
     "sweet berries": mc("sweet_berries"), "kelp": mc("kelp", "dried_kelp"),
@@ -391,18 +391,19 @@ def pantry(data):
 
     plank, glass, iron, brick, stick = "#minecraft:planks", "minecraft:glass", "minecraft:iron_ingot", "minecraft:brick", "minecraft:stick"
     log, stone, clay = "#minecraft:logs", "minecraft:cobblestone", "minecraft:clay_ball"
-    data.shaped("empty_glass", ["# #", " # "], {"#": glass}, 3)
+    data.shaped("empty_glass", ["# #", "###"], {"#": glass}, 3)
     data.shaped("empty_mug", ["# #", "###"], {"#": clay}, 3)
-    data.shaped("empty_teacup", ["# #", " # "], {"#": clay}, 3)
+    data.shaped("empty_teacup", ["# #", " B "], {"#": clay, "B": "minecraft:bone_meal"}, 3)
     data.shaped("empty_wine_bottle", [" # ", "# #", "###"], {"#": glass}, 4)
     data.shaped("empty_brandy_bottle", [" G ", "# #", " # "], {"#": glass, "G": "minecraft:gold_nugget"}, 2)
     data.shaped("empty_flask", [" L ", "# #", " # "], {"#": glass, "L": "minecraft:leather"}, 2)
     data.shaped("empty_jam_jar", [" S ", "# #", "###"], {"#": glass, "S": plank}, 4)
     data.shaped("empty_spice_jar", [" S ", "# #", " # "], {"#": glass, "S": plank}, 4)
-    data.shaped("empty_stew_bowl", ["# #", " # "], {"#": brick}, 3)
+    data.shaped("empty_stew_bowl", ["# #", "###"], {"#": brick}, 3)
+    data.shaped("plate", ["###"], {"#": clay}, 3)
     data.shaped("knife", [" I", "S "], {"I": iron, "S": stick})
     data.shaped("cheese_knife", [" I ", " I ", " S "], {"I": "minecraft:iron_nugget", "S": stick})
-    data.shaped("cooking_pot", ["I I", "I I", "III"], {"I": iron})
+    data.shaped("cooking_pot", ["I I", "I I", "ICI"], {"I": iron, "C": "minecraft:copper_ingot"})
     data.shaped("kettle", [" I ", "I I", "III"], {"I": "minecraft:copper_ingot"})
     data.shaped("mixing_bowl", ["# #", " # "], {"#": "minecraft:smooth_stone"})
     data.shaped("whisk", [" II", " II", "S  "], {"I": "minecraft:iron_nugget", "S": stick})
@@ -445,6 +446,38 @@ def pantry(data):
     data.tag("spoils/cooked", mc("bread", "cooked_beef", "cooked_porkchop", "cooked_chicken", "cooked_mutton", "cooked_rabbit", "cooked_cod",
                                  "cooked_salmon", "baked_potato", "mushroom_stew", "rabbit_stew", "beetroot_soup", "pumpkin_pie")
              + k(*sorted(i for i, food in data.foods.items() if food["spoil"] == "cooked")))
+
+
+def meals(data):
+    """What the plate, bowl and cup recipe goes by: the food groups, what counts as a drink and what stays out."""
+    def pick(*names):
+        return [v for n in names for v in INGREDIENTS[n] if not v.startswith("#minecraft:eggs")]
+
+    groups = {
+        "meat": pick("porkchop", "beef", "chicken", "mutton", "cooked porkchop", "cooked chicken", "cooked beef", "raw venison",
+                     "raw turkey", "raw duck", "raw goose", "snail")
+                + mc("cooked_mutton", "rabbit", "cooked_rabbit") + p("raw_buffalo", "raw_goat", "raw_quail")
+                + c("foods/raw_meat", "foods/cooked_meat"),
+        "fish": pick("any fish", "cooked any fish", "raw crayfish") + c("foods/raw_fish", "foods/cooked_fish"),
+        "grain": pick("bread", "wheat", "cornmeal", "rolled oats", "rye flour", "buckwheat flour", "white rice", "rice", "barley",
+                      "quinoa", "corn", "tortillas", "hardtack") + c("foods/bread", "crops/wheat", "crops/rice"),
+        "dairy": pick("milk", "goat milk bottle", "sheep milk bottle", "buffalo milk bottle", "butter", "cream jug", "yogurt",
+                      "cream cheese", "cheddar", "gouda", "parmesan", "string cheese", "gruyere", "swiss", "monterey jack", "colby",
+                      "provolone", "brie", "blue cheese", "feta", "buffalo mozzarella", "ricotta", "goat cheese", "curds", "egg"),
+        "vegetable": pick("carrot", "potato", "beetroot", "pumpkin", "mushroom", "tomato", "onion", "garlic", "cabbage", "lettuce",
+                          "spinach", "cucumber", "radish", "turnip", "leek", "celery", "peas", "beans", "pepper", "chili", "kelp",
+                          "soybean", "shiitake", "olive") + mc("baked_potato") + c("foods/vegetable"),
+        "fruit": [v for v in pick("any fruit", "any fruit juice", "raisins", "dried apple", "dried apricot", "banana bunch", "coconut", "date")
+                  if v != "heirloomorchards:olive"] + mc("melon_slice", "golden_carrot")[:1] + c("foods/fruit", "foods/berry"),
+    }
+    for name, values in groups.items():
+        data.tag(f"group/{name}", values)
+    data.tag("meal/drinks", mc("milk_bucket", "water_bucket", "honey_bottle") + p("cow_milk_bottle", "goat_milk_bottle",
+             "sheep_milk_bottle", "buffalo_milk_bottle") + INGREDIENTS["any fruit juice"] + o("apple_cider", "perry") + c("drinks"))
+    data.tag("meal/foods", c("foods"))
+    data.tag("meal/excluded", mc("golden_apple", "enchanted_golden_apple", "chorus_fruit", "suspicious_stew", "rotten_flesh",
+             "spider_eye", "poisonous_potato", "pufferfish", "ominous_bottle") + k("harvest_feast"))
+    data.recipe("gear/meal", {"type": f"{ID}:meal"})
 
 
 def loot(data):
@@ -520,6 +553,7 @@ def run(m):
     rows = parse_rows()
     dishes(data, rows)
     pantry(data)
+    meals(data)
     for name in sorted(data.used_tags):
         data.tag(tag_name(name), INGREDIENTS[name])
     loot(data)

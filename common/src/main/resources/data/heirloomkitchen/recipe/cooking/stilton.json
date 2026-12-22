@@ -13,6 +13,10 @@
   {
    "ingredient": "#heirloomkitchen:ing/salt",
    "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/rennet",
+   "count": 1
   }
  ],
  "result": {

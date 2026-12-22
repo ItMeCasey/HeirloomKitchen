@@ -1,0 +1,216 @@
+{
+ "values": [
+  "minecraft:apple",
+  "minecraft:sweet_berries",
+  "minecraft:glow_berries",
+  "minecraft:melon_slice",
+  {
+   "id": "heirloomorchards:green_apple",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:yellow_apple",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:russet_apple",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:crab_apple",
+   "required": false
+  },
+  "heirloomkitchen:sliced_apple",
+  {
+   "id": "heirloomorchards:apricot",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:avocado",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:banana_bunch",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:date",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:fig",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:grapefruit",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:lemon",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:lime",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:mango",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:mulberry",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:orange",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:peach",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:pear",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:persimmon",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:plum",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:pomegranate",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:pomegranate_split",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:sour_cherry",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:sweet_cherry",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:strawberry",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:blueberry",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:raspberry",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:grape",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:pineapple",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:cantaloupe",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:moon_melon",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:pineberry",
+   "required": false
+  },
+  {
+   "id": "#c:fruits",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:apple_juice",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:apricot_juice",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:cherry_juice",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:grapefruit_juice",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:lemon_juice",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:lime_juice",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:mango_juice",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:mulberry_juice",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:orange_juice",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:peach_juice",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:pear_juice",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:plum_juice",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:pomegranate_juice",
+   "required": false
+  },
+  "heirloomkitchen:apple_juice_glass",
+  "heirloomkitchen:grape_juice_glass",
+  "heirloomkitchen:orange_juice_glass",
+  {
+   "id": "heirloomfields:raisins",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:dried_apple",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:dried_apricot",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:coconut",
+   "required": false
+  },
+  {
+   "id": "#c:foods/fruit",
+   "required": false
+  },
+  {
+   "id": "#c:foods/berry",
+   "required": false
+  }
+ ]
+}

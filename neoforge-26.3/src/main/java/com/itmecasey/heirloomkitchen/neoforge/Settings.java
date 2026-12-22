@@ -32,6 +32,15 @@ public final class Settings {
     public static Supplier<Integer> feastServings;
     public static Supplier<Double> seasonedBonus;
     private static final Supplier<Double>[] STARS = newStars();
+    public static Supplier<Integer> plateFoods;
+    public static Supplier<Integer> bowlFoods;
+    public static Supplier<Integer> cupAdditions;
+    public static Supplier<Double> mealMinutes;
+    public static Supplier<Integer> varietyGroups;
+    public static Supplier<Double> varietyBonus;
+    public static Supplier<Double> mealHunger;
+    public static Supplier<Double> mealSaturation;
+    public static Supplier<Integer> mealHungerCap;
     public static Supplier<Double> slowHunger1;
     public static Supplier<Double> slowHunger2;
     public static Supplier<Double> regenSeconds1;
@@ -74,6 +83,17 @@ public final class Settings {
             STARS[star - 1] = b.comment("Buff length multiplier at an average ingredient grade of " + star)
                     .define("grade" + star + "Length", defaults[star - 1], 0.1, 10.0);
         }
+        b.pop();
+        b.push("meals");
+        plateFoods = b.comment("Most foods on a plate").define("plateFoods", 3, 1, 8);
+        bowlFoods = b.comment("Most foods in a bowl").define("bowlFoods", 4, 1, 8);
+        cupAdditions = b.comment("Most additions to a cup's drink").define("cupAdditions", 2, 0, 7);
+        mealMinutes = b.comment("Minutes a composed meal's buff lasts").define("buffMinutes", 5.0, 0.0, 1000.0);
+        varietyGroups = b.comment("Different food groups that lengthen the buff").define("varietyGroups", 3, 1, 6);
+        varietyBonus = b.comment("Buff length multiplier for that variety").define("varietyBonus", 1.5, 1.0, 10.0);
+        mealHunger = b.comment("Multiplier on the hunger the ingredients add up to").define("hungerMultiplier", 1.0, 0.0, 10.0);
+        mealSaturation = b.comment("Multiplier on the saturation the ingredients add up to").define("saturationMultiplier", 1.0, 0.0, 10.0);
+        mealHungerCap = b.comment("Most hunger and saturation one composed meal gives").define("cap", 20, 1, 20);
         b.pop();
         b.push("times");
         String[][] times = {{"counter", "10"}, {"stove", "10"}, {"grill", "10"}, {"oven", "20"}, {"smoker", "60"}, {"still", "180"},
