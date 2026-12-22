@@ -20,6 +20,7 @@ Spend: none
 
 ## First iteration
 - [x] Feature code (w:5)
+- [x] Station batch queue, and hopper and pipe import and export for every block with an inventory (w:2)
 - [x] Headless self test passes locally (w:2)
 - [x] Playthrough fixes: sliced food, recipes needing it, isometric block icons, food-only plates, counter tools including the mortar (w:3)
 - [x] Casey has played it and approved it (w:1)
@@ -32,7 +33,7 @@ Spend: none
 - [x] Wiki live (w:1)
 
 ## Testing and release
-- [~] Shared CI installed; its first full build is refused by the Maven mirror (401, this repository's IMC_MAVEN secrets) (w:1)
+- [x] Shared CI installed and green (w:1)
 - [~] Recipe viewer (BEI, JEI, REI) and SMWTI integrations; no EMI build for 26.3 (w:3)
 - [~] ModJS global written, untried with ModJS; datapack JSON for KubeJS (no 26.3 build) (w:3)
 - [ ] First beta on CurseForge (w:1)

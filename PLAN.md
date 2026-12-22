@@ -44,6 +44,7 @@ Works alone on vanilla ingredients. Food spoils, with a config option to turn sp
 - Easy recipes cover the counter's hand work and the butcher block, not pot or kettle cooking.
 - Young cheese wheels, young whiskey and young rum are the first step of two step recipes.
 - A finished batch joins a lot only when it is exactly the same stack (grade, seasoning and day). Otherwise it queues behind the result slot, up to 8 lots, and the next moves up when the slot is emptied. The station waits, spending no fuel, only when the queue is full.
+- Hoppers and pipes: bottom takes results and containers, top feeds ingredients, sides feed fuel and tools (the counter's sides also take ingredients, since a standing tool covers its top). The upper half of a tall station and a standing counter tool pass through to the station. The butcher block takes food in and gives only finished cuts from below. An ingredient with no date gets none while it waits in a station, so the next one can stack onto it.
 - Food is stamped with its day when carried or in kitchen storage; food in other chests starts aging once seen. Underground slows carried and larder food, not ordinary chests.
 - Arc Effects is not used: none of its presets fits a chopping crumb or a tool stroke, so this mod has no setting for it.
 
