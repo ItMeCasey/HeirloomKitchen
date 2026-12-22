@@ -20,7 +20,7 @@ Cooking stations and about 200 dishes and drinks with food bonuses.
 - Cheese: about 30 kinds; aged cheeses come as wheels that can be placed and cut.
 - Spices: salt, nutmeg, cloves, paprika and cumin join the ones Fields and Orchards grow, with spice jars. Sources not decided for salt, nutmeg, cloves and cumin; paprika is ground from peppers.
 - Spice rack block: stores and shows jars. Mortar and pestle: tool item for grinding.
-- Works on its own (no other Heirloom mod required): spices are optional in most recipes and add an extra bonus; a wandering trader sells salt, spices and staples vanilla lacks (tomatoes, onions, rice and the like) at a high price; recipe viewers hide dishes nobody could make with what is installed.
+- Works on its own (no other Heirloom mod required): spices are optional in most recipes and add an extra bonus; a wandering trader sells only a small pantry at a high price (salt, spices, rice, tomatoes, onions and hops); recipe viewers hide dishes nobody could make with what is installed.
 - Easy recipes config option (off by default): tool recipes craft in a crafting grid with the tool as a kept ingredient. Timed stations (oven, smoker, still, aging rack, cellar barrel and the like) are still required.
 
 ## How it plays

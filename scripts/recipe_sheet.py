@@ -318,10 +318,13 @@ def ids(mod):
 
 MODS = {name: ids(name) for name in ("Kitchen", "Orchards", "Fields", "Pastures")}
 missing = {}
+# what the wandering trader sells, so these never require another mod
+PANTRY = set("salt paprika cloves nutmeg ground_cloves ground_nutmeg cumin_seeds black_pepper ground_cinnamon rice white_rice tomato "
+             "onion hops".split())
 
 
 def needs(token):
-    if token in VANILLA or token in GENERIC or token in MODS["Kitchen"]:
+    if token in PANTRY or token in VANILLA or token in GENERIC or token in MODS["Kitchen"]:
         return None
     for name in ("Orchards", "Fields", "Pastures"):
         if token in MODS[name]:
@@ -343,11 +346,12 @@ def main():
              "- Plates, bowls, cups, glasses and bottles come back after eating or drinking.",
              "- One meal buff and one drink buff at a time; a new one replaces the old.",
              "- Length follows effort: 1-2 ingredients 3 min, 3-4 ingredients 5 min, 5 or more 10 min.",
-             "- \"Other mods\" lists which Heirloom mod grows an ingredient. With Kitchen alone, the trader sells it.", ""]
+             "- The trader sells only salt, spices, rice, tomatoes, onions and hops. \"Needs\" names the other Heirloom mods a dish "
+             "requires; without them, recipe viewers hide it.", ""]
     dishes = []
     for row in SHEET.strip().split("\n"):
         if row.startswith("## "):
-            lines += ["", row, "", "| Dish | Made at | Ingredients | Other mods | Buff |", "|---|---|---|---|---|"]
+            lines += ["", row, "", "| Dish | Made at | Ingredients | Needs | Buff |", "|---|---|---|---|---|"]
         elif row:
             ident, station, items, code = (x.strip() for x in row.split("|"))
             items = items.split()
