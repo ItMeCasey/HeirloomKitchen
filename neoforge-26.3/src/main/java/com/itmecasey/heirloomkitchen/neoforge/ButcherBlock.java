@@ -67,7 +67,9 @@ public final class ButcherBlock extends StationBlock implements EntityBlock {
         }
         if (!level.isClientSide()) {
             ItemStack taken = block.take();
-            player.getInventory().placeItemBackInInventory(taken);
+            if (!player.getInventory().add(taken)) {
+                popResource(level, pos.above(), taken);
+            }
         }
         return InteractionResult.SUCCESS;
     }

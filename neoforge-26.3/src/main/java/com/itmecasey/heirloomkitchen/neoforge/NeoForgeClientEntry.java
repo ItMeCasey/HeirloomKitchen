@@ -9,5 +9,13 @@ import net.neoforged.fml.common.Mod;
 public final class NeoForgeClientEntry {
     public NeoForgeClientEntry() {
         BarelyCoreClient.blockEntityRenderer(() -> ButcherContent.BLOCK_ENTITY.get(), ButcherRenderer::new);
+        // the dev camera tour, only in builds made with -PdevTools
+        if (System.getenv("HEIRLOOMKITCHEN_TOUR") != null) {
+            try {
+                Class.forName("com.itmecasey.heirloomkitchen.neoforge.ChopTour").getMethod("install").invoke(null);
+            } catch (ReflectiveOperationException e) {
+                throw new IllegalStateException("HEIRLOOMKITCHEN_TOUR is set but the tour is not in this build", e);
+            }
+        }
     }
 }
