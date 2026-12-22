@@ -552,18 +552,34 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
         return accepts(station, slot, stack);
     }
 
+    /** Bottom takes what is made, top feeds ingredients, sides feed fuel and tools; storage is open on every face. */
     @Override
     public int[] getSlotsForFace(Direction face) {
-        int size = getContainerSize();
-        return java.util.stream.IntStream.range(0, size).filter(slot -> face == Direction.DOWN
-                ? slot == OUTPUT || slot == LEFTOVER || slot >= STORAGE
-                : face == Direction.UP ? (slot >= INPUT && slot < FUEL) || slot >= STORAGE
-                        : slot == FUEL || slot == TOOL || slot >= STORAGE).toArray();
+        // a bowl, churn or press stands on the counter, so it takes its ingredients from the sides too
+        boolean fed = face == Direction.UP || station == Station.COUNTER && face != Direction.DOWN;
+        return java.util.stream.IntStream.range(0, getContainerSize()).filter(slot -> slot >= STORAGE
+                || (face == Direction.DOWN ? slot == OUTPUT || slot == LEFTOVER
+                        : fed && slot >= INPUT && slot < FUEL || face != Direction.UP && (slot == FUEL || slot == TOOL))).toArray();
     }
 
+    /**
+     * Hoppers and pipes give each food one ingredient slot: they cannot spread one over several and leave no room for the
+     * rest, or stop the recipe with a second stack of it.
+     */
     @Override
     public boolean canPlaceItemThroughFace(int slot, ItemStack stack, Direction face) {
-        return canPlaceItem(slot, stack);
+        if (!canPlaceItem(slot, stack)) {
+            return false;
+        }
+        if (slot >= INPUT && slot < FUEL && items.get(slot).isEmpty()) {
+            for (int other = INPUT; other < FUEL; other++) {
+                ItemStack there = items.get(other);
+                if (ItemStack.isSameItem(there, stack) && java.util.Objects.equals(Sliced.source(there), Sliced.source(stack))) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
     @Override

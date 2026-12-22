@@ -55,6 +55,7 @@ public final class KitchenSelfTest {
         lootAndTrades();
         viewers();
         SlicedSelfTest.run(level, check);
+        AutomationSelfTest.run(level, check);
     }
 
     private static ItemStack stack(String id, int count) {

@@ -62,20 +62,19 @@ public final class ButcherBlock extends StationBlock implements EntityBlock {
 
     /** Puts one of a stack on the block, if it can be chopped or belongs with what is there. */
     static boolean lay(ServerLevel server, BlockPos pos, ButcherBlockEntity block, ItemStack held, Player player) {
+        if (!takes(server, block, held)) {
+            return false;
+        }
         List<ItemStack> with = block.all();
         with.add(held);
         boolean first = with.size() == 1;
-        boolean alone = first && cut(server, held).isPresent();
-        if (!alone && (block.chops() > 0 || mixes(server).noneMatch(made -> covers(made, with)))) {
-            return false;
-        }
         if (first) {
             block.face(player == null ? Direction.NORTH : player.getDirection().getOpposite(), -1);
         }
         ItemStack one = held.consumeAndReturn(1, player);
         List<ItemStack> now = new ArrayList<>(with.subList(0, with.size() - 1));
         now.add(one);
-        int needed = mix(server, now).isPresent() ? Settings.sliceChops.get() : first && alone ? cut(server, one).orElseThrow().chops() : 0;
+        int needed = needed(server, now);
         if (first) {
             block.place(one, needed);
         } else {
@@ -83,6 +82,25 @@ public final class ButcherBlock extends StationBlock implements EntityBlock {
         }
         server.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 1.0F, 0.9F);
         return true;
+    }
+
+    /** Whether this can go on the block: it can be chopped by itself, or belongs with what is there. */
+    static boolean takes(ServerLevel server, ButcherBlockEntity block, ItemStack held) {
+        List<ItemStack> with = block.all();
+        with.add(held);
+        return with.size() == 1 && cut(server, held).isPresent()
+                || block.chops() == 0 && mixes(server).anyMatch(made -> covers(made, with));
+    }
+
+    /** Knife strokes what lies on the block takes; 0 when it cannot be cut as it is. */
+    static int needed(ServerLevel server, List<ItemStack> items) {
+        if (items.isEmpty()) {
+            return 0;
+        }
+        if (mix(server, items).isPresent()) {
+            return Settings.sliceChops.get();
+        }
+        return items.size() == 1 ? cut(server, items.get(0)).map(Cut::chops).orElse(0) : 0;
     }
 
     private static Stream<CookingRecipe> mixes(ServerLevel level) {

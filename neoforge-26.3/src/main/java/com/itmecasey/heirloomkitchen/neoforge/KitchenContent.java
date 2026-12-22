@@ -36,6 +36,7 @@ public final class KitchenContent {
     public static Supplier<IngredientType<SlicedIngredient>> SLICED;
     public static Supplier<RecipeSerializer<MealRecipe>> MEAL_SERIALIZER;
     public static Supplier<BlockEntityType<KitchenBlockEntity>> STATION;
+    public static Supplier<BlockEntityType<KitchenPortBlockEntity>> PORT;
     public static BarelyCoreMenu<KitchenMenu, KitchenMenu.Open> MENU;
 
     private KitchenContent() {
@@ -73,6 +74,9 @@ public final class KitchenContent {
         STATION = BarelyCoreRegistrations.register(ModInfo.ID, Registries.BLOCK_ENTITY_TYPE, "station",
                 name -> BarelyCoreRegistrations.blockEntityType(KitchenBlockEntity::new, Content.BLOCKS.stream().map(Supplier::get)
                         .filter(block -> Station.of(block) != null).toArray(Block[]::new)));
+        PORT = BarelyCoreRegistrations.register(ModInfo.ID, Registries.BLOCK_ENTITY_TYPE, "port",
+                name -> BarelyCoreRegistrations.blockEntityType(KitchenPortBlockEntity::new, Content.BLOCKS.stream().map(Supplier::get)
+                        .filter(block -> block instanceof TallStationBlock || block instanceof CounterToolBlock).toArray(Block[]::new)));
         MENU = BarelyCoreMenu.register(ModInfo.ID, "station", KitchenMenu.Open.CODEC, KitchenMenu::fromNetwork);
     }
 }

@@ -60,7 +60,7 @@ public final class KitchenBlocks {
 
         @Override
         public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-            return state.getValue(HALF) == DoubleBlockHalf.LOWER ? new KitchenBlockEntity(pos, state) : null;
+            return state.getValue(HALF) == DoubleBlockHalf.LOWER ? new KitchenBlockEntity(pos, state) : new KitchenPortBlockEntity(pos, state);
         }
 
         @Override

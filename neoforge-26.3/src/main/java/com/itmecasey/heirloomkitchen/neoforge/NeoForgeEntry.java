@@ -13,7 +13,10 @@ public final class NeoForgeEntry {
         Settings.register();
         Content.register();
         KitchenContent.register();
-        BarelyCoreStorages.exposeItems(KitchenContent.STATION, (block, side) -> block);
+        // only by face: a lookup with no face would reach the ingredients and tools
+        BarelyCoreStorages.exposeItems(KitchenContent.STATION, (block, side) -> side == null ? null : block);
+        BarelyCoreStorages.exposeItems(KitchenContent.PORT, (port, side) -> side == null ? null : port.station());
+        BarelyCoreStorages.exposeItems(ButcherContent.BLOCK_ENTITY, (block, side) -> side == null ? null : block);
         PagesPayload.register();
         BarelyCoreEvents.datapackSync(PagesPayload::sendTo);
         BarelyCoreEvents.serverTick(Spoilage::tick);
