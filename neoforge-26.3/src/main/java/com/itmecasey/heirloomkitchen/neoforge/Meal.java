@@ -262,7 +262,7 @@ public record Meal(Identifier vessel, List<Identifier> parts, int spoil, boolean
         }
         List<Component> lines = new ArrayList<>();
         for (ItemStack stack : ordered) {
-            lines.add(gray(new ItemStack(stack.getItem()).getHoverName().copy()));
+            lines.add(gray(partName(BuiltInRegistries.ITEM.getKey(stack.getItem())).copy()));
         }
         if (stars > 1) {
             result.set(KitchenContent.GRADE.get(), stars);
@@ -280,14 +280,24 @@ public record Meal(Identifier vessel, List<Identifier> parts, int spoil, boolean
         return text.withStyle(style -> style.withItalic(false).withColor(net.minecraft.ChatFormatting.GRAY));
     }
 
+    private static final Set<String> PLAIN = Set.of("milk_bucket", "water_bucket", "potion", "honey_bottle", "cow_milk_bottle",
+            "goat_milk_bottle", "sheep_milk_bottle", "buffalo_milk_bottle", "apple_juice_glass", "grape_juice_glass",
+            "orange_juice_glass");
+
+    /** An ingredient as a dish names it: the milk, not the bucket it came in. */
+    private static Component partName(Identifier part) {
+        return PLAIN.contains(part.getPath()) ? Component.translatable("meal.heirloomkitchen.part." + part.getPath())
+                : new ItemStack(item(part)).getHoverName();
+    }
+
     /** "Roast Chicken with Mashed Potatoes and Salad Plate", or a count of the rest when that would run too long. */
     public Component name() {
-        List<Component> names = parts.stream().<Component>map(part -> new ItemStack(item(part)).getHoverName()).toList();
+        List<Component> names = parts.stream().map(Meal::partName).toList();
         Component holder = Component.translatable("meal.heirloomkitchen." + vessel.getPath().replace("empty_", "").replace("stew_", ""));
         if (names.size() == 1) {
             return Component.translatable("meal.heirloomkitchen.one", names.get(0), holder);
         }
-        if (names.stream().mapToInt(name -> name.getString().length()).sum() > 34) {
+        if (names.stream().mapToInt(name -> name.getString().length()).sum() > 48) {
             return Component.translatable("meal.heirloomkitchen.more", names.get(0), holder, names.size() - 1);
         }
         Component sides = names.get(1);

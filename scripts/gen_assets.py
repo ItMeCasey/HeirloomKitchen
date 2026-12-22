@@ -35,6 +35,11 @@ for png in sorted((ART / "items/liquid").glob("*.png")):
 m.lang.update({f"meal.{m.id}.{key}": value for key, value in {
     "plate": "Plate", "bowl": "Bowl", "mug": "Mug", "glass": "Glass", "one": "%1$s %2$s", "with": "%1$s with %2$s %3$s",
     "comma": "%1$s, %2$s", "and": "%1$s and %2$s", "more": "%1$s %2$s with %3$s More"}.items()})
+# an ingredient is named for what it is, not what it came in
+m.lang.update({f"meal.{m.id}.part.{key}": value for key, value in {
+    "milk_bucket": "Milk", "water_bucket": "Water", "potion": "Water", "honey_bottle": "Honey", "cow_milk_bottle": "Cow Milk",
+    "goat_milk_bottle": "Goat Milk", "sheep_milk_bottle": "Sheep Milk", "buffalo_milk_bottle": "Buffalo Milk",
+    "apple_juice_glass": "Apple Juice", "grape_juice_glass": "Grape Juice", "orange_juice_glass": "Orange Juice"}.items()})
 # what the butcher block turns each thing into; more can be added or changed by datapack
 CHOPPING = {f"minecraft:{n}": (f"sliced_{n}", 1) for n in "apple carrot potato beetroot porkchop beef chicken mutton rabbit cod salmon bread".split()}
 CHOPPING.update({f"{m.id}:{n}": (f"sliced_{n}", 1) for n in "salami pork_sausages sourdough rye_bread".split()})
