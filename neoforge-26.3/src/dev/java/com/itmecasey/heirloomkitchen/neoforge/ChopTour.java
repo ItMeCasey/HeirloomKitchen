@@ -104,6 +104,15 @@ public final class ChopTour {
         then(30, () -> shot("chop_stages"));
         then(5, () -> server(server -> chop(server, 0)));
         then(2, () -> shot("chop_stroke"));
+        // close up, from the player's side of the block
+        then(20, () -> {
+            server(server -> put(server, 0, Items.APPLE.getDefaultInstance(), 1));
+            commands("tp @p 0.5 " + (y + 1) + " 0.9 0 56");
+        });
+        then(20, () -> server(server -> chop(server, 0)));
+        then(1, () -> shot("knife_raised"));
+        then(20, () -> server(server -> chop(server, 0)));
+        then(3, () -> shot("knife_down"));
         then(20, () -> {
             String[] names = {"spice_rack", "larder", "wood_smoker", "ice_box", "aging_rack", "stove", "oven", "grill",
                     "kitchen_counter", "cellar_barrel", "still", "feast_table", "cheddar_wheel", "brie_wheel"};

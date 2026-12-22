@@ -25,6 +25,9 @@ public final class ButcherRenderer implements BlockEntityRenderer<ButcherBlockEn
     private static final float TOP = 14.0F / 16.0F + 0.005F;
     private static final float SIZE = 0.72F;
     private static final float STROKE_TICKS = 7.0F;
+    private static final float KNIFE = 0.75F;
+    /** How high the knife's icon center sits when the cutting edge, about 0.14 of its size below it, meets the food. */
+    private static final float EDGE = KNIFE * 0.14F;
 
     public static final class State extends BlockEntityRenderState {
         Direction facing = Direction.NORTH;
@@ -32,7 +35,7 @@ public final class ButcherRenderer implements BlockEntityRenderer<ButcherBlockEn
         int chops;
         int needed;
         float stroke = -1.0F;
-        final ItemStackRenderState knife = new ItemStackRenderState();
+        TextureAtlasSprite knife;
     }
 
     private final ItemModelResolver items;
@@ -56,12 +59,9 @@ public final class ButcherRenderer implements BlockEntityRenderer<ButcherBlockEn
         state.needed = block.needed();
         state.sprite = null;
         state.stroke = -1.0F;
-        state.knife.clear();
+        state.knife = null;
         if (!block.food().isEmpty()) {
-            ItemStackRenderState food = new ItemStackRenderState();
-            items.updateForTopItem(food, block.food(), ItemDisplayContext.GUI, block.getLevel(), null, 0);
-            Material.Baked material = food.pickParticleMaterial(block.getLevel().getRandom());
-            state.sprite = material == null ? null : material.sprite();
+            state.sprite = icon(block.food(), block.getLevel());
         }
         float age = block.getLevel().getGameTime() - block.lastChop() + partialTicks;
         if (block.lastChop() > 0 && age >= 0 && age < STROKE_TICKS) {
@@ -69,7 +69,7 @@ public final class ButcherRenderer implements BlockEntityRenderer<ButcherBlockEn
             if (knife.isEmpty()) {
                 knife = new ItemStack(Content.item("knife"));
             }
-            items.updateForTopItem(state.knife, knife, ItemDisplayContext.FIXED, block.getLevel(), null, 1);
+            state.knife = icon(knife, block.getLevel());
         }
     }
 
@@ -102,20 +102,45 @@ public final class ButcherRenderer implements BlockEntityRenderer<ButcherBlockEn
                 vertex(buffer, at, x1, y, -z, sprite.getU(to), sprite.getV(0.0F), light);
             }
         });
-        if (state.stroke >= 0 && !state.knife.isEmpty()) {
-            // down fast, up slower, at the newest cut
-            float drop = state.stroke < 0.35F ? state.stroke / 0.35F : 1.0F - (state.stroke - 0.35F) / 0.65F;
-            int done = state.needed == 0 ? 2 : state.chops;
-            float x = ((float) done / Math.max(strips, 4) - 0.4F) * SIZE;
-            pose.pushPose();
-            pose.translate(x, 0.45F - 0.3F * drop, 0.0F);
-            pose.rotateDegrees(Axis.YP, 35.0F);
-            pose.rotateDegrees(Axis.ZP, -45.0F);
-            pose.scale(0.75F, 0.75F, 0.75F);
-            state.knife.submit(pose, collector, light, OverlayTexture.NO_OVERLAY, 0);
-            pose.popPose();
+        if (state.stroke >= 0 && state.knife != null) {
+            knifeStroke(state, pose, collector, strips);
         }
         pose.popPose();
+    }
+
+    /**
+     * The knife's icon stood upright along the cut. The icon runs from the handle at its bottom left to the tip at its top
+     * right, so turning it 45 degrees lays the blade level with the rounded cutting edge underneath.
+     */
+    private static void knifeStroke(State state, PoseStack pose, SubmitNodeCollector collector, int strips) {
+        TextureAtlasSprite sprite = state.knife;
+        int light = state.lightCoords;
+        // down fast, up slower
+        float drop = state.stroke < 0.35F ? state.stroke / 0.35F : 1.0F - (state.stroke - 0.35F) / 0.65F;
+        float x = state.needed == 0 ? 0.0F : ((float) state.chops / strips - 0.5F) * SIZE;
+        float lift = 0.22F * (1.0F - drop);
+        // the tip leads and the heel rocks down after it
+        double rock = Math.toRadians(18.0F * (1.0F - drop));
+        collector.submitCustomGeometry(pose, RenderTypes.entityCutout(sprite.atlasLocation()), (at, buffer) -> {
+            float[][] corners = {{0.0F, 0.0F}, {0.0F, 1.0F}, {1.0F, 1.0F}, {1.0F, 0.0F}};
+            for (float[] c : corners) {
+                float right = c[0] - 0.5F;
+                float up = 0.5F - c[1];
+                float along = (right + up) * 0.7071F * KNIFE;
+                float high = (up - right) * 0.7071F * KNIFE;
+                float a = (float) (along * Math.cos(rock) + high * Math.sin(rock));
+                float h = (float) (high * Math.cos(rock) - along * Math.sin(rock));
+                // handle near the player's right hand, tip away: mostly along the cut, turned enough to see the blade
+                vertex(buffer, at, x - 0.62F * a, EDGE + lift + h, -0.78F * a, sprite.getU(c[0]), sprite.getV(c[1]), light);
+            }
+        });
+    }
+
+    private TextureAtlasSprite icon(ItemStack stack, net.minecraft.world.level.Level level) {
+        ItemStackRenderState state = new ItemStackRenderState();
+        items.updateForTopItem(state, stack, ItemDisplayContext.GUI, level, null, 0);
+        Material.Baked material = state.pickParticleMaterial(level.getRandom());
+        return material == null ? null : material.sprite();
     }
 
     private static void vertex(VertexConsumer buffer, PoseStack.Pose at, float x, float y, float z, float u, float v, int light) {
