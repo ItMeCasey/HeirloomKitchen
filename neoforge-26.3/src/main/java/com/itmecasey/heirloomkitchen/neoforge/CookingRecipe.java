@@ -132,14 +132,27 @@ public record CookingRecipe(String station, List<Counted> ingredients, Optional<
         int seasoning = -1;
         for (int slot = 0; slot < slots.size(); slot++) {
             if (take[slot] == 0 && !slots.get(slot).isEmpty()) {
-                if (seasoning >= 0 || !slots.get(slot).is(SEASONINGS) || !seasonable()) {
+                if (seasoning < 0 && slots.get(slot).is(SEASONINGS) && seasonable()) {
+                    seasoning = slot;
+                    take[slot] = 1;
+                } else if (!spare(slots, take, slot)) {
                     return null;
                 }
-                seasoning = slot;
-                take[slot] = 1;
             }
         }
         return new Plan(take, seasoning);
+    }
+
+    /** More of a food the dish already takes, waiting in a second slot for the next batch. */
+    private static boolean spare(List<ItemStack> slots, int[] take, int slot) {
+        ItemStack stack = slots.get(slot);
+        for (int other = 0; other < slots.size(); other++) {
+            if (take[other] > 0 && ItemStack.isSameItem(slots.get(other), stack)
+                    && java.util.Objects.equals(Sliced.source(slots.get(other)), Sliced.source(stack))) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private boolean seasonable() {

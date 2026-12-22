@@ -106,11 +106,6 @@ final class AutomationSelfTest {
         hopper(pos.west(), Direction.EAST, stack("minecraft:coal", 1));
         HopperBlockEntity bottom = hopper(pos.below(), Direction.DOWN);
         tick(oven, 1600);
-        for (int i = 0; i < 10; i++) {
-            System.out.println("DEBUG slot " + i + " " + oven.getItem(i) + " top " + (i < 5 ? top.getItem(i) : "") + " bottom "
-                    + (i < 5 ? bottom.getItem(i) : ""));
-        }
-        System.out.println("DEBUG recipe " + oven.recipeId() + " queue " + oven.queued());
         check.accept("hoppers feed an oven from the top and side and empty it from below: " + count(bottom, "apple_pie") + " pies",
                 count(bottom, "apple_pie") == 2 && top.isEmpty() && oven.queued().isEmpty());
 
@@ -149,6 +144,21 @@ final class AutomationSelfTest {
         }
         check.accept("a hopper gives one food one ingredient slot", slots == 1
                 && oven.getItem(KitchenBlockEntity.INPUT).getCount() == 64);
+
+        // a lot from another day takes its own slot and does not stop the recipe
+        pos = place("oven");
+        oven = (KitchenBlockEntity) level.getBlockEntity(pos);
+        ItemStack old = slices(1);
+        old.set(KitchenContent.MADE.get(), 0L);
+        oven.setItem(KitchenBlockEntity.INPUT, stack("pie_dough", 1));
+        oven.setItem(KitchenBlockEntity.INPUT + 1, old);
+        oven.setItem(KitchenBlockEntity.INPUT + 2, stack("minecraft:sugar", 1));
+        hopper(pos.above(), Direction.DOWN, slices(3));
+        oven.setItem(KitchenBlockEntity.FUEL, stack("minecraft:coal", 1));
+        tick(oven, 600);
+        check.accept("food of two days is cooked from two slots, the spare left for later",
+                !oven.getItem(KitchenBlockEntity.OUTPUT).isEmpty()
+                        && oven.getItem(KitchenBlockEntity.INPUT + 3).getCount() + oven.getItem(KitchenBlockEntity.INPUT + 1).getCount() == 2);
     }
 
     private static void tallStations() {

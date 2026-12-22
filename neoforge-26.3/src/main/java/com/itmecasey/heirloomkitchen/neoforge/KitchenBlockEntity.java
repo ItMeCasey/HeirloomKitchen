@@ -430,7 +430,10 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
             saved -= shift;
         }
         for (int i = 0; i < items.size(); i++) {
-            items.set(i, aged(items.get(i), now, shift));
+            // an ingredient with no date yet gets none here, or the next one from a hopper could not stack onto it
+            if (i < INPUT || i >= FUEL || items.get(i).has(KitchenContent.MADE.get())) {
+                items.set(i, aged(items.get(i), now, shift));
+            }
         }
         long by = shift;
         queue.replaceAll(lot -> aged(lot, now, by));
@@ -564,8 +567,8 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
     }
 
     /**
-     * Hoppers and pipes give each food one ingredient slot: they cannot spread one over several and leave no room for the
-     * rest, or stop the recipe with a second stack of it.
+     * Hoppers and pipes do not spread one stack's worth over several ingredient slots, which would leave no room for the
+     * other ingredients. Food of another day or grade cannot stack and takes its own slot.
      */
     @Override
     public boolean canPlaceItemThroughFace(int slot, ItemStack stack, Direction face) {
@@ -574,8 +577,7 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
         }
         if (slot >= INPUT && slot < FUEL && items.get(slot).isEmpty()) {
             for (int other = INPUT; other < FUEL; other++) {
-                ItemStack there = items.get(other);
-                if (ItemStack.isSameItem(there, stack) && java.util.Objects.equals(Sliced.source(there), Sliced.source(stack))) {
+                if (ItemStack.isSameItemSameComponents(items.get(other), stack)) {
                     return false;
                 }
             }
