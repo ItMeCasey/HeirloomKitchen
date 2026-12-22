@@ -13,6 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.entity.HopperBlockEntity;
 
 import static com.itmecasey.heirloomkitchen.neoforge.ChopTour.commands;
 import static com.itmecasey.heirloomkitchen.neoforge.ChopTour.server;
@@ -107,6 +108,16 @@ public final class FixTour {
         });
     }
 
+    private static HopperBlockEntity hopperAt(net.minecraft.server.MinecraftServer server, int x, int height) {
+        return (HopperBlockEntity) server.overworld().getBlockEntity(new BlockPos(x, height, 3));
+    }
+
+    private static void put(net.minecraft.server.MinecraftServer server, int x, int height, ItemStack... contents) {
+        for (int i = 0; i < contents.length; i++) {
+            hopperAt(server, x, height).setItem(i, contents[i]);
+        }
+    }
+
     static void plan(int floor) {
         y = floor;
         Minecraft mc = Minecraft.getInstance();
@@ -196,6 +207,44 @@ public final class FixTour {
             var api = new com.itmecasey.heirloomkitchen.neoforge.script.Scripts.Api("SERVER");
             log("script foods: " + api.foods().size() + " ids, first " + api.foods().get(0)
                     + ", food(first) " + api.food(api.foods().get(0)));
+        }));
+        // hoppers on the game's own ticks: a tall smoker fed through its top half, a churned counter and a butcher block
+        then(5, () -> {
+            mc.gui.setScreen(null);
+            server(server -> server.getPlayerList().getPlayers().get(0).setGameMode(GameType.CREATIVE));
+            commands("fill -6 " + y + " -4 6 " + (y + 4) + " 8 minecraft:air",
+                    "setblock -3 " + (y + 1) + " 3 heirloomkitchen:wood_smoker[facing=north,half=lower]",
+                    "setblock -3 " + (y + 2) + " 3 heirloomkitchen:wood_smoker[facing=north,half=upper]",
+                    "setblock -3 " + y + " 3 minecraft:hopper",
+                    "setblock -3 " + (y + 3) + " 3 minecraft:hopper[facing=down]",
+                    "setblock -4 " + (y + 2) + " 3 minecraft:hopper[facing=east]",
+                    "setblock 0 " + (y + 1) + " 3 heirloomkitchen:kitchen_counter[facing=north]",
+                    "setblock 0 " + (y + 2) + " 3 heirloomkitchen:butter_churn[facing=north]",
+                    "setblock 0 " + (y + 3) + " 3 minecraft:hopper[facing=down]",
+                    "setblock 2 " + (y + 1) + " 3 heirloomkitchen:butcher_block[facing=north]",
+                    "setblock 2 " + y + " 3 minecraft:hopper",
+                    "setblock 2 " + (y + 2) + " 3 minecraft:hopper[facing=down]",
+                    "tp @p -0.5 " + (y + 1) + " -2.0 0 0");
+        });
+        then(10, () -> server(server -> {
+            put(server, -3, y + 3, stack("minecraft:beef"), stack("salt"));
+            put(server, -4, y + 2, stack("minecraft:coal"));
+            put(server, 0, y + 3, stack("minecraft:milk_bucket"));
+            put(server, 2, y + 2, stack("cheddar_wheel"));
+        }));
+        then(40, () -> server(server -> {
+            var level = server.overworld();
+            BlockPos pos = new BlockPos(2, y + 1, 3);
+            for (int i = 0; i < 4; i++) {
+                ButcherBlock.chop(level, pos, (ButcherBlockEntity) level.getBlockEntity(pos));
+            }
+            log("counter under churn holds " + describe(((KitchenBlockEntity) level.getBlockEntity(new BlockPos(0, y + 1, 3)))
+                    .getItem(KitchenBlockEntity.INPUT)));
+        }));
+        then(20, () -> shot("fix_hoppers"));
+        then(1400, () -> server(server -> {
+            log("smoker's bottom hopper: " + describe(hopperAt(server, -3, y).getItem(0)));
+            log("butcher block's bottom hopper: " + describe(hopperAt(server, 2, y).getItem(0)));
         }));
         then(20, () -> {
             log("DONE");
