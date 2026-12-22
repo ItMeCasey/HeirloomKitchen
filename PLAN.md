@@ -24,6 +24,7 @@ Cooking stations and about 200 dishes and drinks with food bonuses.
 - Station play (decided 2026-12-22): cooking and aging stations open a menu screen with slots, including one for the tool. Stove, oven, grill, smoker and still burn any furnace fuel. Food cooks or ages on a timer and is never ruined. Only prep tools (knife, whisk, mortar, churn, press) are hands-on, in the world.
 - Spoilage (decided 2026-12-22): only fresh meat, fish, milk, produce and cooked dishes spoil; dry, cured, aged and preserved foods and drinks do not. Stale food loses its buff first and later turns into compost.
 - Ingredient grades lengthen a dish's buff by their average. Food values are a bit better than vanilla: simple dishes match bread, big meals beat steak.
+- Harvest feast: set on the feast table and shared; everyone who eats gets all four buffs, the one exception to one meal buff at a time. Aged cheese takes two steps (press, then rack). Alcohol: several drinks in a short time give a brief screen wobble. Stations and tools are crafted vanilla-style, all available from the start.
 - Easy recipes config option (off by default): tool recipes craft in a crafting grid with the tool as a kept ingredient. Timed stations (oven, smoker, still, aging rack, cellar barrel and the like) are still required.
 
 ## How it plays
