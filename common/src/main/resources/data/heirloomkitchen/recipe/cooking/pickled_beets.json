@@ -1,0 +1,19 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "barrel",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/beetroot",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/salt",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:pickled_beets",
+  "count": 1
+ },
+ "time": "pickles"
+}

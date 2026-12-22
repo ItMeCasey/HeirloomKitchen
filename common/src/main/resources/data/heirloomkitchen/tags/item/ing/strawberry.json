@@ -1,0 +1,16 @@
+{
+ "values": [
+  {
+   "id": "heirloomfields:strawberry",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:pineberry",
+   "required": false
+  },
+  {
+   "id": "#c:fruits/strawberry",
+   "required": false
+  }
+ ]
+}

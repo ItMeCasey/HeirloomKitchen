@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "heirloomfields:spinach",
+   "required": false
+  },
+  {
+   "id": "#c:crops/spinach",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "values": [
+  "minecraft:cod",
+  "minecraft:salmon",
+  "minecraft:tropical_fish",
+  {
+   "id": "heirloompastures:raw_trout",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:raw_carp",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:raw_perch",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:raw_tilapia",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:raw_catfish",
+   "required": false
+  },
+  "heirloomkitchen:sliced_cod",
+  "heirloomkitchen:sliced_salmon"
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "stove",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/strawberry",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/sugar",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/empty_jam_jar",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:strawberry_jam",
+  "count": 1
+ },
+ "time": "stove",
+ "tool": "heirloomkitchen:cooking_pot"
+}

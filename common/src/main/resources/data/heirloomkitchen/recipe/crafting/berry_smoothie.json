@@ -1,0 +1,15 @@
+{
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/strawberry",
+  "#heirloomkitchen:ing/blueberry",
+  "#heirloomkitchen:ing/yogurt",
+  "#heirloomkitchen:ing/empty_glass"
+ ],
+ "result": {
+  "id": "heirloomkitchen:berry_smoothie",
+  "count": 1
+ }
+}

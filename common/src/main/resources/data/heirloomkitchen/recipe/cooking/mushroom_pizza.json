@@ -1,0 +1,27 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "oven",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/bread_dough",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/tomato_sauce",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/mushroom",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/provolone",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:mushroom_pizza",
+  "count": 1
+ },
+ "time": "oven"
+}

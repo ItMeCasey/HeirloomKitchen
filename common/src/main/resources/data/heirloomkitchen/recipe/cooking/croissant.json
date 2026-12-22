@@ -1,0 +1,19 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "oven",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/pie_dough",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/butter",
+   "count": 2
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:croissant",
+  "count": 1
+ },
+ "time": "oven"
+}

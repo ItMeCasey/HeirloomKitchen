@@ -1,0 +1,12 @@
+{
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/margherita_pizza"
+ ],
+ "result": {
+  "id": "heirloomkitchen:cheese_pizza_slice",
+  "count": 4
+ }
+}

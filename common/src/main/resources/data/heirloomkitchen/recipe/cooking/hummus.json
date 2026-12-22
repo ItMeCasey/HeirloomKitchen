@@ -1,0 +1,28 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "counter",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/beans",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/garlic",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/olive_oil",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/lemon",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:hummus",
+  "count": 1
+ },
+ "time": "mortar",
+ "tool": "heirloomkitchen:mortar_and_pestle"
+}

@@ -1,0 +1,16 @@
+{
+ "values": [
+  {
+   "id": "heirloomfields:lettuce",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:giant_lettuce",
+   "required": false
+  },
+  {
+   "id": "#c:crops/lettuce",
+   "required": false
+  }
+ ]
+}

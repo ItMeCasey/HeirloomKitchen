@@ -1,0 +1,14 @@
+{
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/yogurt",
+  "#heirloomkitchen:ing/honey",
+  "#heirloomkitchen:ing/any_fruit"
+ ],
+ "result": {
+  "id": "heirloomkitchen:honey_fruit_yogurt",
+  "count": 1
+ }
+}

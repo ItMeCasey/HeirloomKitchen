@@ -1,0 +1,19 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "stove",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/egg",
+   "count": 2
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/butter",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:omelette",
+  "count": 1
+ },
+ "time": "stove"
+}

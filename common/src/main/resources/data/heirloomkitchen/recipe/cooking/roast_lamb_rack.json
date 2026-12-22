@@ -1,0 +1,23 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "oven",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/mutton",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/rosemary",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/garlic",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:roast_lamb_rack",
+  "count": 1
+ },
+ "time": "oven"
+}

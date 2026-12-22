@@ -15,6 +15,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
 import java.util.function.Supplier;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.Consumables;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -43,6 +45,8 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 
 /** Registers everything listed in {@code content.json}, which scripts/gen_assets.py writes from the art. Mechanics live with their blocks. */
 public final class Content {
+    private static final java.util.Set<String> TOOLS = java.util.Set.of("knife", "cheese_knife", "cooking_pot", "kettle", "mixing_bowl",
+            "whisk", "butter_churn", "cheese_press", "fermenting_crock", "mortar_and_pestle");
     public static final List<Supplier<Block>> BLOCKS = new ArrayList<>();
     public static final List<Supplier<Item>> ITEMS = new ArrayList<>();
 
@@ -66,11 +70,36 @@ public final class Content {
                 item(id, properties -> new BlockItem(block.get(), properties.useBlockDescriptionPrefix()));
             }
         }
-        for (JsonElement element : content.getAsJsonArray("items")) {
-            item(element.getAsString(), Item::new);
-        }
+        // the empties first: dishes and jars name them as what comes back
+        List<String> names = new ArrayList<>();
+        content.getAsJsonArray("items").forEach(element -> names.add(element.getAsString()));
+        names.sort(java.util.Comparator.comparing(name -> !name.startsWith("empty_")));
+        names.forEach(Content::food);
         BarelyCoreTabs.register(ModInfo.ID, "main", Component.translatable("itemGroup." + ModInfo.ID),
                 () -> ITEMS.get(0).get(), output -> ITEMS.forEach(item -> output.accept(item.get())));
+    }
+
+    private static void food(String id) {
+        Foods.Food food = Foods.all().get(id);
+        if (food != null) {
+            item(id, properties -> {
+                properties.component(DataComponents.CONSUMABLE, food.drink() ? Consumables.DEFAULT_DRINK : Consumables.DEFAULT_FOOD);
+                if (food.container() != null) {
+                    properties.usingConvertsTo(item(food.container())).stacksTo(16);
+                    // a drink poured into another recipe leaves its container
+                    if (food.drink()) {
+                        properties.craftRemainder(item(food.container()));
+                    }
+                }
+                return new KitchenItems.Dish(id, properties);
+            });
+        } else if (TOOLS.contains(id)) {
+            item(id, properties -> new KitchenItems.Tool(properties.stacksTo(1)));
+        } else if (id.endsWith("_jar") && !id.startsWith("empty_")) {
+            item(id, properties -> new Item(properties.craftRemainder(item("empty_spice_jar"))));
+        } else {
+            item(id, Item::new);
+        }
     }
 
     public static Block block(String path) {
@@ -104,8 +133,9 @@ public final class Content {
             case "door" -> new DoorBlock(BlockSetType.OAK, wood.noOcclusion()) { };
             case "trapdoor" -> new TrapDoorBlock(BlockSetType.OAK, wood.noOcclusion()) { };
             case "staged" -> StagedBlock.of(stages, wood.noOcclusion());
-            case "station" -> id.equals("butcher_block") ? new ButcherBlock(wood.noOcclusion()) : new StationBlock(wood.noOcclusion());
-            case "tall" -> new TallStationBlock(wood.noOcclusion());
+            case "station" -> id.equals("butcher_block") ? new ButcherBlock(wood.noOcclusion())
+                    : id.endsWith("_wheel") ? new KitchenBlocks.Wheel(wood.noOcclusion()) : new KitchenBlocks.Counter(wood.noOcclusion());
+            case "tall" -> new KitchenBlocks.Tall(wood.noOcclusion());
             case "crop" -> StagedBlock.of(stages, base.noCollision().instabreak().sound(SoundType.GRASS).noOcclusion());
             default -> throw new IllegalStateException("content.json has an unknown block type: " + type);
         };

@@ -1,0 +1,27 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "barrel",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/wheat",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/hops",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/water",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/empty_mug",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:wheat_beer",
+  "count": 1
+ },
+ "time": "beer"
+}

@@ -1,0 +1,23 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "ice_box",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/milk",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/sugar",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/cocoa",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:chocolate_ice_cream",
+  "count": 1
+ },
+ "time": "ice_box"
+}

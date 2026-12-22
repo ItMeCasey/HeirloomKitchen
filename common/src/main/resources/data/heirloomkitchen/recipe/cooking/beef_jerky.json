@@ -1,0 +1,19 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "smoker",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/beef",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/salt",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:beef_jerky",
+  "count": 1
+ },
+ "time": "smoker"
+}

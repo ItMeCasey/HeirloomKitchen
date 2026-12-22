@@ -1,0 +1,15 @@
+{
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/brie",
+  "#heirloomkitchen:ing/gouda",
+  "#heirloomkitchen:ing/grape",
+  "#heirloomkitchen:ing/shelled_walnut"
+ ],
+ "result": {
+  "id": "heirloomkitchen:cheese_board",
+  "count": 1
+ }
+}

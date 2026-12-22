@@ -1,7 +1,11 @@
 package com.itmecasey.heirloomkitchen.neoforge;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -40,7 +44,7 @@ public final class ButcherBlock extends StationBlock implements EntityBlock {
         boolean knife = held.is(ButcherContent.KNIVES);
         if (!(level instanceof ServerLevel server)) {
             // the server decides; swing when it can plausibly do something
-            return knife && block.needed() > 0 || block.food().isEmpty() && !held.isEmpty()
+            return knife && block.needed() > 0 || !knife && !held.isEmpty()
                     ? InteractionResult.SUCCESS : InteractionResult.TRY_WITH_EMPTY_HAND;
         }
         if (knife && !block.food().isEmpty()) {
@@ -50,16 +54,58 @@ public final class ButcherBlock extends StationBlock implements EntityBlock {
             }
             return InteractionResult.SUCCESS_SERVER;
         }
-        if (block.food().isEmpty() && !held.isEmpty()) {
-            Optional<RecipeHolder<ChoppingRecipe>> recipe = recipe(server, held);
-            if (recipe.isPresent()) {
-                block.face(player.getDirection().getOpposite(), -1);
-                block.place(held.consumeAndReturn(1, player), recipe.get().value().chops());
-                server.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 1.0F, 0.9F);
-                return InteractionResult.SUCCESS_SERVER;
-            }
+        if (!held.isEmpty() && lay(server, pos, block, held, player)) {
+            return InteractionResult.SUCCESS_SERVER;
         }
         return InteractionResult.TRY_WITH_EMPTY_HAND;
+    }
+
+    /** Puts one of a stack on the block, if it can be chopped or belongs with what is there. */
+    static boolean lay(ServerLevel server, BlockPos pos, ButcherBlockEntity block, ItemStack held, Player player) {
+        List<ItemStack> with = block.all();
+        with.add(held);
+        boolean first = with.size() == 1;
+        boolean alone = first && recipe(server, held).isPresent();
+        if (!alone && (block.chops() > 0 || mixes(server).noneMatch(made -> covers(made, with)))) {
+            return false;
+        }
+        if (first) {
+            block.face(player == null ? Direction.NORTH : player.getDirection().getOpposite(), -1);
+        }
+        ItemStack one = held.consumeAndReturn(1, player);
+        List<ItemStack> now = new ArrayList<>(with.subList(0, with.size() - 1));
+        now.add(one);
+        int needed = mix(server, now).isPresent() ? 4 : first && alone ? recipe(server, one).get().value().chops() : 0;
+        if (first) {
+            block.place(one, needed);
+        } else {
+            block.add(one, needed);
+        }
+        server.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 1.0F, 0.9F);
+        return true;
+    }
+
+    private static Stream<CookingRecipe> mixes(ServerLevel level) {
+        return level.getServer().getRecipeManager().getRecipes().stream().map(RecipeHolder::value)
+                .filter(value -> value instanceof CookingRecipe made && made.station().equals("butcher_block"))
+                .map(value -> (CookingRecipe) value);
+    }
+
+    /** Whether each item fills its own ingredient of a recipe, with or without others still missing. */
+    private static boolean covers(CookingRecipe made, List<ItemStack> items) {
+        List<CookingRecipe.Counted> open = new ArrayList<>(made.ingredients());
+        for (ItemStack item : items) {
+            Optional<CookingRecipe.Counted> fill = open.stream().filter(counted -> counted.ingredient().test(item)).findFirst();
+            if (fill.isEmpty()) {
+                return false;
+            }
+            open.remove(fill.get());
+        }
+        return true;
+    }
+
+    private static Optional<CookingRecipe> mix(ServerLevel level, List<ItemStack> items) {
+        return mixes(level).filter(made -> made.ingredients().size() == items.size() && covers(made, items)).findFirst();
     }
 
     @Override
@@ -68,10 +114,12 @@ public final class ButcherBlock extends StationBlock implements EntityBlock {
             return InteractionResult.PASS;
         }
         if (!level.isClientSide()) {
-            ItemStack taken = block.take();
-            if (!player.getInventory().add(taken)) {
-                popResource(level, pos.above(), taken);
+            for (ItemStack taken : block.all()) {
+                if (!player.getInventory().add(taken)) {
+                    popResource(level, pos.above(), taken);
+                }
             }
+            block.take();
         }
         return InteractionResult.SUCCESS;
     }
@@ -83,14 +131,15 @@ public final class ButcherBlock extends StationBlock implements EntityBlock {
     /** One knife stroke: sound, crumbs, and the cut result on the last one. */
     static void chop(ServerLevel level, BlockPos pos, ButcherBlockEntity block) {
         ItemStack food = block.food();
-        Optional<RecipeHolder<ChoppingRecipe>> recipe = recipe(level, food);
-        if (recipe.isEmpty()) {
+        Optional<CookingRecipe> mixed = mix(level, block.all());
+        Optional<RecipeHolder<ChoppingRecipe>> recipe = block.extras().isEmpty() ? recipe(level, food) : Optional.empty();
+        if (mixed.isEmpty() && recipe.isEmpty()) {
             return; // the recipe was removed by a reload; the food stays until picked up
         }
         level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, ItemStackTemplate.fromNonEmptyStack(food)),
                 pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 8, 0.18, 0.05, 0.18, 0.04);
         level.playSound(null, pos, SoundEvents.PUMPKIN_CARVE, SoundSource.BLOCKS, 0.7F, 1.4F);
         level.playSound(null, pos, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 1.0F, 0.8F);
-        block.chop(recipe.get().value().assemble(new SingleRecipeInput(food)));
+        block.chop(mixed.isPresent() ? mixed.get().result().create() : recipe.get().value().assemble(new SingleRecipeInput(food)));
     }
 }

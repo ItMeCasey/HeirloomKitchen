@@ -1,0 +1,27 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "oven",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/raw_goose",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/apple",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/bread",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/sage",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:stuffed_goose",
+  "count": 1
+ },
+ "time": "oven"
+}

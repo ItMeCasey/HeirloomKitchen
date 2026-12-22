@@ -1,0 +1,20 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "stove",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/cocoa",
+   "count": 2
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/sugar",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:chocolate_bar",
+  "count": 1
+ },
+ "time": "stove",
+ "tool": "heirloomkitchen:cooking_pot"
+}

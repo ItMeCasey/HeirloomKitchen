@@ -1,0 +1,19 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "counter",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/milk",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/rennet",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:curds",
+  "count": 1
+ },
+ "time": "counter"
+}

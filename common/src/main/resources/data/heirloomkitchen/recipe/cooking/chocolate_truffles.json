@@ -1,0 +1,19 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "counter",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/chocolate_bar",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/cream_jug",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:chocolate_truffles",
+  "count": 1
+ },
+ "time": "counter"
+}

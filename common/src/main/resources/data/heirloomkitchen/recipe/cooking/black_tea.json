@@ -1,0 +1,24 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "stove",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/dried_tea",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/water",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/empty_teacup",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:black_tea",
+  "count": 1
+ },
+ "time": "stove",
+ "tool": "heirloomkitchen:kettle"
+}

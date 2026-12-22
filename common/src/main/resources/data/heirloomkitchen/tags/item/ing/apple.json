@@ -1,0 +1,26 @@
+{
+ "values": [
+  "minecraft:apple",
+  {
+   "id": "heirloomorchards:green_apple",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:red_apple",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:yellow_apple",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:russet_apple",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:crab_apple",
+   "required": false
+  },
+  "heirloomkitchen:sliced_apple"
+ ]
+}

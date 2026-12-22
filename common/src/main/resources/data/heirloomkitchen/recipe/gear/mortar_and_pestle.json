@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " S",
+  "# ",
+  "##"
+ ],
+ "key": {
+  "S": "minecraft:stick",
+  "#": "minecraft:cobblestone"
+ },
+ "result": {
+  "id": "heirloomkitchen:mortar_and_pestle",
+  "count": 1
+ }
+}

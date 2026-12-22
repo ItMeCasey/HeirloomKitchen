@@ -1,0 +1,19 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "counter",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/flour_sack",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/butter",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:pie_dough",
+  "count": 1
+ },
+ "time": "counter"
+}

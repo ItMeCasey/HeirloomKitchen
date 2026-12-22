@@ -1,0 +1,15 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "rack",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/pasta_sheets",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:dried_noodles",
+  "count": 1
+ },
+ "time": "drying"
+}

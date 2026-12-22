@@ -1,0 +1,19 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "oven",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/cake_batter",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/plum",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:plum_cake",
+  "count": 1
+ },
+ "time": "oven"
+}

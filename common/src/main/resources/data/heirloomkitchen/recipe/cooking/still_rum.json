@@ -1,0 +1,23 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "still",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/sugar",
+   "count": 2
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/water",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/empty_brandy_bottle",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:young_rum",
+  "count": 1
+ },
+ "time": "still"
+}

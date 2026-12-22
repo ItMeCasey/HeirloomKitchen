@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:jar/turmeric_jar",
+  "heirloomkitchen:empty_spice_jar"
+ ],
+ "result": {
+  "id": "heirloomkitchen:turmeric_jar",
+  "count": 1
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "feast_table",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/roast_turkey",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/mashed_potatoes",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/roast_vegetables",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/apple_pie",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:harvest_feast",
+  "count": 1
+ },
+ "time": "feast"
+}

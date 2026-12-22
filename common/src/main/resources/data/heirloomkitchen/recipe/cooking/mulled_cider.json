@@ -1,0 +1,28 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "stove",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/apple_cider",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/ground_cinnamon",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/cloves",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/empty_mug",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:mulled_cider",
+  "count": 1
+ },
+ "time": "stove",
+ "tool": "heirloomkitchen:cooking_pot"
+}

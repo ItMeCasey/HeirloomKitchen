@@ -1,0 +1,27 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "oven",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/pepper",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/white_rice",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/beef",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/tomato_sauce",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:stuffed_peppers",
+  "count": 1
+ },
+ "time": "oven"
+}

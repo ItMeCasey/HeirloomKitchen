@@ -4,6 +4,7 @@ import com.itmecasey.heirloomkitchen.ModInfo;
 import com.itmecasey.barelycore.api.event.BarelyCoreEvents;
 import com.itmecasey.heirloomkitchen.neoforge.ButcherSelfTest;
 import com.itmecasey.heirloomkitchen.neoforge.Content;
+import com.itmecasey.heirloomkitchen.neoforge.KitchenSelfTest;
 import com.itmecasey.heirloomkitchen.neoforge.TallStationBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
@@ -46,6 +47,7 @@ public final class SelfTest {
             for (var holder : Content.BLOCKS) {
                 if (holder.get() instanceof TallStationBlock block) {
                     BlockPos pos = new BlockPos((int) tall * 2, 200, 0);
+                    level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
                     level.setBlockAndUpdate(pos, block.defaultBlockState());
                     block.setPlacedBy(level, pos, block.defaultBlockState(), null, ItemStack.EMPTY);
                     boolean both = level.getBlockState(pos.above()).is(block);
@@ -57,6 +59,7 @@ public final class SelfTest {
             }
             check(tall + " two-block stations", tall == 4);
             ButcherSelfTest.run(level, SelfTest::check);
+            KitchenSelfTest.run(level, SelfTest::check);
         } catch (Throwable t) {
             t.printStackTrace();
             check("self test threw " + t, false);

@@ -1,0 +1,28 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "stove",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/white_rice",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/chicken",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/turmeric_powder",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/paprika",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:curry_rice",
+  "count": 1
+ },
+ "time": "stove",
+ "tool": "heirloomkitchen:cooking_pot"
+}

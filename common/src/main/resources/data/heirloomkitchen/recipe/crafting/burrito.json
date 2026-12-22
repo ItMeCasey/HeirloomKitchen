@@ -1,0 +1,15 @@
+{
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/tortillas",
+  "#heirloomkitchen:ing/rice",
+  "#heirloomkitchen:ing/beans",
+  "#heirloomkitchen:ing/cooked_beef"
+ ],
+ "result": {
+  "id": "heirloomkitchen:burrito",
+  "count": 1
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "counter",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/shelled_almond",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/sugar",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:marzipan",
+  "count": 1
+ },
+ "time": "mortar",
+ "tool": "heirloomkitchen:mortar_and_pestle"
+}

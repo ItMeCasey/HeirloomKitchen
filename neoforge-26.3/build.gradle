@@ -50,19 +50,23 @@ neoForge {
 }
 
 repositories {
-    def imcUser = System.getenv('IMC_MAVEN_USER') ?: project.findProperty('imcMavenUser')
-    def imcPass = System.getenv('IMC_MAVEN_PASSWORD') ?: project.findProperty('imcMavenPassword')
-    if (imcUser && imcPass) {
-        maven {
-            url = 'https://itmecasey.com/maven'
-            credentials { username = imcUser; password = imcPass }
-            content { includeGroup 'com.itmecasey' }
-        }
+    maven {
+        name = 'ItMeCasey Maven'
+        url = 'https://itmecasey.com/maven'
+        content { includeGroup 'com.itmecasey' }
     }
+    maven { name = 'Cursemaven'; url = 'https://cursemaven.com'; content { includeGroup 'curse.maven' } }
+    maven { name = 'Shedaniel'; url = 'https://maven.shedaniel.me'; content { includeGroup 'me.shedaniel.cloth' } }
 }
 
 dependencies {
     implementation "com.itmecasey:barelycore:${minecraft_version}-neoforge-${barelycore_version}"
+    // optional recipe viewers: compiled against, loaded by the viewer when it is installed
+    compileOnly 'com.itmecasey:bei-api:26.3-neoforge-2026.11.7'
+    compileOnly 'curse.maven:jei-238222:9453343'
+    compileOnly 'curse.maven:roughly-enough-items-310111:9090699'
+    compileOnly 'me.shedaniel.cloth:basic-math:0.6.1'
+    compileOnly 'curse.maven:architectury-api-419699:9111315'
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'

@@ -1,0 +1,23 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "oven",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/macaroni_and_cheese",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/gruyere",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/bread",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:macaroni_gratin",
+  "count": 1
+ },
+ "time": "oven"
+}

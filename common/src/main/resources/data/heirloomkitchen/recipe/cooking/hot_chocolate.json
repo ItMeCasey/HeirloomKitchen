@@ -1,0 +1,28 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "stove",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/milk",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/cocoa",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/sugar",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/empty_mug",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:hot_chocolate",
+  "count": 1
+ },
+ "time": "stove",
+ "tool": "heirloomkitchen:cooking_pot"
+}

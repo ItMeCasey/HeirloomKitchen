@@ -1,0 +1,23 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "counter",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/flour_sack",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/egg",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/sugar",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:cake_batter",
+  "count": 1
+ },
+ "time": "counter"
+}

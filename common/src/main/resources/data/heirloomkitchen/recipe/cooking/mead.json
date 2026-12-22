@@ -1,0 +1,23 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "barrel",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/honey",
+   "count": 2
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/water",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/empty_wine_bottle",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:mead",
+  "count": 1
+ },
+ "time": "wine"
+}

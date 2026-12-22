@@ -1,0 +1,16 @@
+{
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/basil",
+  "#heirloomkitchen:ing/garlic",
+  "#heirloomkitchen:ing/olive_oil",
+  "#heirloomkitchen:ing/parmesan",
+  "heirloomkitchen:mortar_and_pestle"
+ ],
+ "result": {
+  "id": "heirloomkitchen:pesto",
+  "count": 1
+ }
+}

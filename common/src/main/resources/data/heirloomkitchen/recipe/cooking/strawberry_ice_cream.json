@@ -1,0 +1,23 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "ice_box",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/milk",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/sugar",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/strawberry",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:strawberry_ice_cream",
+  "count": 1
+ },
+ "time": "ice_box"
+}

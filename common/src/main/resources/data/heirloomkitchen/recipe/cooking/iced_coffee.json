@@ -1,0 +1,23 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "ice_box",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/coffee",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/milk",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/empty_glass",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:iced_coffee",
+  "count": 1
+ },
+ "time": "ice_box"
+}

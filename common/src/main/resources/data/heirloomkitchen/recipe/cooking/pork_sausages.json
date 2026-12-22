@@ -1,0 +1,23 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "butcher_block",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/porkchop",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/dried_herbs",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/salt",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:pork_sausages",
+  "count": 1
+ },
+ "time": "chop"
+}

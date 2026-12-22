@@ -1,0 +1,23 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "oven",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/bread_dough",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/garlic",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/butter",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:garlic_bread",
+  "count": 1
+ },
+ "time": "oven"
+}

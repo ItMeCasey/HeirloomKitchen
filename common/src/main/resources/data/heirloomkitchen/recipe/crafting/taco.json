@@ -1,0 +1,14 @@
+{
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/tortillas",
+  "#heirloomkitchen:ing/cooked_beef",
+  "#heirloomkitchen:ing/salsa"
+ ],
+ "result": {
+  "id": "heirloomkitchen:taco",
+  "count": 1
+ }
+}

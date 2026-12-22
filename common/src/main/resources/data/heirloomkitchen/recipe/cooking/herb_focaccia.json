@@ -1,0 +1,23 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "oven",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/bread_dough",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/rosemary",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/olive_oil",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:herb_focaccia",
+  "count": 1
+ },
+ "time": "oven"
+}

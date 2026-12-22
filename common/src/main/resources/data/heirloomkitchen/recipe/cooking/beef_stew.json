@@ -1,0 +1,32 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "stove",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/beef",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/potato",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/carrot",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/onion",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/empty_stew_bowl",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:beef_stew",
+  "count": 1
+ },
+ "time": "stove",
+ "tool": "heirloomkitchen:cooking_pot"
+}

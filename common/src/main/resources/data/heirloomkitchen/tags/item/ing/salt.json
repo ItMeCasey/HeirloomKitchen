@@ -1,0 +1,10 @@
+{
+ "values": [
+  "heirloomkitchen:salt",
+  "heirloomkitchen:salt_jar",
+  {
+   "id": "#c:dusts/salt",
+   "required": false
+  }
+ ]
+}

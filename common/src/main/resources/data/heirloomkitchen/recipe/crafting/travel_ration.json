@@ -1,0 +1,14 @@
+{
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/hardtack",
+  "#heirloomkitchen:ing/beef_jerky",
+  "#heirloomkitchen:ing/dried_fruit_pouch"
+ ],
+ "result": {
+  "id": "heirloomkitchen:travel_ration",
+  "count": 1
+ }
+}

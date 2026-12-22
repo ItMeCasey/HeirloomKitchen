@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "# #",
+  " # "
+ ],
+ "key": {
+  "#": "minecraft:brick"
+ },
+ "result": {
+  "id": "heirloomkitchen:empty_stew_bowl",
+  "count": 3
+ }
+}

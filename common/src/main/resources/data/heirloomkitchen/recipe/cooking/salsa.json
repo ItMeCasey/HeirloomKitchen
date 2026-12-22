@@ -1,0 +1,27 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "butcher_block",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/tomato",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/onion",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/chili",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/lime",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:salsa",
+  "count": 1
+ },
+ "time": "chop"
+}

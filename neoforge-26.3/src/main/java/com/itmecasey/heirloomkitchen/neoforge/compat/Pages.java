@@ -1,0 +1,192 @@
+package com.itmecasey.heirloomkitchen.neoforge.compat;
+
+import com.itmecasey.heirloomkitchen.ModInfo;
+import com.itmecasey.heirloomkitchen.neoforge.ChoppingRecipe;
+import com.itmecasey.heirloomkitchen.neoforge.CookingRecipe;
+import com.itmecasey.heirloomkitchen.neoforge.KitchenShapeless;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.ShapedRecipe;
+import net.minecraft.world.item.crafting.ShapelessRecipe;
+
+/**
+ * What every recipe viewer shows: the kitchen's recipes that can be made with what is installed, and the items that
+ * cannot be had at all. The server works both out and sends them; no viewer classes are used here.
+ */
+public final class Pages {
+    public static final int WIDTH = 140;
+    public static final int HEIGHT = 50;
+    public static final int SLOT = 18;
+    public static final int OUTPUT_X = 116;
+    public static final int OUTPUT_Y = 7;
+    /** Every place a page can come from, in viewer order, with the block that stands for it. */
+    public static final List<String> STATIONS = List.of("chopping", "butcher_block", "counter", "stove", "oven", "grill", "smoker", "still",
+            "rack", "barrel", "ice_box", "feast_table");
+
+    /** One recipe: what each slot accepts, the tool, the result and how long it takes. */
+    public record Page(Identifier id, String station, List<List<ItemStack>> inputs, ItemStack tool, ItemStack output, String time) {
+    }
+
+    private static List<Page> pages = List.of();
+    private static List<ItemStack> hidden = List.of();
+
+    private Pages() {
+    }
+
+    public static List<Page> pages() {
+        return pages;
+    }
+
+    public static List<Page> pages(String station) {
+        return pages.stream().filter(page -> page.station().equals(station)).toList();
+    }
+
+    public static List<ItemStack> hidden() {
+        return hidden;
+    }
+
+    static void set(List<Page> sent, List<ItemStack> unobtainable) {
+        pages = List.copyOf(sent);
+        hidden = List.copyOf(unobtainable);
+    }
+
+    public static Identifier category(String station) {
+        return Identifier.fromNamespaceAndPath(ModInfo.ID, station);
+    }
+
+    public static String block(String station) {
+        return switch (station) {
+            case "chopping", "butcher_block" -> "butcher_block";
+            case "counter" -> "kitchen_counter";
+            case "barrel" -> "cellar_barrel";
+            case "smoker" -> "wood_smoker";
+            case "rack" -> "aging_rack";
+            default -> station;
+        };
+    }
+
+    public static Component title(String station) {
+        Component block = Component.translatable("block." + ModInfo.ID + "." + block(station));
+        return station.equals("chopping") ? Component.translatable("gui." + ModInfo.ID + ".chopping") : block;
+    }
+
+    private record Source(Identifier id, List<Ingredient> ingredients, ItemStackTemplate result) {
+    }
+
+    /** The pages and the unobtainable items. */
+    public record Collected(List<Page> pages, List<ItemStack> hidden) {
+    }
+
+    public static Collected collect(MinecraftServer server) {
+        List<Source> sources = new ArrayList<>();
+        for (RecipeHolder<?> holder : server.getRecipeManager().getRecipes()) {
+            Identifier id = holder.id().identifier();
+            if (!id.getNamespace().equals(ModInfo.ID)) {
+                continue;
+            }
+            switch (holder.value()) {
+                case CookingRecipe made -> sources.add(new Source(id,
+                        made.ingredients().stream().map(CookingRecipe.Counted::ingredient).toList(), made.result()));
+                case ChoppingRecipe made -> sources.add(new Source(id, List.of(made.input()), made.made()));
+                case KitchenShapeless made -> {
+                    if (!made.easy()) {
+                        sources.add(new Source(id, made.parts(), made.made()));
+                    }
+                }
+                case ShapelessRecipe made -> sources.add(new Source(id, made.placementInfo().ingredients(), made.result()));
+                case ShapedRecipe made -> sources.add(new Source(id, made.placementInfo().ingredients(),
+                        new ItemStackTemplate(made.assemble(net.minecraft.world.item.crafting.CraftingInput.EMPTY).getItem())));
+                default -> {
+                }
+            }
+        }
+        Set<Item> results = new HashSet<>();
+        sources.forEach(source -> results.add(source.result().item().value()));
+        // everything the kitchen does not make is taken as obtainable; what it makes has to be reachable from that
+        Set<Item> made = new HashSet<>();
+        // cloves, nutmeg and cumin come from the world and from traders
+        for (String found : List.of("cloves", "nutmeg", "cumin_seeds")) {
+            made.add(BuiltInRegistries.ITEM.getValue(category(found)));
+        }
+        boolean grown = true;
+        while (grown) {
+            grown = false;
+            for (Source source : sources) {
+                Item result = source.result().item().value();
+                if (!made.contains(result) && possible(source.ingredients(), results, made)) {
+                    made.add(result);
+                    grown = true;
+                }
+            }
+        }
+        List<ItemStack> hidden = results.stream().filter(item -> !made.contains(item)
+                        && BuiltInRegistries.ITEM.getKey(item).getNamespace().equals(ModInfo.ID))
+                .map(ItemStack::new).toList();
+        List<Page> pages = new ArrayList<>();
+        for (RecipeHolder<?> holder : server.getRecipeManager().getRecipes()) {
+            Identifier id = holder.id().identifier();
+            if (holder.value() instanceof CookingRecipe recipe) {
+                List<List<ItemStack>> inputs = new ArrayList<>();
+                for (CookingRecipe.Counted counted : recipe.ingredients()) {
+                    inputs.add(stacks(counted.ingredient(), counted.count(), results, made));
+                }
+                ItemStack tool = recipe.tool().map(ItemStack::new)
+                        .orElse(recipe.station().equals("butcher_block") ? new ItemStack(BuiltInRegistries.ITEM.getValue(category("knife"))) : ItemStack.EMPTY);
+                if (inputs.stream().noneMatch(List::isEmpty)) {
+                    pages.add(new Page(id, recipe.station(), inputs, tool, recipe.result().create(), time(recipe)));
+                }
+            } else if (holder.value() instanceof ChoppingRecipe recipe) {
+                List<ItemStack> inputs = stacks(recipe.input(), 1, results, made);
+                if (!inputs.isEmpty()) {
+                    pages.add(new Page(id, "chopping", List.of(inputs), new ItemStack(BuiltInRegistries.ITEM.getValue(category("knife"))),
+                            recipe.made().create(), ""));
+                }
+            }
+        }
+        pages.sort(Comparator.<Page>comparingInt(page -> STATIONS.indexOf(page.station())).thenComparing(page -> page.id().toString()));
+        return new Collected(pages, hidden);
+    }
+
+    private static boolean possible(List<Ingredient> ingredients, Set<Item> results, Set<Item> made) {
+        return ingredients.stream().allMatch(ingredient -> ingredient.items()
+                .anyMatch(item -> !results.contains(item.value()) || made.contains(item.value())));
+    }
+
+    private static List<ItemStack> stacks(Ingredient ingredient, int count, Set<Item> results, Set<Item> made) {
+        Map<Item, ItemStack> stacks = new LinkedHashMap<>();
+        ingredient.items().map(holder -> holder.value()).filter(item -> !results.contains(item) || made.contains(item))
+                .forEach(item -> stacks.put(item, new ItemStack(item, count)));
+        return List.copyOf(stacks.values());
+    }
+
+    private static String time(CookingRecipe recipe) {
+        if (recipe.handsOn() || recipe.time().equals("chop")) {
+            return "hands";
+        }
+        int ticks = recipe.duration();
+        return ticks >= 24000 ? "days:" + ticks / 24000 : ticks >= 1200 ? "minutes:" + ticks / 1200 : "seconds:" + ticks / 20;
+    }
+
+    /** The line a page shows for its time. */
+    public static Component timeLine(Page page) {
+        if (page.time().isEmpty() || page.time().equals("hands")) {
+            return Component.translatable("gui." + ModInfo.ID + ".hands");
+        }
+        String[] parts = page.time().split(":");
+        return Component.translatable("gui." + ModInfo.ID + "." + parts[0], parts[1]);
+    }
+}

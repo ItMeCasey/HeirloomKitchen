@@ -1,0 +1,23 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "stove",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/bread",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/cheddar",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/butter",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:grilled_cheese",
+  "count": 1
+ },
+ "time": "stove"
+}

@@ -1,0 +1,16 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "counter",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/wheat",
+   "count": 3
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:flour_sack",
+  "count": 1
+ },
+ "time": "mortar",
+ "tool": "heirloomkitchen:mortar_and_pestle"
+}

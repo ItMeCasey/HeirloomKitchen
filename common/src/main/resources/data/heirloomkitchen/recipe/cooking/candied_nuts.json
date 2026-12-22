@@ -1,0 +1,20 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "stove",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/any_nut",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/honey",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:candied_nuts",
+  "count": 1
+ },
+ "time": "stove",
+ "tool": "heirloomkitchen:cooking_pot"
+}

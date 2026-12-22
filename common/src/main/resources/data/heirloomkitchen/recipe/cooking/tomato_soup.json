@@ -1,0 +1,24 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "stove",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/tomato",
+   "count": 2
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/basil",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/empty_stew_bowl",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:tomato_soup",
+  "count": 1
+ },
+ "time": "stove",
+ "tool": "heirloomkitchen:cooking_pot"
+}

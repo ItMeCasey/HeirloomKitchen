@@ -1,0 +1,20 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "counter",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/curds",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/cream_jug",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:young_havarti_wheel",
+  "count": 1
+ },
+ "time": "press",
+ "tool": "heirloomkitchen:cheese_press"
+}

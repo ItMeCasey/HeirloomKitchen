@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "heirloomkitchen:larder"
+    }
+   ],
+   "conditions": [
+    {
+     "condition": "minecraft:survives_explosion"
+    },
+    {
+     "type": "minecraft:match_block",
+     "blocks": "heirloomkitchen:larder",
+     "state": {
+      "half": "lower"
+     }
+    }
+   ]
+  }
+ ]
+}

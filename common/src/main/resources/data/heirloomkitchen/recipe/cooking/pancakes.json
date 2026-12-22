@@ -1,0 +1,23 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "stove",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/cake_batter",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/milk",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/maple_syrup",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:pancakes",
+  "count": 1
+ },
+ "time": "stove"
+}

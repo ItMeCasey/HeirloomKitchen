@@ -1,0 +1,15 @@
+{
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/lemon",
+  "#heirloomkitchen:ing/raspberry",
+  "#heirloomkitchen:ing/sugar",
+  "#heirloomkitchen:ing/empty_glass"
+ ],
+ "result": {
+  "id": "heirloomkitchen:pink_lemonade",
+  "count": 1
+ }
+}

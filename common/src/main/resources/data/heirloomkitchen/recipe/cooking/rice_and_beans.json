@@ -1,0 +1,20 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "stove",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/white_rice",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/beans",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:rice_and_beans",
+  "count": 1
+ },
+ "time": "stove",
+ "tool": "heirloomkitchen:cooking_pot"
+}

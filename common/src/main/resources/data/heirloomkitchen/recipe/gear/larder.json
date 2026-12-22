@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  "#C#",
+  "###"
+ ],
+ "key": {
+  "#": "#minecraft:planks",
+  "C": "minecraft:chest"
+ },
+ "result": {
+  "id": "heirloomkitchen:larder",
+  "count": 1
+ }
+}

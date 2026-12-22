@@ -1,0 +1,27 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "still",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/fruit_brandy",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/dried_herbs",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/honey",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/empty_flask",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:herbal_liqueur",
+  "count": 1
+ },
+ "time": "still"
+}

@@ -37,6 +37,10 @@ public final class ChoppingRecipe extends SingleItemRecipe {
         this.chops = chops;
     }
 
+    public ItemStackTemplate made() {
+        return result();
+    }
+
     public int chops() {
         return chops;
     }

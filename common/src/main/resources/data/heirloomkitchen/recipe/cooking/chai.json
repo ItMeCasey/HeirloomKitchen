@@ -1,0 +1,32 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "stove",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/dried_tea",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/milk",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/ground_cinnamon",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/cloves",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/empty_teacup",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:chai",
+  "count": 1
+ },
+ "time": "stove",
+ "tool": "heirloomkitchen:kettle"
+}

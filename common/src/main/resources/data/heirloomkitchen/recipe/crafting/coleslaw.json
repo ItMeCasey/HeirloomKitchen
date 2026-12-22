@@ -1,0 +1,14 @@
+{
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/cabbage",
+  "#heirloomkitchen:ing/carrot",
+  "#heirloomkitchen:ing/mayonnaise"
+ ],
+ "result": {
+  "id": "heirloomkitchen:coleslaw",
+  "count": 1
+ }
+}

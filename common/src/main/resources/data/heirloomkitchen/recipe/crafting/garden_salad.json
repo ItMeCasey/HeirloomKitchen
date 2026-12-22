@@ -1,0 +1,14 @@
+{
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/lettuce",
+  "#heirloomkitchen:ing/cucumber",
+  "#heirloomkitchen:ing/radish"
+ ],
+ "result": {
+  "id": "heirloomkitchen:garden_salad",
+  "count": 1
+ }
+}

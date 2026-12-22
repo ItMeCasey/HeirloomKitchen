@@ -1,0 +1,532 @@
+package com.itmecasey.heirloomkitchen.neoforge;
+
+import com.itmecasey.heirloomkitchen.ModInfo;
+import com.itmecasey.heirloomkitchen.neoforge.script.Scripts;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.Container;
+import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.Containers;
+import net.minecraft.world.WorldlyContainer;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.component.CookingFuel;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
+
+/**
+ * One block entity for every station: a tool slot, six ingredients, fuel (ice in the ice box), the result, returned
+ * containers and then storage. A batch cooks or ages on a timer, or takes strokes by hand, and never burns.
+ */
+public final class KitchenBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer {
+    public static final int TOOL = 0;
+    public static final int INPUT = 1;
+    public static final int INPUTS = 6;
+    public static final int FUEL = 7;
+    public static final int OUTPUT = 8;
+    public static final int LEFTOVER = 9;
+    public static final int STORAGE = 10;
+    public static final TagKey<Item> TOOLS = tag("tools");
+    public static final TagKey<Item> ICE = tag("ice");
+    public static final TagKey<Item> JARS = tag("spice_jars");
+    private static final int STORAGE_INTERVAL = 100;
+
+    private final Station station;
+    private NonNullList<ItemStack> items;
+    private boolean dirty = true;
+    private RecipeHolder<CookingRecipe> recipe;
+    private String recipeId = "";
+    private long progress;
+    private int strokes;
+    private long lastTick;
+    private long lastStroke;
+    private int fuel;
+    private long iceLeft;
+    private long saved;
+    private int servings;
+
+    /** Permille done, batches of fuel left, and whether the batch is made by hand. */
+    final ContainerData data = new ContainerData() {
+        @Override
+        public int get(int index) {
+            if (index == 1) {
+                return Math.min(Short.MAX_VALUE, fuel / Math.max(1, Settings.fuelPerBatch.get()));
+            }
+            CookingRecipe made = recipe == null ? null : recipe.value();
+            if (made == null) {
+                return 0;
+            }
+            return (int) (made.handsOn() ? strokes * 1000L / Settings.strokes(made.time())
+                    : Math.min(1000, progress * 1000 / made.duration()));
+        }
+
+        @Override
+        public void set(int index, int value) {
+        }
+
+        @Override
+        public int getCount() {
+            return 2;
+        }
+    };
+
+    public KitchenBlockEntity(BlockPos pos, BlockState state) {
+        super(KitchenContent.STATION.get(), pos, state);
+        Station of = Station.of(state.getBlock());
+        station = of == null ? Station.COUNTER : of;
+        items = NonNullList.withSize(STORAGE + station.storage, ItemStack.EMPTY);
+    }
+
+    private static TagKey<Item> tag(String path) {
+        return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(ModInfo.ID, path));
+    }
+
+    public Station station() {
+        return station;
+    }
+
+    public int servings() {
+        return servings;
+    }
+
+    public long lastStroke() {
+        return lastStroke;
+    }
+
+    public String recipeId() {
+        return recipeId;
+    }
+
+    public CookingRecipe recipe() {
+        return recipe == null ? null : recipe.value();
+    }
+
+    public CookingRecipe.Input input() {
+        List<ItemStack> inputs = new ArrayList<>(INPUTS);
+        for (int i = 0; i < INPUTS; i++) {
+            inputs.add(items.get(INPUT + i));
+        }
+        return new CookingRecipe.Input(inputs, items.get(TOOL));
+    }
+
+    /** Finds what the slots make now: the recipe using the most, preferring one that uses the tool. */
+    public void match() {
+        if (!(level instanceof ServerLevel server)) {
+            return;
+        }
+        dirty = false;
+        RecipeHolder<CookingRecipe> best = null;
+        CookingRecipe.Input input = input();
+        if (station.recipes && input.inputs().stream().anyMatch(stack -> !stack.isEmpty())) {
+            for (RecipeHolder<?> holder : server.getServer().getRecipeManager().getRecipes()) {
+                if (holder.value() instanceof CookingRecipe made && made.station().equals(station.id()) && made.plan(input) != null
+                        && (best == null || made.units() * 2 + (made.tool().isPresent() ? 1 : 0)
+                                > best.value().units() * 2 + (best.value().tool().isPresent() ? 1 : 0))) {
+                    @SuppressWarnings("unchecked")
+                    RecipeHolder<CookingRecipe> found = (RecipeHolder<CookingRecipe>) holder;
+                    best = found;
+                }
+            }
+        }
+        recipe = best;
+        String id = best == null ? "" : best.id().identifier().toString();
+        if (!id.equals(recipeId)) {
+            // nothing burns and nothing carries over to another dish
+            recipeId = id;
+            progress = 0;
+            strokes = 0;
+        }
+    }
+
+    @Override
+    public void setChanged() {
+        dirty = true;
+        super.setChanged();
+    }
+
+    /** Whether a hand-worked batch is waiting. */
+    public boolean readyByHand() {
+        if (dirty) {
+            match();
+        }
+        return recipe != null && recipe.value().handsOn() && fits(recipe.value().result());
+    }
+
+    /** One stroke of the prep tool; the last one makes the batch. */
+    public void stroke(ServerLevel server) {
+        if (!readyByHand()) {
+            return;
+        }
+        strokes++;
+        lastStroke = server.getGameTime();
+        String time = recipe.value().time();
+        var sound = time.equals("whisk") ? SoundEvents.BUCKET_FILL : time.equals("churn") ? SoundEvents.BUCKET_EMPTY
+                : time.equals("press") ? SoundEvents.WOOD_PLACE : SoundEvents.GRINDSTONE_USE;
+        server.playSound(null, worldPosition, sound, SoundSource.BLOCKS, 0.6F, 1.0F + server.getRandom().nextFloat() * 0.3F);
+        server.sendParticles(ParticleTypes.POOF, worldPosition.getX() + 0.5, worldPosition.getY() + 1.05, worldPosition.getZ() + 0.5,
+                2, 0.15, 0.02, 0.15, 0.005);
+        if (strokes >= Settings.strokes(time)) {
+            craft(server);
+        }
+        setChanged();
+        server.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+    }
+
+    private boolean fits(ItemStackTemplate result) {
+        ItemStack made = result.create();
+        ItemStack there = items.get(OUTPUT);
+        return there.isEmpty() || ItemStack.isSameItem(there, made) && there.getCount() + made.getCount() <= there.getMaxStackSize();
+    }
+
+    /** Takes the ingredients and puts the dish in the result slot, graded by what went in. */
+    private void craft(ServerLevel server) {
+        CookingRecipe made = recipe.value();
+        CookingRecipe.Plan plan = made.plan(input());
+        ItemStack result = made.result().create();
+        if (plan == null || !fits(made.result())) {
+            return;
+        }
+        int units = 0;
+        int stars = 0;
+        List<ItemStack> back = new ArrayList<>();
+        for (int i = 0; i < INPUTS; i++) {
+            ItemStack stack = items.get(INPUT + i);
+            for (int n = 0; n < plan.take()[i]; n++) {
+                ItemStackTemplate remainder = stack.getItem().getCraftingRemainder(stack);
+                if (remainder != null) {
+                    back.add(remainder.create());
+                }
+                if (i != plan.seasoning()) {
+                    units++;
+                    stars += Grade.of(stack);
+                }
+            }
+            stack.shrink(plan.take()[i]);
+        }
+        if (units > 0 && !made.time().equals("chop")) {
+            Grade.mark(result, Math.round((float) stars / units), plan.seasoning() >= 0);
+        }
+        ItemStack there = items.get(OUTPUT);
+        if (there.isEmpty()) {
+            items.set(OUTPUT, result);
+        } else {
+            // a different grade joins the pile rather than stalling the station
+            there.grow(result.getCount());
+        }
+        back.forEach(this::giveBack);
+        progress = 0;
+        strokes = 0;
+        dirty = true;
+        Scripts.cooked(server, worldPosition, result);
+    }
+
+    private void giveBack(ItemStack stack) {
+        ItemStack there = items.get(LEFTOVER);
+        if (there.isEmpty()) {
+            items.set(LEFTOVER, stack);
+        } else if (ItemStack.isSameItemSameComponents(there, stack) && there.getCount() < there.getMaxStackSize()) {
+            there.grow(1);
+        } else {
+            Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY() + 1, worldPosition.getZ(), stack);
+        }
+    }
+
+    void serverTick(ServerLevel server) {
+        long now = server.getGameTime();
+        long elapsed = lastTick == 0 ? 1 : Math.max(1, now - lastTick);
+        lastTick = now;
+        if (now % STORAGE_INTERVAL == 0) {
+            keep(server, now);
+        }
+        boolean busy = false;
+        if (station == Station.ICE_BOX) {
+            busy = chill(elapsed);
+        }
+        if (station.recipes) {
+            if (dirty) {
+                match();
+            }
+            if (recipe != null && !recipe.value().handsOn() && fits(recipe.value().result()) && powered(server)
+                    && (station != Station.ICE_BOX || iceLeft > 0)) {
+                busy = true;
+                // long batches go on while the chunk is away
+                progress += Math.min(elapsed, recipe.value().duration());
+                if (progress >= recipe.value().duration()) {
+                    if (station.fuel) {
+                        fuel -= Math.min(fuel, Settings.fuelPerBatch.get());
+                    }
+                    craft(server);
+                    super.setChanged();
+                } else if (now % 20 == 0) {
+                    super.setChanged();
+                }
+            }
+        }
+        if (station == Station.FEAST_TABLE) {
+            busy = servings > 0;
+        }
+        busy(server, busy);
+    }
+
+    /** Burns fuel only when there is something to cook. */
+    private boolean powered(ServerLevel server) {
+        if (!station.fuel || fuel >= Settings.fuelPerBatch.get()) {
+            return true;
+        }
+        ItemStack stack = items.get(FUEL);
+        while (!stack.isEmpty() && fuel < Settings.fuelPerBatch.get()) {
+            int burn = ResolvableInt.getFromItem(stack, DataComponents.COOKING_FUEL, CookingFuel::burnTime, getLootContext(server, stack), 0);
+            if (burn <= 0) {
+                break;
+            }
+            ItemStackTemplate remainder = stack.getItem().getCraftingRemainder(stack);
+            fuel += burn;
+            stack.shrink(1);
+            if (remainder != null) {
+                giveBack(remainder.create());
+            }
+            super.setChanged();
+        }
+        return fuel >= Settings.fuelPerBatch.get();
+    }
+
+    private boolean chill(long elapsed) {
+        iceLeft = Math.max(0, iceLeft - elapsed);
+        if (iceLeft == 0 && items.get(FUEL).is(ICE)) {
+            items.get(FUEL).shrink(1);
+            iceLeft = Settings.days(Settings.iceDays.get());
+            super.setChanged();
+        }
+        return false;
+    }
+
+    /** Ages what is inside, slower in cold storage. */
+    private void keep(ServerLevel server, long now) {
+        double rate = switch (station) {
+            case LARDER -> Settings.larderRate.get();
+            case BARREL -> Settings.cellarRate.get();
+            case ICE_BOX -> iceLeft > 0 ? Settings.iceBoxRate.get() : 1.0;
+            default -> 1.0;
+        };
+        if (station == Station.LARDER && worldPosition.getY() < server.getSeaLevel()
+                && worldPosition.getY() < server.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, worldPosition.getX(), worldPosition.getZ()) - 4) {
+            rate *= Settings.undergroundRate.get();
+        }
+        age(now, Math.round(STORAGE_INTERVAL * (1 - rate)));
+    }
+
+    /** Public for the self test: ages every slot, banking {@code slowed} ticks until they make a whole step. */
+    public void age(long now, long slowed) {
+        saved += slowed;
+        long shift = 0;
+        if (saved >= Spoilage.step()) {
+            shift = saved - saved % Spoilage.step();
+            saved -= shift;
+        }
+        for (int i = 0; i < items.size(); i++) {
+            ItemStack stack = items.get(i);
+            ItemStack aged = Spoilage.age(stack, now, shift);
+            if (aged != stack) {
+                ItemStack back = Spoilage.container(stack);
+                items.set(i, aged);
+                if (!back.isEmpty()) {
+                    Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY() + 1, worldPosition.getZ(), back);
+                }
+                super.setChanged();
+            }
+        }
+    }
+
+    private void busy(ServerLevel server, boolean busy) {
+        BlockState state = getBlockState();
+        int stage = busy ? 1 : 0;
+        if (state.hasProperty(StationBlock.STAGE) && state.getValue(StationBlock.STAGE) != stage) {
+            server.setBlock(worldPosition, state.setValue(StationBlock.STAGE, stage), 2);
+            BlockState above = server.getBlockState(worldPosition.above());
+            if (state.getBlock() instanceof TallStationBlock && above.is(state.getBlock())) {
+                server.setBlock(worldPosition.above(), above.setValue(StationBlock.STAGE, stage), 2);
+            }
+        }
+    }
+
+    /** Sets a harvest feast on the table. */
+    boolean serve(ItemStack feast) {
+        if (station != Station.FEAST_TABLE || servings > 0 || !feast.is(Content.item("harvest_feast"))) {
+            return false;
+        }
+        served = feast.copyWithCount(1);
+        servings = Settings.feastServings.get();
+        feast.shrink(1);
+        super.setChanged();
+        return true;
+    }
+
+    private ItemStack served = ItemStack.EMPTY;
+
+    /** One serving from the table, or an empty stack. */
+    public ItemStack eatServing() {
+        if (servings <= 0) {
+            return ItemStack.EMPTY;
+        }
+        servings--;
+        super.setChanged();
+        return served.isEmpty() ? new ItemStack(Content.item("harvest_feast")) : served.copy();
+    }
+
+    @Override
+    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+        super.preRemoveSideEffects(pos, state);
+        // an untouched feast can be carried off again
+        if (level != null && servings >= Settings.feastServings.get() && !served.isEmpty()) {
+            Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), served);
+        }
+    }
+
+    @Override
+    protected Component getDefaultName() {
+        return Component.translatable("block." + ModInfo.ID + "." + station.block);
+    }
+
+    @Override
+    protected NonNullList<ItemStack> getItems() {
+        return items;
+    }
+
+    @Override
+    protected void setItems(NonNullList<ItemStack> items) {
+        this.items = items;
+    }
+
+    @Override
+    public int getContainerSize() {
+        return STORAGE + station.storage;
+    }
+
+    @Override
+    protected AbstractContainerMenu createMenu(int id, Inventory inventory) {
+        return new KitchenMenu(id, inventory, this, data, new KitchenMenu.Open(worldPosition, station.ordinal()));
+    }
+
+    /** What may go into a slot. */
+    public static boolean accepts(Station station, int slot, ItemStack stack) {
+        if (slot == TOOL) {
+            return station.recipes && stack.is(TOOLS);
+        }
+        if (slot < FUEL) {
+            return station.recipes;
+        }
+        if (slot == FUEL) {
+            return station.fuel ? stack.has(DataComponents.COOKING_FUEL) : station == Station.ICE_BOX && stack.is(ICE);
+        }
+        if (slot < STORAGE) {
+            return false;
+        }
+        return slot - STORAGE < station.storage && (station != Station.SPICE_RACK || stack.is(JARS));
+    }
+
+    @Override
+    public boolean canPlaceItem(int slot, ItemStack stack) {
+        return accepts(station, slot, stack);
+    }
+
+    @Override
+    public int[] getSlotsForFace(Direction face) {
+        int size = getContainerSize();
+        return java.util.stream.IntStream.range(0, size).filter(slot -> face == Direction.DOWN
+                ? slot == OUTPUT || slot == LEFTOVER || slot >= STORAGE
+                : face == Direction.UP ? (slot >= INPUT && slot < FUEL) || slot >= STORAGE
+                        : slot == FUEL || slot == TOOL || slot >= STORAGE).toArray();
+    }
+
+    @Override
+    public boolean canPlaceItemThroughFace(int slot, ItemStack stack, Direction face) {
+        return canPlaceItem(slot, stack);
+    }
+
+    @Override
+    public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction face) {
+        return slot == OUTPUT || slot == LEFTOVER || slot >= STORAGE;
+    }
+
+    @Override
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        items = NonNullList.withSize(getContainerSize(), ItemStack.EMPTY);
+        ContainerHelper.loadAllItems(input, items);
+        recipeId = input.getStringOr("recipe", "");
+        progress = input.getLongOr("progress", 0L);
+        strokes = input.getIntOr("strokes", 0);
+        lastTick = input.getLongOr("last_tick", 0L);
+        lastStroke = input.getLongOr("last_stroke", 0L);
+        fuel = input.getIntOr("fuel", 0);
+        iceLeft = input.getLongOr("ice", 0L);
+        saved = input.getLongOr("saved", 0L);
+        servings = input.getIntOr("servings", 0);
+        served = input.read("served", ItemStack.CODEC).orElse(ItemStack.EMPTY);
+        dirty = true;
+    }
+
+    @Override
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        ContainerHelper.saveAllItems(output, items);
+        output.putString("recipe", recipeId);
+        output.putLong("progress", progress);
+        output.putInt("strokes", strokes);
+        output.putLong("last_tick", lastTick);
+        output.putLong("last_stroke", lastStroke);
+        output.putInt("fuel", fuel);
+        output.putLong("ice", iceLeft);
+        output.putLong("saved", saved);
+        output.putInt("servings", servings);
+        if (!served.isEmpty()) {
+            output.store("served", ItemStack.CODEC, served);
+        }
+    }
+
+    @Override
+    public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    /** Clients draw the counter's tool and the rack's jars. */
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        return saveCustomOnly(registries);
+    }
+
+    /** Keeps watching clients up to date when what they draw changes. */
+    void sync() {
+        if (level != null && !level.isClientSide() && (station == Station.COUNTER || station == Station.SPICE_RACK)) {
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        }
+    }
+
+    public static boolean isContainer(Container container) {
+        return container instanceof KitchenBlockEntity;
+    }
+}

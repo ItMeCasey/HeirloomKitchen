@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " L ",
+  "# #",
+  " # "
+ ],
+ "key": {
+  "#": "minecraft:glass",
+  "L": "minecraft:leather"
+ },
+ "result": {
+  "id": "heirloomkitchen:empty_flask",
+  "count": 2
+ }
+}

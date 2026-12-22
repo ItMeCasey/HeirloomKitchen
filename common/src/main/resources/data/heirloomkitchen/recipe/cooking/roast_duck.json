@@ -1,0 +1,23 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "oven",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/raw_duck",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/orange",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/honey",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:roast_duck",
+  "count": 1
+ },
+ "time": "oven"
+}

@@ -1,0 +1,19 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "oven",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/flour_sack",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/water",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:hardtack",
+  "count": 1
+ },
+ "time": "oven"
+}

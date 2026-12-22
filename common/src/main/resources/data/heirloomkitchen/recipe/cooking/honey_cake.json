@@ -1,0 +1,19 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "oven",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/cake_batter",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/honey",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:honey_cake",
+  "count": 1
+ },
+ "time": "oven"
+}

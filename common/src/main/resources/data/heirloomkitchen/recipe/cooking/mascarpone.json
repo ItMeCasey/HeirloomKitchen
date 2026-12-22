@@ -1,0 +1,20 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "stove",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/cream_jug",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/lemon_juice",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:mascarpone",
+  "count": 1
+ },
+ "time": "stove",
+ "tool": "heirloomkitchen:cooking_pot"
+}

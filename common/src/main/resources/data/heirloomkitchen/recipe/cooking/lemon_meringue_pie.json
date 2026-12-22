@@ -1,0 +1,27 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "oven",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/pie_dough",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/lemon",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/egg",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/sugar",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:lemon_meringue_pie",
+  "count": 1
+ },
+ "time": "oven"
+}

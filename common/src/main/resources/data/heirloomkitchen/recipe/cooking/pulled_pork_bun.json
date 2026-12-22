@@ -1,0 +1,23 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "smoker",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/bread",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/porkchop",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/apple_cider",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:pulled_pork_bun",
+  "count": 1
+ },
+ "time": "smoker"
+}

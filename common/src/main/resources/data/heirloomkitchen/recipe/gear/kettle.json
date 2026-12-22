@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " I ",
+  "I I",
+  "III"
+ ],
+ "key": {
+  "I": "minecraft:copper_ingot"
+ },
+ "result": {
+  "id": "heirloomkitchen:kettle",
+  "count": 1
+ }
+}

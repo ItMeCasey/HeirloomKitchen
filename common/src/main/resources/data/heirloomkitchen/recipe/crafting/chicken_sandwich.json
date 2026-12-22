@@ -1,0 +1,14 @@
+{
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/bread",
+  "#heirloomkitchen:ing/cooked_chicken",
+  "#heirloomkitchen:ing/lettuce"
+ ],
+ "result": {
+  "id": "heirloomkitchen:chicken_sandwich",
+  "count": 1
+ }
+}

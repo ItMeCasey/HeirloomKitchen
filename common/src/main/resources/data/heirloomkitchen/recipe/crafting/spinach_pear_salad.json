@@ -1,0 +1,15 @@
+{
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/spinach",
+  "#heirloomkitchen:ing/pear",
+  "#heirloomkitchen:ing/shelled_walnut",
+  "#heirloomkitchen:ing/blue_cheese"
+ ],
+ "result": {
+  "id": "heirloomkitchen:spinach_pear_salad",
+  "count": 1
+ }
+}

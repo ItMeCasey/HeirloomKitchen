@@ -1,0 +1,25 @@
+{
+ "values": [
+  "minecraft:honey_bottle",
+  {
+   "id": "heirloompastures:buckwheat_honey",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:clover_honey",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:lavender_honey",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:orchard_honey",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:wildflower_honey",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  "# #",
+  "#F#"
+ ],
+ "key": {
+  "#": "#minecraft:logs",
+  "F": "minecraft:campfire"
+ },
+ "result": {
+  "id": "heirloomkitchen:wood_smoker",
+  "count": 1
+ }
+}

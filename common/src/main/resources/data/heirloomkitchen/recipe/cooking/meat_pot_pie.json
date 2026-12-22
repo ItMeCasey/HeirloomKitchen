@@ -1,0 +1,27 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "oven",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/pie_dough",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/beef",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/carrot",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/peas",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:meat_pot_pie",
+  "count": 1
+ },
+ "time": "oven"
+}

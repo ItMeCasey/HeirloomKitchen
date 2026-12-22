@@ -1,0 +1,23 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "rack",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/curds",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/cream_jug",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/salt",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:stilton_wheel",
+  "count": 1
+ },
+ "time": "cheese_fresh"
+}

@@ -1,0 +1,19 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "rack",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/any_fruit",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/honey",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:fruit_leather",
+  "count": 1
+ },
+ "time": "drying"
+}

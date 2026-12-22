@@ -1,0 +1,23 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "grill",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/mutton",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/onion",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/pepper",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:kebab",
+  "count": 1
+ },
+ "time": "grill"
+}

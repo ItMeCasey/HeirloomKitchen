@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###"
+ ],
+ "key": {
+  "#": "minecraft:string"
+ },
+ "result": {
+  "id": "heirloomkitchen:cheesecloth",
+  "count": 2
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "oven",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/cornmeal",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/water",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:corn_flatbread",
+  "count": 1
+ },
+ "time": "oven"
+}

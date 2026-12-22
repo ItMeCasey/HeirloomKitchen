@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:honeycomb"
+ ],
+ "result": {
+  "id": "heirloomkitchen:cheese_wax",
+  "count": 4
+ }
+}

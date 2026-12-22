@@ -1,0 +1,24 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "counter",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/goat_milk_bottle",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/sheep_milk_bottle",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/rennet",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:halloumi",
+  "count": 1
+ },
+ "time": "press",
+ "tool": "heirloomkitchen:cheese_press"
+}

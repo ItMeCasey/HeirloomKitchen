@@ -1,0 +1,19 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "counter",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/goat_cheese",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/dried_herbs",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:herbed_goat_cheese",
+  "count": 1
+ },
+ "time": "counter"
+}

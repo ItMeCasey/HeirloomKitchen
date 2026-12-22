@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "#I#",
+  "# #",
+  "#I#"
+ ],
+ "key": {
+  "#": "#minecraft:planks",
+  "I": "minecraft:copper_ingot"
+ },
+ "result": {
+  "id": "heirloomkitchen:ice_box",
+  "count": 1
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "oven",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/bread_dough",
+   "count": 2
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:sourdough",
+  "count": 1
+ },
+ "time": "oven"
+}

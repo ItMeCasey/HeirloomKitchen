@@ -1,0 +1,14 @@
+{
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/vanilla_ice_cream",
+  "#heirloomkitchen:ing/milk",
+  "#heirloomkitchen:ing/empty_glass"
+ ],
+ "result": {
+  "id": "heirloomkitchen:milkshake",
+  "count": 1
+ }
+}

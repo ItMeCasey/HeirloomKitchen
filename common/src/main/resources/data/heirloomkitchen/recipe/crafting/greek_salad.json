@@ -1,0 +1,15 @@
+{
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/cucumber",
+  "#heirloomkitchen:ing/tomato",
+  "#heirloomkitchen:ing/olive",
+  "#heirloomkitchen:ing/feta"
+ ],
+ "result": {
+  "id": "heirloomkitchen:greek_salad",
+  "count": 1
+ }
+}

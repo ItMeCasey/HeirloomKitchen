@@ -1,0 +1,23 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "stove",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/porkchop",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/rolled_oats",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/onion",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:black_pudding",
+  "count": 1
+ },
+ "time": "stove"
+}

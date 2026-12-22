@@ -1,0 +1,32 @@
+{
+ "values": [
+  {
+   "id": "heirloomorchards:shelled_almond",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:shelled_chestnut",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:shelled_hazelnut",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:shelled_pecan",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:shelled_pistachio",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:shelled_walnut",
+   "required": false
+  },
+  {
+   "id": "#c:nuts",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "barrel",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/onion",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/salt",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:pickled_onions",
+  "count": 1
+ },
+ "time": "pickles"
+}

@@ -1,0 +1,14 @@
+{
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/any_nut",
+  "#heirloomkitchen:ing/raisins",
+  "#heirloomkitchen:ing/chocolate_bar"
+ ],
+ "result": {
+  "id": "heirloomkitchen:trail_mix",
+  "count": 1
+ }
+}

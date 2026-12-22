@@ -1,0 +1,19 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "oven",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/cake_batter",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/banana_bunch",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:banana_bread",
+  "count": 1
+ },
+ "time": "oven"
+}

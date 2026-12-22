@@ -1,0 +1,15 @@
+{
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/lettuce",
+  "#heirloomkitchen:ing/parmesan",
+  "#heirloomkitchen:ing/cooked_chicken",
+  "#heirloomkitchen:ing/bread"
+ ],
+ "result": {
+  "id": "heirloomkitchen:caesar_salad",
+  "count": 1
+ }
+}

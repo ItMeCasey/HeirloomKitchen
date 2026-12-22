@@ -1,0 +1,23 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "oven",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/bread_dough",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/maple_syrup",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/shelled_pecan",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:sticky_bun",
+  "count": 1
+ },
+ "time": "oven"
+}

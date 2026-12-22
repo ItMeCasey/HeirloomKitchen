@@ -1,0 +1,27 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "grill",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/bread",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/beef",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/lettuce",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/tomato",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:beef_burger",
+  "count": 1
+ },
+ "time": "grill"
+}

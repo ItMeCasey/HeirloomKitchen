@@ -1,0 +1,23 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "stove",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/snail",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/butter",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/garlic",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:buttered_snails",
+  "count": 1
+ },
+ "time": "stove"
+}

@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
 /** A kitchen block two blocks tall. Both halves are solid; the lower one draws it, and breaking either removes both. */
-public final class TallStationBlock extends Block {
+public class TallStationBlock extends Block {
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
     public static final IntegerProperty STAGE = StationBlock.STAGE;

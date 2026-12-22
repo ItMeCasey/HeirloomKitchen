@@ -1,0 +1,23 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "still",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/wheat_beer",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/corn",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/empty_brandy_bottle",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:young_whiskey",
+  "count": 1
+ },
+ "time": "still"
+}

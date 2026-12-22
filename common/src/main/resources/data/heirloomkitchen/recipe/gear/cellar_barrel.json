@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "#I#",
+  "# #",
+  "#I#"
+ ],
+ "key": {
+  "#": "#minecraft:planks",
+  "I": "minecraft:iron_ingot"
+ },
+ "result": {
+  "id": "heirloomkitchen:cellar_barrel",
+  "count": 1
+ }
+}

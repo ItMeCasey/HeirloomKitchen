@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "BBB",
+  "# #",
+  "# #"
+ ],
+ "key": {
+  "B": "minecraft:iron_bars",
+  "#": "minecraft:cobblestone"
+ },
+ "result": {
+  "id": "heirloomkitchen:grill",
+  "count": 1
+ }
+}

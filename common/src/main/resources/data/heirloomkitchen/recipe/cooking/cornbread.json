@@ -1,0 +1,23 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "oven",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/cornmeal",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/egg",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/milk",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:cornbread",
+  "count": 1
+ },
+ "time": "oven"
+}

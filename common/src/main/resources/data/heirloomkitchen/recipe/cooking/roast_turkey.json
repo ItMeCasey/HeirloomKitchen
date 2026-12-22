@@ -1,0 +1,27 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "oven",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/raw_turkey",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/bread",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/sage",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/butter",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:roast_turkey",
+  "count": 1
+ },
+ "time": "oven"
+}

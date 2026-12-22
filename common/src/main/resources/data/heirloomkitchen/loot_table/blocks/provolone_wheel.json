@@ -1,0 +1,98 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "heirloomkitchen:provolone_wheel"
+    }
+   ],
+   "conditions": [
+    {
+     "condition": "minecraft:survives_explosion"
+    },
+    {
+     "type": "minecraft:match_block",
+     "blocks": "heirloomkitchen:provolone_wheel",
+     "state": {
+      "slices": "0"
+     }
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "conditions": [
+    {
+     "type": "minecraft:match_block",
+     "blocks": "heirloomkitchen:provolone_wheel",
+     "state": {
+      "slices": "1"
+     }
+    }
+   ],
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "heirloomkitchen:provolone",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "conditions": [
+    {
+     "type": "minecraft:match_block",
+     "blocks": "heirloomkitchen:provolone_wheel",
+     "state": {
+      "slices": "2"
+     }
+    }
+   ],
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "heirloomkitchen:provolone",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "conditions": [
+    {
+     "type": "minecraft:match_block",
+     "blocks": "heirloomkitchen:provolone_wheel",
+     "state": {
+      "slices": "3"
+     }
+    }
+   ],
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "heirloomkitchen:provolone",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

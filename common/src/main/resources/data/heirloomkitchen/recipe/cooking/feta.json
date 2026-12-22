@@ -1,0 +1,23 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "barrel",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/sheep_milk_bottle",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/rennet",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/salt",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:feta",
+  "count": 1
+ },
+ "time": "pickles"
+}

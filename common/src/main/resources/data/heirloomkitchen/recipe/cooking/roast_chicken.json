@@ -1,0 +1,23 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "oven",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/chicken",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/dried_herbs",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/butter",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:roast_chicken",
+  "count": 1
+ },
+ "time": "oven"
+}

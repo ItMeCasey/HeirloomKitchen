@@ -488,6 +488,23 @@
   "sliced_rye_bread",
   "sliced_salami",
   "sliced_salmon",
-  "sliced_sourdough"
+  "sliced_sourdough",
+  "young_cheddar_wheel",
+  "young_gouda_wheel",
+  "young_edam_wheel",
+  "young_swiss_wheel",
+  "young_gruyere_wheel",
+  "young_parmesan_wheel",
+  "young_provolone_wheel",
+  "young_havarti_wheel",
+  "young_monterey_jack_wheel",
+  "young_colby_wheel",
+  "young_pepper_jack_wheel",
+  "young_muenster_wheel",
+  "young_manchego_wheel",
+  "young_pecorino_wheel",
+  "young_sheep_cheese_wheel",
+  "young_whiskey",
+  "young_rum"
  ]
 }

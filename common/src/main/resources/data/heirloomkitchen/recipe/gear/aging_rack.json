@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SSS",
+  "S S",
+  "###"
+ ],
+ "key": {
+  "S": "minecraft:stick",
+  "#": "#minecraft:planks"
+ },
+ "result": {
+  "id": "heirloomkitchen:aging_rack",
+  "count": 1
+ }
+}

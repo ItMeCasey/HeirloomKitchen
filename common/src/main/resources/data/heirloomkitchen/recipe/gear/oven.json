@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  "# #",
+  "###"
+ ],
+ "key": {
+  "#": "minecraft:bricks"
+ },
+ "result": {
+  "id": "heirloomkitchen:oven",
+  "count": 1
+ }
+}

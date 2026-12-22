@@ -15,6 +15,8 @@ import net.minecraft.world.level.storage.ValueOutput;
 /** What lies on a butcher block and how far it has been chopped. Synced to clients for drawing. */
 public final class ButcherBlockEntity extends BlockEntity {
     private ItemStack food = ItemStack.EMPTY;
+    /** Ingredients laid on top of the first, for dishes mixed on the block. */
+    private final java.util.List<ItemStack> extras = new java.util.ArrayList<>();
     private int chops;
     private int needed;
     private long lastChop;
@@ -28,6 +30,27 @@ public final class ButcherBlockEntity extends BlockEntity {
 
     public ItemStack food() {
         return food;
+    }
+
+    public java.util.List<ItemStack> extras() {
+        return extras;
+    }
+
+    /** Everything on the block, the first food first. */
+    java.util.List<ItemStack> all() {
+        java.util.List<ItemStack> all = new java.util.ArrayList<>();
+        if (!food.isEmpty()) {
+            all.add(food);
+            all.addAll(extras);
+        }
+        return all;
+    }
+
+    void add(ItemStack stack, int chopsNeeded) {
+        extras.add(stack);
+        chops = 0;
+        needed = chopsNeeded;
+        sync();
     }
 
     public int chops() {
@@ -58,6 +81,7 @@ public final class ButcherBlockEntity extends BlockEntity {
 
     void place(ItemStack stack, int chopsNeeded) {
         food = stack;
+        extras.clear();
         chops = 0;
         needed = chopsNeeded;
         lastChop = 0;
@@ -70,6 +94,7 @@ public final class ButcherBlockEntity extends BlockEntity {
         lastChop = level.getGameTime();
         if (chops >= needed) {
             food = result;
+            extras.clear();
             chops = 0;
             needed = 0;
         }
@@ -96,6 +121,8 @@ public final class ButcherBlockEntity extends BlockEntity {
         lastChop = input.getLongOr("last_chop", 0L);
         chopper = input.getIntOr("chopper", -1);
         side = Direction.from2DDataValue(input.getIntOr("side", 0));
+        extras.clear();
+        input.read("extras", ItemStack.CODEC.listOf()).ifPresent(extras::addAll);
     }
 
     @Override
@@ -103,6 +130,9 @@ public final class ButcherBlockEntity extends BlockEntity {
         super.saveAdditional(output);
         if (!food.isEmpty()) {
             output.store("food", ItemStack.CODEC, food);
+        }
+        if (!extras.isEmpty()) {
+            output.store("extras", ItemStack.CODEC.listOf(), extras);
         }
         output.putInt("chops", chops);
         output.putInt("needed", needed);
@@ -124,7 +154,7 @@ public final class ButcherBlockEntity extends BlockEntity {
     @Override
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
         if (level != null && !food.isEmpty()) {
-            Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), food);
+            all().forEach(stack -> Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), stack));
         }
     }
 }

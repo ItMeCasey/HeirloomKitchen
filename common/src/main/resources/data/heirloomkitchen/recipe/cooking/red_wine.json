@@ -1,0 +1,19 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "barrel",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/grape",
+   "count": 3
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/empty_wine_bottle",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:red_wine",
+  "count": 1
+ },
+ "time": "wine"
+}

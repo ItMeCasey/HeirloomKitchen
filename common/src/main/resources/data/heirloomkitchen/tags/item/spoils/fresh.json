@@ -1,0 +1,89 @@
+{
+ "values": [
+  "minecraft:beef",
+  "minecraft:porkchop",
+  "minecraft:chicken",
+  "minecraft:mutton",
+  "minecraft:rabbit",
+  "minecraft:cod",
+  "minecraft:salmon",
+  "minecraft:tropical_fish",
+  "minecraft:pufferfish",
+  "minecraft:milk_bucket",
+  {
+   "id": "heirloompastures:raw_buffalo",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:raw_carp",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:raw_catfish",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:raw_crayfish",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:raw_duck",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:raw_goat",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:raw_goose",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:raw_perch",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:raw_quail",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:raw_tilapia",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:raw_trout",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:raw_turkey",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:raw_venison",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:cow_milk_bottle",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:goat_milk_bottle",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:sheep_milk_bottle",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:buffalo_milk_bottle",
+   "required": false
+  },
+  "heirloomkitchen:sliced_beef",
+  "heirloomkitchen:sliced_porkchop",
+  "heirloomkitchen:sliced_chicken",
+  "heirloomkitchen:sliced_mutton",
+  "heirloomkitchen:sliced_rabbit",
+  "heirloomkitchen:sliced_cod",
+  "heirloomkitchen:sliced_salmon"
+ ]
+}

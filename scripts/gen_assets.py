@@ -1,8 +1,9 @@
-"""Builds Heirloom Kitchen's resources from art/. Run after changing art: python scripts/gen_assets.py"""
+"""Builds Heirloom Kitchen's resources from art/ and docs/RECIPES.md. Run after changing either: python scripts/gen_assets.py"""
 import json
 import shutil
 
 from assetlib import ART, Mod
+import gen_data
 
 m = Mod("heirloomkitchen", "Heirloom Kitchen")
 BLOCKS = ("butcher_block stove oven grill kitchen_counter cellar_barrel wood_smoker still aging_rack ice_box feast_table "
@@ -28,6 +29,7 @@ for folder in ("items/food", "items/drink", "items/empty", "items/tools", "items
 # what the butcher block turns each thing into; more can be added or changed by datapack
 CHOPPING = {f"minecraft:{n}": (f"sliced_{n}", 1) for n in "apple carrot potato beetroot porkchop beef chicken mutton rabbit cod salmon bread".split()}
 CHOPPING.update({f"{m.id}:{n}": (f"sliced_{n}", 1) for n in "salami pork_sausages sourdough rye_bread".split()})
+CHOPPING["minecraft:cooked_beef"] = ("sliced_brisket", 1)
 CHOPPING.update({f"{m.id}:{w}": (w.removesuffix("_wheel"), 4) for w in WHEELS})
 data = ART.parent / "common/src/main/resources/data"
 shutil.rmtree(data, ignore_errors=True)
@@ -42,5 +44,5 @@ for source, (result, count) in CHOPPING.items():
     assert result in m.items, result
     write_data(f"{m.id}/recipe/chopping/{source.split(':')[1]}.json",
                {"type": f"{m.id}:chopping", "ingredient": source, "result": {"id": f"{m.id}:{result}", "count": count}, "chops": 4})
-write_data(f"{m.id}/tags/item/knives.json", {"values": [f"{m.id}:knife", f"{m.id}:cheese_knife"]})
+gen_data.run(m)
 m.finish()

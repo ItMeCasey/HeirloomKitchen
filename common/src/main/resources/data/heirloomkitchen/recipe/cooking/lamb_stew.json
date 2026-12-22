@@ -1,0 +1,32 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "stove",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/mutton",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/potato",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/turnip",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/rosemary",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/empty_stew_bowl",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:lamb_stew",
+  "count": 1
+ },
+ "time": "stove",
+ "tool": "heirloomkitchen:cooking_pot"
+}

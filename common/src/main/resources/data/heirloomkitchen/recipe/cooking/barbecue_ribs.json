@@ -1,0 +1,23 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "grill",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/porkchop",
+   "count": 2
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/maple_syrup",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/chili",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:barbecue_ribs",
+  "count": 1
+ },
+ "time": "grill"
+}

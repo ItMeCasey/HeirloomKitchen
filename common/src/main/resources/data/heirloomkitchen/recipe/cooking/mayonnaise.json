@@ -1,0 +1,24 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "counter",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/egg",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/olive_oil",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/lemon_juice",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:mayonnaise",
+  "count": 1
+ },
+ "time": "whisk",
+ "tool": "heirloomkitchen:mixing_bowl"
+}

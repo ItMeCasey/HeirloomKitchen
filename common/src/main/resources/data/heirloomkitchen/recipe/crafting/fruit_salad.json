@@ -1,0 +1,14 @@
+{
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/any_fruit",
+  "#heirloomkitchen:ing/any_fruit",
+  "#heirloomkitchen:ing/any_fruit"
+ ],
+ "result": {
+  "id": "heirloomkitchen:fruit_salad",
+  "count": 1
+ }
+}

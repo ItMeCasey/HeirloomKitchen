@@ -1,0 +1,27 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "oven",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/pie_dough",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/pumpkin",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/sugar",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/ground_nutmeg",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:pumpkin_hand_pie",
+  "count": 1
+ },
+ "time": "oven"
+}

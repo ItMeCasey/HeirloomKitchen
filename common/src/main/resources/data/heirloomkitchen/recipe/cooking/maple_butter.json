@@ -1,0 +1,19 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "counter",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/butter",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/maple_syrup",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:maple_butter",
+  "count": 1
+ },
+ "time": "counter"
+}

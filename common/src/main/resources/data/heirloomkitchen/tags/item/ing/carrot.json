@@ -1,0 +1,10 @@
+{
+ "values": [
+  "minecraft:carrot",
+  {
+   "id": "heirloomfields:purple_carrot",
+   "required": false
+  },
+  "heirloomkitchen:sliced_carrot"
+ ]
+}

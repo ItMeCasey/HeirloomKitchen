@@ -1,0 +1,15 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "barrel",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/young_whiskey",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:whiskey",
+  "count": 1
+ },
+ "time": "wine"
+}

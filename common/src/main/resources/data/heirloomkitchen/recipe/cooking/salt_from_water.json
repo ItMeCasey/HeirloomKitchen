@@ -1,0 +1,16 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "stove",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/water",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:salt",
+  "count": 1
+ },
+ "time": "evaporate",
+ "tool": "heirloomkitchen:cooking_pot"
+}

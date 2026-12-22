@@ -1,0 +1,23 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "grill",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/raw_trout",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/butter",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/lemon",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:grilled_trout",
+  "count": 1
+ },
+ "time": "grill"
+}

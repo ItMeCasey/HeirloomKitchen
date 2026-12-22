@@ -1,0 +1,152 @@
+package com.itmecasey.heirloomkitchen.neoforge.compat.jei;
+
+import com.itmecasey.barelycore.api.compat.BarelyCoreMods;
+import com.itmecasey.heirloomkitchen.ModInfo;
+import com.itmecasey.heirloomkitchen.neoforge.compat.Pages;
+import java.util.HashMap;
+import java.util.Map;
+import mezz.jei.api.IModPlugin;
+import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
+import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
+import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.recipe.IFocusGroup;
+import mezz.jei.api.recipe.category.IRecipeCategory;
+import mezz.jei.api.recipe.types.IRecipeType;
+import mezz.jei.api.registration.IRecipeCatalystRegistration;
+import mezz.jei.api.registration.IRecipeCategoryRegistration;
+import mezz.jei.api.registration.IRecipeRegistration;
+import mezz.jei.api.runtime.IJeiRuntime;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.ItemStack;
+
+/**
+ * JEI: the station recipes, and hiding what cannot be had. With BEI, which runs JEI plugins too, only the hiding is done
+ * here; BEI's own plugin has the categories.
+ */
+@JeiPlugin
+public class KitchenJeiPlugin implements IModPlugin {
+    private static final Map<String, IRecipeType<Pages.Page>> TYPES = new HashMap<>();
+
+    static {
+        for (String station : Pages.STATIONS) {
+            TYPES.put(station, IRecipeType.create(Pages.category(station), Pages.Page.class));
+        }
+    }
+
+    private static boolean bei() {
+        return BarelyCoreMods.isLoaded("bei");
+    }
+
+    private static ItemStack block(String station) {
+        return new ItemStack(BuiltInRegistries.ITEM.getValue(Pages.category(Pages.block(station))));
+    }
+
+    @Override
+    public Identifier getPluginUid() {
+        return Identifier.fromNamespaceAndPath(ModInfo.ID, "jei");
+    }
+
+    @Override
+    public void registerCategories(IRecipeCategoryRegistration registration) {
+        if (!bei()) {
+            for (String station : Pages.STATIONS) {
+                registration.addRecipeCategories(new Category(registration.getJeiHelpers().getGuiHelper(), station));
+            }
+        }
+    }
+
+    @Override
+    public void registerRecipes(IRecipeRegistration registration) {
+        if (!bei()) {
+            for (String station : Pages.STATIONS) {
+                registration.addRecipes(TYPES.get(station), Pages.pages(station));
+            }
+        }
+    }
+
+    @Override
+    public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
+        if (!bei()) {
+            for (String station : Pages.STATIONS) {
+                registration.addCraftingStation(TYPES.get(station), block(station).getItem());
+            }
+        }
+    }
+
+    @Override
+    public void onRuntimeAvailable(IJeiRuntime runtime) {
+        if (!Pages.hidden().isEmpty()) {
+            runtime.getIngredientManager().removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, Pages.hidden());
+        }
+    }
+
+    private static final class Category implements IRecipeCategory<Pages.Page> {
+        private final String station;
+        private final IDrawable icon;
+
+        Category(IGuiHelper gui, String station) {
+            this.station = station;
+            this.icon = gui.createDrawableItemStack(block(station));
+        }
+
+        @Override
+        public IRecipeType<Pages.Page> getRecipeType() {
+            return TYPES.get(station);
+        }
+
+        @Override
+        public Component getTitle() {
+            return Pages.title(station);
+        }
+
+        @Override
+        public int getWidth() {
+            return Pages.WIDTH;
+        }
+
+        @Override
+        public int getHeight() {
+            return Pages.HEIGHT;
+        }
+
+        @Override
+        public IDrawable getIcon() {
+            return icon;
+        }
+
+        @Override
+        public void setRecipe(IRecipeLayoutBuilder builder, Pages.Page page, IFocusGroup focuses) {
+            if (!page.tool().isEmpty()) {
+                builder.addInputSlot(3, 3).setStandardSlotBackground().add(page.tool());
+            }
+            for (int i = 0; i < page.inputs().size(); i++) {
+                builder.addInputSlot(23 + i % 3 * Pages.SLOT, 3 + i / 3 * Pages.SLOT).setStandardSlotBackground()
+                        .addItemStacks(page.inputs().get(i));
+            }
+            builder.addOutputSlot(Pages.OUTPUT_X + 1, Pages.OUTPUT_Y + 1).setStandardSlotBackground().add(page.output());
+        }
+
+        @Override
+        public void createRecipeExtras(IRecipeExtrasBuilder builder, Pages.Page page, IFocusGroup focuses) {
+            builder.addRecipeArrowWidget().setPosition(84, Pages.OUTPUT_Y);
+        }
+
+        @Override
+        public void draw(Pages.Page page, IRecipeSlotsView slots, GuiGraphicsExtractor g, double mouseX, double mouseY) {
+            g.text(Minecraft.getInstance().font, Pages.timeLine(page), 22, 40, 0xFF606060, false);
+        }
+
+        @Override
+        public Identifier getIdentifier(Pages.Page page) {
+            return page.id();
+        }
+    }
+}

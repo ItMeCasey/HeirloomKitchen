@@ -1,0 +1,14 @@
+{
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/quinoa",
+  "#heirloomkitchen:ing/cucumber",
+  "#heirloomkitchen:ing/lemon_juice"
+ ],
+ "result": {
+  "id": "heirloomkitchen:quinoa_salad",
+  "count": 1
+ }
+}

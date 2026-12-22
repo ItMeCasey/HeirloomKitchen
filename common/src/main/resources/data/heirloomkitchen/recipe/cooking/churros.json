@@ -1,0 +1,23 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "stove",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/pie_dough",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/sugar",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/ground_cinnamon",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:churros",
+  "count": 1
+ },
+ "time": "stove"
+}
