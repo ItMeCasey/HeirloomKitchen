@@ -125,10 +125,11 @@ public final class MealItemModel implements ItemModel {
             resolver.appendItemLayers(output, part, ItemDisplayContext.GUI, level, owner, seed);
             for (int n = from; n < output.activeLayerCount; n++) {
                 var layer = output.layers[n];
-                // a block stands proud of the picture; a flat icon lies just over it
-                float depth = layer.usesBlockLight ? 0.75F : 0.55F + (meal.parts().size() - i) * 0.015F;
+                // a block stands proud of the picture; a flat icon is pressed thin and lies on it, so it stays put when
+                // the vessel is seen from the side
+                float depth = layer.usesBlockLight ? 0.75F : 0.54F + (parts.size() - i) * 0.012F;
                 layer.itemTransform = place(vessel, context.leftHand(), layer, (spot.x() + shift) / 16, spot.y() / 16, depth,
-                        spot.size() / 16);
+                        spot.size() / 16, layer.usesBlockLight ? 1 : 0.15F);
                 layer.localTransform.identity();
                 layer.setUsesBlockLight(false);
             }
@@ -140,16 +141,17 @@ public final class MealItemModel implements ItemModel {
      * item transform: a scale given as a plain matrix leaves the normals too short and draws the icon dark.
      */
     private static ItemTransform place(ItemTransform vessel, boolean leftHand, ItemStackRenderState.LayerRenderState layer, float x,
-            float y, float z, float size) {
+            float y, float z, float size, float thickness) {
         PoseStack pose = new PoseStack();
         vessel.apply(leftHand, pose.last());
         pose.last().translate(x, y, z);
-        pose.last().scale(size, size, size);
+        pose.last().scale(size, size, size * thickness);
         layer.itemTransform.apply(false, pose.last());
         Matrix4f all = new Matrix4f(pose.last().pose()).mul(layer.localTransform);
         Matrix3f linear = new Matrix3f(all);
-        float scale = linear.getColumn(0, new Vector3f()).length();
-        Vector3f turn = new Matrix3f(linear).scale(1 / scale).getNormalizedRotation(new Quaternionf())
+        Vector3f scale = new Vector3f(linear.getColumn(0, new Vector3f()).length(), linear.getColumn(1, new Vector3f()).length(),
+                linear.getColumn(2, new Vector3f()).length());
+        Vector3f turn = new Matrix3f(linear).scale(1 / scale.x, 1 / scale.y, 1 / scale.z).getNormalizedRotation(new Quaternionf())
                 .getEulerAnglesXYZ(new Vector3f()).mul((float) (180 / Math.PI));
         Vector3f move = linear.transform(new Vector3f(0.5F, 0.5F, 0.5F)).add(all.m30(), all.m31(), all.m32());
         if (leftHand) {
@@ -158,7 +160,7 @@ public final class MealItemModel implements ItemModel {
             turn.y = -turn.y;
             turn.z = -turn.z;
         }
-        return new ItemTransform(turn, move, new Vector3f(scale, scale, scale));
+        return new ItemTransform(turn, move, scale);
     }
 
     private void liquid(ItemStackRenderState output, Meal meal, ItemModelResolver resolver, ItemDisplayContext context,

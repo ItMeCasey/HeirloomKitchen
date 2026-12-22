@@ -15,7 +15,7 @@ Spend: none
 - [x] Butcher block chopping and mixing: recipes, slicing, knife stroke (w:3)
 - [x] Station menus, fuel, timed cooking and aging, cheese wheels, feast table, storage (w:5)
 - [x] Food values, meal and drink buffs, grades, tipsiness and spoilage (w:5)
-- [~] Plate, bowl and cup builder from any foods, with composed icon, name and buffs (w:3)
+- [x] Plate, bowl and cup builder from any foods, with composed icon, name and buffs (w:3)
 - [x] Easy recipes option, spice sources, trades and viewer hiding (w:3)
 
 ## First iteration
