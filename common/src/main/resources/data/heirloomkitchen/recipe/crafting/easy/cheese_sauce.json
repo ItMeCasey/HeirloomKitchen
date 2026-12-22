@@ -1,0 +1,16 @@
+{
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/cheddar",
+  "#heirloomkitchen:ing/milk",
+  "#heirloomkitchen:ing/butter",
+  "heirloomkitchen:mixing_bowl",
+  "heirloomkitchen:whisk"
+ ],
+ "result": {
+  "id": "heirloomkitchen:cheese_sauce",
+  "count": 1
+ }
+}

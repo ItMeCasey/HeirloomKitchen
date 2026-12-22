@@ -11,6 +11,8 @@ import com.itmecasey.heirloomkitchen.neoforge.ButcherSelfTest;
 import com.itmecasey.heirloomkitchen.neoforge.Content;
 import com.itmecasey.heirloomkitchen.neoforge.KitchenSelfTest;
 import com.itmecasey.heirloomkitchen.neoforge.MealSelfTest;
+import com.itmecasey.heirloomkitchen.neoforge.ShapeSelfTest;
+import com.itmecasey.heirloomkitchen.neoforge.WhiskSelfTest;
 import com.itmecasey.heirloomkitchen.neoforge.TallStationBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
@@ -92,6 +94,8 @@ public final class SelfTest {
             ButcherSelfTest.run(level, SelfTest::check);
             KitchenSelfTest.run(level, SelfTest::check);
             MealSelfTest.run(level, SelfTest::check);
+            ShapeSelfTest.run(level, SelfTest::check);
+            WhiskSelfTest.run(level, SelfTest::check);
             sounds();
         } catch (Throwable t) {
             t.printStackTrace();

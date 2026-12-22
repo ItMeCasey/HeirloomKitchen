@@ -19,5 +19,6 @@
   "id": "heirloomkitchen:cake_batter",
   "count": 1
  },
- "time": "counter"
+ "time": "whisk",
+ "tool": "heirloomkitchen:mixing_bowl"
 }

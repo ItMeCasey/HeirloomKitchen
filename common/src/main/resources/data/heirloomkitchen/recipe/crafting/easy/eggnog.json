@@ -1,0 +1,18 @@
+{
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/milk",
+  "#heirloomkitchen:ing/egg",
+  "#heirloomkitchen:ing/sugar",
+  "#heirloomkitchen:ing/ground_nutmeg",
+  "#heirloomkitchen:ing/empty_mug",
+  "heirloomkitchen:mixing_bowl",
+  "heirloomkitchen:whisk"
+ ],
+ "result": {
+  "id": "heirloomkitchen:eggnog",
+  "count": 1
+ }
+}

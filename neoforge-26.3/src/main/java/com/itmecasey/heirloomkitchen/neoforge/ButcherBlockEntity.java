@@ -24,11 +24,9 @@ public final class ButcherBlockEntity extends BlockEntity implements WorldlyCont
     private final java.util.List<ItemStack> extras = new java.util.ArrayList<>();
     private int chops;
     private int needed;
-    private long lastChop;
     /** What the knife last made here; while it is what lies on the block, hoppers and pipes may take it. */
     private ItemStack finished = ItemStack.EMPTY;
-    /** Who last chopped, and which side of the block they stood on, so their arms and the cuts face them. */
-    private int chopper = -1;
+    /** Which side of the block the last one to chop stood on, so the cuts face them. */
     private Direction side = Direction.NORTH;
 
     public ButcherBlockEntity(BlockPos pos, BlockState state) {
@@ -69,21 +67,12 @@ public final class ButcherBlockEntity extends BlockEntity implements WorldlyCont
         return needed;
     }
 
-    public long lastChop() {
-        return lastChop;
-    }
-
-    public int chopper() {
-        return chopper;
-    }
-
     public Direction side() {
         return side;
     }
 
-    void face(Direction towards, int entityId) {
+    void face(Direction towards) {
         side = towards;
-        chopper = entityId;
     }
 
     void place(ItemStack stack, int chopsNeeded) {
@@ -92,14 +81,12 @@ public final class ButcherBlockEntity extends BlockEntity implements WorldlyCont
         extras.clear();
         chops = 0;
         needed = chopsNeeded;
-        lastChop = 0;
         sync();
     }
 
     /** One chop; on the last, the food becomes the result. */
     void chop(ItemStack result) {
         chops++;
-        lastChop = level.getGameTime();
         if (chops >= needed) {
             food = result;
             extras.clear();
@@ -237,8 +224,6 @@ public final class ButcherBlockEntity extends BlockEntity implements WorldlyCont
         food = input.read("food", ItemStack.CODEC).orElse(ItemStack.EMPTY);
         chops = input.getIntOr("chops", 0);
         needed = input.getIntOr("needed", 0);
-        lastChop = input.getLongOr("last_chop", 0L);
-        chopper = input.getIntOr("chopper", -1);
         side = Direction.from2DDataValue(input.getIntOr("side", 0));
         finished = input.read("finished", ItemStack.CODEC).orElse(ItemStack.EMPTY);
         extras.clear();
@@ -259,8 +244,6 @@ public final class ButcherBlockEntity extends BlockEntity implements WorldlyCont
         }
         output.putInt("chops", chops);
         output.putInt("needed", needed);
-        output.putLong("last_chop", lastChop);
-        output.putInt("chopper", chopper);
         output.putInt("side", side.get2DDataValue());
     }
 

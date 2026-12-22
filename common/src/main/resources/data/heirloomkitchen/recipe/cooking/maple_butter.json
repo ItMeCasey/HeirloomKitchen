@@ -15,5 +15,6 @@
   "id": "heirloomkitchen:maple_butter",
   "count": 1
  },
- "time": "counter"
+ "time": "whisk",
+ "tool": "heirloomkitchen:mixing_bowl"
 }

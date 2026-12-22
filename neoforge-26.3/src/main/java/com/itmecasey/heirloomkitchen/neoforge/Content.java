@@ -147,9 +147,9 @@ public final class Content {
             case "door" -> new DoorBlock(BlockSetType.OAK, wood.noOcclusion()) { };
             case "trapdoor" -> new TrapDoorBlock(BlockSetType.OAK, wood.noOcclusion()) { };
             case "staged" -> StagedBlock.of(stages, wood.noOcclusion());
-            case "station" -> id.equals("butcher_block") ? new ButcherBlock(wood.noOcclusion())
+            case "station" -> id.equals("butcher_block") ? new ButcherBlock(wood.noOcclusion().dynamicShape())
                     : id.endsWith("_wheel") ? new KitchenBlocks.Wheel(wood.noOcclusion()) : new KitchenBlocks.Counter(wood.noOcclusion());
-            case "countertool" -> new CounterToolBlock(id, wood.noOcclusion());
+            case "countertool" -> new CounterToolBlock(wood.noOcclusion());
             case "tall" -> new KitchenBlocks.Tall(wood.noOcclusion());
             case "crop" -> StagedBlock.of(stages, base.noCollision().instabreak().sound(SoundType.GRASS).noOcclusion());
             default -> throw new IllegalStateException("content.json has an unknown block type: " + type);

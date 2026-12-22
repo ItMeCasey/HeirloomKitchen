@@ -1,0 +1,24 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "counter",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/yogurt",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/honey",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/any_fruit",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:honey_fruit_yogurt",
+  "count": 1
+ },
+ "time": "whisk",
+ "tool": "heirloomkitchen:mixing_bowl"
+}

@@ -15,5 +15,6 @@
   "id": "heirloomkitchen:chocolate_truffles",
   "count": 1
  },
- "time": "counter"
+ "time": "whisk",
+ "tool": "heirloomkitchen:mixing_bowl"
 }

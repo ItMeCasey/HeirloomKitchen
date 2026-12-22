@@ -96,7 +96,7 @@ final class SlicedSelfTest {
             recipes += any ? 1 : 0;
         }
         check.accept(recipes + " recipes take " + ingredients + " sliced ingredients, never the whole food"
-                + (wrong.isEmpty() ? "" : ": " + wrong), recipes == 47 && wrong.isEmpty());
+                + (wrong.isEmpty() ? "" : ": " + wrong), recipes == 50 && wrong.isEmpty());
         ItemStack whole = craft(stack("minecraft:bread"), stack("minecraft:cooked_cod"), stack("mayonnaise"));
         ItemStack cut = craft(sliced("minecraft:bread"), sliced("minecraft:cooked_cod"), stack("mayonnaise"));
         check.accept("whole bread and fish make no fish sandwich", whole.isEmpty()
@@ -109,7 +109,7 @@ final class SlicedSelfTest {
     }
 
     private static void anyFood() {
-        check.accept("any food can be sliced: a cookie, a steak, a croissant", Sliced.sliceable(stack("minecraft:cookie"))
+        check.accept("a knife could cut any food: a cookie, a steak, a croissant", Sliced.sliceable(stack("minecraft:cookie"))
                 && Sliced.sliceable(stack("minecraft:cooked_beef")) && Sliced.sliceable(stack("croissant")));
         check.accept("mushrooms too, for the soups", Sliced.sliceable(stack("minecraft:brown_mushroom")));
         check.accept("not drinks, soups, golden apples, plates, sticks or slices", !Sliced.sliceable(stack("minecraft:milk_bucket"))
@@ -138,18 +138,63 @@ final class SlicedSelfTest {
         } catch (com.mojang.brigadier.exceptions.CommandSyntaxException e) {
             check.accept("sliced food written for /give parses: " + e.getMessage(), false);
         }
+        onlyWantedSlices(player);
+    }
+
+    /** A food is cut only while a loaded recipe takes it sliced. */
+    @SuppressWarnings("deprecation")
+    private static void onlyWantedSlices(ServerPlayer player) {
+        var server = level.getServer();
+        List<String> wanted = new ArrayList<>();
+        List<String> refused = new ArrayList<>();
+        for (var item : BuiltInRegistries.ITEM) {
+            ItemStack whole = new ItemStack(item);
+            if (Sliced.sliceable(whole)) {
+                (Sliced.used(server, whole) ? wanted : refused).add(BuiltInRegistries.ITEM.getKey(item).toString());
+            }
+        }
+        System.out.println("SLICING wanted " + wanted.size() + " " + wanted);
+        System.out.println("SLICING refused " + refused.size() + " " + refused);
+        // every food some kitchen recipe asks for sliced can still be cut
+        List<String> lost = new ArrayList<>();
+        for (RecipeHolder<?> holder : server.getRecipeManager().getRecipes()) {
+            List<Ingredient> parts = holder.value() instanceof CookingRecipe cooked
+                    ? cooked.ingredients().stream().map(CookingRecipe.Counted::ingredient).toList()
+                    : holder.value() instanceof KitchenShapeless shaped && !shaped.easy() ? shaped.parts() : List.of();
+            for (Ingredient part : parts) {
+                SlicedIngredient slices = SlicedIngredient.inside(part);
+                if (slices != null) {
+                    slices.sources().filter(source -> !Sliced.used(server, new ItemStack(source)))
+                            .forEach(source -> lost.add(source.value().toString()));
+                }
+            }
+        }
+        check.accept("every food a recipe takes sliced can be cut, " + wanted.size() + " of them" + (lost.isEmpty() ? "" : ": " + lost),
+                !wanted.isEmpty() && lost.isEmpty() && wanted.contains("minecraft:bread"));
+        check.accept("foods no recipe takes sliced are not cut, " + refused.size() + " of them",
+                refused.contains("minecraft:cookie") && !Sliced.used(server, stack("minecraft:cookie")));
         BlockPos pos = new BlockPos(0, 206, 0);
         level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
         level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(2)).forEach(ItemEntity::discard);
         level.setBlockAndUpdate(pos, Content.block("butcher_block").defaultBlockState());
         ButcherBlockEntity block = (ButcherBlockEntity) level.getBlockEntity(pos);
-        boolean laid = ButcherBlock.lay(level, pos, block, stack("minecraft:cooked_porkchop"), player);
+        ItemStack cookie = stack("minecraft:cookie");
+        check.accept("the block and hoppers refuse a cookie", !ButcherBlock.lay(level, pos, block, cookie, player)
+                && !block.canPlaceItem(0, cookie) && !block.canPlaceItemThroughFace(0, cookie, net.minecraft.core.Direction.UP)
+                && cookie.getCount() == 1 && block.food().isEmpty());
+        boolean laid = ButcherBlock.lay(level, pos, block, stack("minecraft:bread"), player);
         for (int i = 0; i < 4; i++) {
             ButcherBlock.chop(level, pos, block);
         }
         ItemStack out = block.take();
-        check.accept("the block slices a food with no chopping recipe", laid
-                && ItemStack.isSameItemSameComponents(out, sliced("minecraft:cooked_porkchop")));
+        check.accept("and slice bread, which sandwiches take", laid && ItemStack.isSameItemSameComponents(out, sliced("minecraft:bread")));
+        check.accept("cheese wheels still come apart by their own recipe", ButcherBlock.takes(level, block, stack("cheddar_wheel")));
+        var pages = com.itmecasey.heirloomkitchen.neoforge.compat.Pages.collect(server).pages();
+        List<String> shown = pages.stream().flatMap(page -> java.util.stream.Stream.concat(page.inputs().stream().flatMap(List::stream),
+                java.util.stream.Stream.of(page.output())))
+                .filter(stack -> Sliced.source(stack) != null && !Sliced.used(server, Sliced.whole(stack)))
+                .map(stack -> Sliced.source(stack).toString()).distinct().toList();
+        check.accept("the viewer pages show no slices nothing takes" + (shown.isEmpty() ? "" : ": " + shown), shown.isEmpty());
     }
 
     private static void slicedBuffs() {

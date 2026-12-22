@@ -133,6 +133,10 @@ public class KitchenJeiPlugin implements IModPlugin {
         for (String station : Pages.STATIONS) {
             if (own(station)) {
                 registration.addCraftingStation(TYPES.get(station), block(station).getItem());
+                // the bowl stands on the counter
+                if (station.equals("mixing_bowl")) {
+                    registration.addCraftingStation(TYPES.get(station), block("counter").getItem());
+                }
             }
         }
     }

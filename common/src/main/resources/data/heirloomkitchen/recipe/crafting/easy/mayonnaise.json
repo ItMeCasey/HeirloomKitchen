@@ -6,7 +6,8 @@
   "#heirloomkitchen:ing/egg",
   "#heirloomkitchen:ing/olive_oil",
   "#heirloomkitchen:ing/lemon_juice",
-  "heirloomkitchen:mixing_bowl"
+  "heirloomkitchen:mixing_bowl",
+  "heirloomkitchen:whisk"
  ],
  "result": {
   "id": "heirloomkitchen:mayonnaise",

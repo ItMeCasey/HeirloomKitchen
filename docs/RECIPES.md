@@ -25,7 +25,7 @@
 | feta | cellar barrel | sheep milk bottle, rennet, salt | Pastures | Absorption (5 min) |
 | buffalo mozzarella | counter | buffalo milk bottle, rennet, salt | Pastures | Absorption (5 min) |
 | goat cheese | counter (press) | goat milk bottle, rennet | Pastures | Absorption (3 min) |
-| herbed goat cheese | counter | goat cheese, dried herbs | Fields | Absorption (3 min) |
+| herbed goat cheese | mixing bowl | goat cheese, dried herbs | Fields | Absorption (3 min) |
 | cheddar | press, then rack | curds, salt | - | Absorption II (3 min) |
 | gouda | press, then rack | curds, salt, cheese wax | - | Absorption II (5 min) |
 | edam | press, then rack | curds, cheese wax | - | Absorption II (3 min) |
@@ -50,17 +50,17 @@
 | strawberry ice cream | ice box | milk, sugar, strawberry | Fields | Speed (5 min) |
 | chocolate ice cream | ice box | milk, sugar, cocoa | - | Speed (5 min) |
 | mango sorbet | ice box | mango, sugar | Orchards | Fire Resistance (3 min) |
-| honey fruit yogurt | crafting table | yogurt, honey, any fruit | - | Regeneration (5 min) |
+| honey fruit yogurt | mixing bowl | yogurt, honey, any fruit | - | Regeneration (5 min) |
 
 ## Doughs and pantry
 
 | Dish | Made at | Ingredients | Needs | Buff |
 |---|---|---|---|---|
 | flour sack | mortar | 3 wheat | - | ingredient, no buff |
-| bread dough | counter | flour sack, water, salt | - | ingredient, no buff |
-| pie dough | counter | flour sack, butter | - | ingredient, no buff |
-| cake batter | counter | flour sack, egg, sugar | - | ingredient, no buff |
-| pasta sheets | counter | flour sack, egg | - | ingredient, no buff |
+| bread dough | mixing bowl | flour sack, water, salt | - | ingredient, no buff |
+| pie dough | mixing bowl | flour sack, butter | - | ingredient, no buff |
+| cake batter | mixing bowl | flour sack, egg, sugar | - | ingredient, no buff |
+| pasta sheets | mixing bowl | flour sack, egg | - | ingredient, no buff |
 | dried noodles | rack | pasta sheets | - | slower hunger (3 min) |
 | tofu | counter (press) | soybean, salt | Fields | Resistance (3 min) |
 | salt | mortar | salt block | Pastures | ingredient, no buff |
@@ -137,7 +137,7 @@
 | coconut macaroons | oven | coconut, egg, sugar | Orchards | Speed (5 min) |
 | strudel | oven | pie dough, sliced apple, raisins, ground cinnamon | Fields, Orchards | Speed, slower hunger (5 min) |
 | chocolate bar | stove (pot) | 2 cocoa, sugar | - | Speed (5 min) |
-| chocolate truffles | counter | chocolate bar, cream jug | - | Speed II (3 min) |
+| chocolate truffles | mixing bowl | chocolate bar, cream jug | - | Speed II (3 min) |
 | caramels | stove (pot) | sugar, butter, cream jug | - | Speed (5 min) |
 | peanut brittle | stove (pot) | sugar, butter, shelled pecan | Orchards | Speed (5 min) |
 | candied nuts | stove (pot) | any nut, honey | - | Speed, slower hunger (3 min) |
@@ -158,7 +158,7 @@
 | apricot jam | stove (pot) | apricot, sugar, empty jam jar | Orchards | Speed (5 min) |
 | orange marmalade | stove (pot) | orange, sugar, empty jam jar | Orchards | Speed (5 min) |
 | apple butter | stove (pot) | 2 apple, ground cinnamon, empty jam jar | Orchards | Speed (5 min) |
-| maple butter | counter | butter, maple syrup | Orchards | slower hunger (3 min) |
+| maple butter | mixing bowl | butter, maple syrup | Orchards | slower hunger (3 min) |
 | pickled cucumbers | cellar barrel | cucumber, salt | Fields | Resistance (3 min) |
 | pickled onions | cellar barrel | onion, salt | Fields | Resistance (3 min) |
 | pickled beets | cellar barrel | beetroot, salt | - | Resistance (3 min) |
@@ -166,7 +166,7 @@
 | kimchi | crock | cabbage, chili, garlic, salt | Fields | Resistance II, no freezing (5 min) |
 | tomato sauce | stove (pot) | tomato, garlic, basil | Fields | ingredient, no buff |
 | chili sauce | stove (pot) | chili, garlic, salt | Fields | ingredient, no buff |
-| cheese sauce | stove (pot) | cheddar, milk, butter | - | ingredient, no buff |
+| cheese sauce | mixing bowl | cheddar, milk, butter | - | ingredient, no buff |
 | pesto | mortar | basil, garlic, olive oil, parmesan | Fields, Orchards | ingredient, no buff |
 | salsa | butcher block | tomato, onion, chili, lime | Fields, Orchards | ingredient, no buff |
 | hummus | mortar | beans, garlic, olive oil, lemon | Fields, Orchards | Resistance (5 min) |
@@ -251,10 +251,10 @@
 | Dish | Made at | Ingredients | Needs | Buff |
 |---|---|---|---|---|
 | garden salad | crafting table | sliced lettuce, sliced cucumber, sliced radish | Fields | Resistance (5 min) |
-| caesar salad | crafting table | sliced lettuce, sliced parmesan, sliced cooked chicken, sliced bread | Fields | Resistance, Strength (5 min) |
+| caesar salad | mixing bowl | sliced lettuce, sliced parmesan, sliced cooked chicken, sliced bread | Fields | Resistance, Strength (5 min) |
 | greek salad | crafting table | sliced cucumber, sliced tomato, olive, sliced feta | Fields, Orchards | Resistance II (5 min) |
-| cucumber salad | crafting table | sliced cucumber, yogurt, mint | Fields | Resistance, Fire Resistance (5 min) |
-| coleslaw | crafting table | sliced cabbage, sliced carrot, mayonnaise | Fields | Resistance (5 min) |
+| cucumber salad | mixing bowl | sliced cucumber, yogurt, mint | Fields | Resistance, Fire Resistance (5 min) |
+| coleslaw | mixing bowl | sliced cabbage, sliced carrot, mayonnaise | Fields | Resistance (5 min) |
 | spinach pear salad | crafting table | spinach, sliced pear, shelled walnut, blue cheese | Fields, Orchards | Resistance II, Luck (5 min) |
 | quinoa salad | crafting table | quinoa, sliced cucumber, lemon juice | Fields, Orchards | Resistance, Speed (5 min) |
 | fruit salad | crafting table | 3 sliced any fruit | - | Speed II, Regeneration (5 min) |
@@ -308,10 +308,10 @@
 | orange juice glass | crafting table | 2 orange, empty glass | Orchards | Speed, Resistance (5 min) |
 | grape juice glass | crafting table | 2 grape, empty glass | Fields | Speed (5 min) |
 | pink lemonade | crafting table | lemon, raspberry, sugar, empty glass | Fields, Orchards | Speed II (5 min) |
-| berry smoothie | crafting table | strawberry, blueberry, yogurt, empty glass | Fields | Regeneration (5 min) |
-| mango smoothie | crafting table | mango, banana bunch, yogurt, empty glass | Orchards | Regeneration, Fire Resistance (5 min) |
-| milkshake | crafting table | vanilla ice cream, milk, empty glass | - | Absorption (5 min) |
-| eggnog | stove (pot) | milk, egg, sugar, ground nutmeg, empty mug | - | Absorption, no freezing (10 min) |
+| berry smoothie | mixing bowl | strawberry, blueberry, yogurt, empty glass | Fields | Regeneration (5 min) |
+| mango smoothie | mixing bowl | mango, banana bunch, yogurt, empty glass | Orchards | Regeneration, Fire Resistance (5 min) |
+| milkshake | mixing bowl | vanilla ice cream, milk, empty glass | - | Absorption (5 min) |
+| eggnog | mixing bowl | milk, egg, sugar, ground nutmeg, empty mug | - | Absorption, no freezing (10 min) |
 | hot chocolate | stove (pot) | milk, cocoa, sugar, empty mug | - | Absorption, no freezing (5 min) |
 | mulled cider | stove (pot) | apple cider, ground cinnamon, cloves, empty mug | Orchards | Strength, no freezing (5 min) |
 | black tea | stove (kettle) | dried tea, water, empty teacup | Fields | Haste (5 min) |

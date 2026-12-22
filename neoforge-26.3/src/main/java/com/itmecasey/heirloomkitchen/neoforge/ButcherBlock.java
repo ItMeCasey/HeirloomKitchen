@@ -18,11 +18,16 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Right-click with a food to lay it down, with a knife to chop it, with an empty hand to pick it up. */
 public final class ButcherBlock extends StationBlock implements EntityBlock {
@@ -33,6 +38,17 @@ public final class ButcherBlock extends StationBlock implements EntityBlock {
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new ButcherBlockEntity(pos, state);
+    }
+
+    /** A cheese wheel lying on the block stands well above it, so it is part of the outline and collision. */
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        VoxelShape shape = super.getShape(state, level, pos, context);
+        if (level.getBlockEntity(pos) instanceof ButcherBlockEntity block
+                && Block.byItem(block.food().getItem()) instanceof KitchenBlocks.Wheel wheel) {
+            return Shapes.or(shape, ModelShapes.onButcherBlock(wheel.defaultBlockState()));
+        }
+        return shape;
     }
 
     @Override
@@ -49,7 +65,7 @@ public final class ButcherBlock extends StationBlock implements EntityBlock {
         }
         if (knife && !block.food().isEmpty()) {
             if (block.needed() > 0) {
-                block.face(player.getDirection().getOpposite(), player.getId());
+                block.face(player.getDirection().getOpposite());
                 chop(server, pos, block);
             }
             return InteractionResult.SUCCESS_SERVER;
@@ -69,7 +85,7 @@ public final class ButcherBlock extends StationBlock implements EntityBlock {
         with.add(held);
         boolean first = with.size() == 1;
         if (first) {
-            block.face(player == null ? Direction.NORTH : player.getDirection().getOpposite(), -1);
+            block.face(player == null ? Direction.NORTH : player.getDirection().getOpposite());
         }
         ItemStack one = held.consumeAndReturn(1, player);
         List<ItemStack> now = new ArrayList<>(with.subList(0, with.size() - 1));
@@ -146,7 +162,7 @@ public final class ButcherBlock extends StationBlock implements EntityBlock {
     private record Cut(ItemStack result, int chops) {
     }
 
-    /** A chopping recipe's result if there is one for the food, otherwise any food comes off the block sliced. */
+    /** A chopping recipe's result if there is one for the food, otherwise it comes off sliced, if a recipe takes it so. */
     private static Optional<Cut> cut(ServerLevel level, ItemStack food) {
         Optional<RecipeHolder<ChoppingRecipe>> recipe = level.recipeAccess()
                 .getRecipeFor(ButcherContent.TYPE.get(), new SingleRecipeInput(food), level);
@@ -154,7 +170,8 @@ public final class ButcherBlock extends StationBlock implements EntityBlock {
             ChoppingRecipe made = recipe.get().value();
             return Optional.of(new Cut(made.assemble(new SingleRecipeInput(food)), made.chops()));
         }
-        return Sliced.sliceable(food) ? Optional.of(new Cut(Sliced.of(food), Settings.sliceChops.get())) : Optional.empty();
+        return Sliced.sliceable(food) && Sliced.used(level.getServer(), food)
+                ? Optional.of(new Cut(Sliced.of(food), Settings.sliceChops.get())) : Optional.empty();
     }
 
     /** One knife stroke: sound, crumbs, and the cut result on the last one. */

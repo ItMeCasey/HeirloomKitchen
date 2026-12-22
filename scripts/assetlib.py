@@ -41,7 +41,9 @@ class Mod:
 
     def sprite(self, ident, source):
         tex = self.texture(source, f"item/{ident}")
-        self.write(f"models/item/{ident}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": tex}})
+        # knives and the whisk are held by the handle, as the game's own tools are
+        parent = "handheld" if ident == "whisk" or ident.endswith("knife") else "generated"
+        self.write(f"models/item/{ident}.json", {"parent": f"minecraft:item/{parent}", "textures": {"layer0": tex}})
         self.item_model(ident, f"{self.id}:item/{ident}")
 
     def item(self, ident, source, label=None):

@@ -48,6 +48,10 @@ public class KitchenReiPlugin implements REIClientPlugin {
         for (String station : Pages.STATIONS) {
             registry.add(new Category(station));
             registry.configure(id(station), config -> config.addWorkstations(EntryStacks.of(block(station))));
+            // the bowl stands on the counter
+            if (station.equals("mixing_bowl")) {
+                registry.configure(id(station), config -> config.addWorkstations(EntryStacks.of(block("counter"))));
+            }
         }
     }
 

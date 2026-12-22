@@ -1,0 +1,16 @@
+{
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/flour_sack",
+  "#heirloomkitchen:ing/water",
+  "#heirloomkitchen:ing/salt",
+  "heirloomkitchen:mixing_bowl",
+  "heirloomkitchen:whisk"
+ ],
+ "result": {
+  "id": "heirloomkitchen:bread_dough",
+  "count": 1
+ }
+}

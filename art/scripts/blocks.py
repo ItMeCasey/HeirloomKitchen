@@ -301,8 +301,10 @@ def wood_smoker():
             half = min(6.4, (27.9 - y) / math.tan(math.radians(22.5)))
             if half > 0.5:
                 e.append(box(8 - half, y, z0, 8 + half, y + 0.5, z1, "dark"))
-    for x0, x1, angle in ((-0.6, 8, 22.5), (8, 16.6, -22.5)):
-        e.append({**box(x0, 28, 1, x1, 29, 15, "shingle"), "rotation": {"origin": [8, 29, 8], "axis": "z", "angle": angle}})
+    # the two boards cross at the ridge, so one is a hair shorter at each end to keep their gable faces apart
+    for x0, x1, angle, inset in ((-0.6, 8, 22.5, 0), (8, 16.6, -22.5, 0.02)):
+        e.append({**box(x0, 28, 1 + inset, x1, 29, 15 - inset, "shingle"),
+                  "rotation": {"origin": [8, 29, 8], "axis": "z", "angle": angle}})
     e += [box(7.2, 28.6, 0.8, 8.8, 29.4, 15.2, "dark_post")]
     e += [box(10.5, 26, 9, 13, 31, 11.5, "iron"), box(10, 31, 8.5, 13.5, 31.8, 12, "black")]
     e += [box(3.5, 21.6, 6.5, 12.5, 22.2, 7.1, "iron"), box(3.5, 9, 2.5, 12.5, 9.6, 12.5, "iron")]
@@ -394,12 +396,8 @@ def spice_rack():
     for y in (0.5, 5.5, 10.5):
         e += [box(1.2, y, 11, 14.8, y + 0.8, 15, "oak"), box(1.2, y + 1.8, 11, 14.8, y + 2.4, 11.5, "oak")]
     e += [box(1.2, 15, 11, 14.8, 16, 15, "oak")]
-    busy = []
-    fills = ("salt", "soot", "spice_brown", "spice_red", "spice_gold", "green", "spice_red", "cream", "spice_gold", "spice_brown", "green", "salt")
-    for i, fill in enumerate(fills):
-        x, y = 2 + i % 4 * 3.2, (1.3, 6.3, 11.3)[i // 4]
-        busy += [box(x, y, 12, x + 2.4, y + 2.6, 14.4, fill), box(x + 0.4, y + 2.6, 12.4, x + 2, y + 3.4, 14, "pale")]
-    return e, busy
+    # the jars on the shelves are the ones stored in it, drawn by the game, so the rack in use looks like the empty one
+    return e, []
 
 
 # wheel name: (rind, inside)
@@ -472,6 +470,35 @@ def noisy(color, w, h, rng, level=lambda x, y: 1.0, grain=5):
     return image
 
 
+# face: the axis it is across, and which end of the box it is on
+SIDES = {"west": (0, "from"), "east": (0, "to"), "down": (1, "from"), "up": (1, "to"), "north": (2, "from"), "south": (2, "to")}
+
+
+def split_rows(elements):
+    """Cuts each row wherever a row against it starts or ends, so that every face is either wholly hidden or wholly seen."""
+    def meet(a, b, i):
+        return a["from"][i] <= b["to"][i] and b["from"][i] <= a["to"][i]
+
+    out = []
+    for e in elements:
+        x0, x1 = e["from"][0], e["to"][0]
+        cuts = sorted({x0, x1} | {x for o in elements if meet(e, o, 1) and meet(e, o, 2)
+                                  for x in (o["from"][0], o["to"][0]) if x0 < x < x1})
+        for a, b in zip(cuts, cuts[1:]):
+            out.append({**e, "from": [a, *e["from"][1:]], "to": [b, *e["to"][1:]]})
+    return out
+
+
+def hidden(element, face, others):
+    """Whether another box lies against this face and covers all of it. The crack overlay draws hidden faces, and they show
+    through as stripes where the rows meet, so the model leaves them out."""
+    axis, end = SIDES[face]
+    against = "to" if end == "from" else "from"
+    return any(abs(o[against][axis] - element[end][axis]) < 1e-6 and all(
+        o["from"][i] <= element["from"][i] + 1e-6 and o["to"][i] >= element["to"][i] - 1e-6 for i in range(3) if i != axis)
+        for o in others)
+
+
 def bake_wheel(name, rind, inside, models):
     rng = random.Random(name)
     wood = MATERIALS["board"][0]
@@ -499,6 +526,7 @@ def bake_wheel(name, rind, inside, models):
 
     for model, elements in models.items():
         out = []
+        rows_whole, elements = elements, split_rows(elements)
         for e in elements:
             (x0, y0, z0), (x1, y1, z1) = e["from"], e["to"]
             board = e["kind"] == "board"
@@ -514,7 +542,9 @@ def bake_wheel(name, rind, inside, models):
                 angle = math.atan2(pz - e["center"][1], px - e["center"][0]) % math.tau
                 column = min(63, int(angle / math.tau * 64))
                 faces[f] = uv(column, 44 if board else 32, column + 1, 47 if board else 44)
-            out.append({"from": e["from"], "to": e["to"], "shade_direction_override": "up", "faces": faces})
+            faces = {f: uv_of for f, uv_of in faces.items() if not hidden(e, f, rows_whole + elements)}
+            if faces:
+                out.append({"from": e["from"], "to": e["to"], "shade_direction_override": "up", "faces": faces})
         (ART / f"models/blocks/{model}.json").write_text(json.dumps(
             {"parent": "minecraft:block/block", "ambientocclusion": False, "textures": {"atlas": texture, "particle": texture},
              "elements": out}, separators=(",", ":")) + "\n", encoding="utf-8")

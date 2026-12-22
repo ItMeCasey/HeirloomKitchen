@@ -232,13 +232,16 @@ class Data:
         if tool:
             recipe["tool"] = f"{ID}:{tool}"
         self.recipe(f"cooking/{path}", recipe)
-        if easy and sum(n for n, _ in parts) + bool(tool) <= 9:
-            self.crafting(f"easy/{path}", parts, result, count, tool=tool, easy=True)
+        # whisk work keeps the whisk as well as the bowl
+        kept = ("whisk",) if time == "whisk" else ()
+        if easy and sum(n for n, _ in parts) + bool(tool) + len(kept) <= 9:
+            self.crafting(f"easy/{path}", parts, result, count, tool=tool, easy=True, kept=kept)
 
-    def crafting(self, path, parts, result, count=1, tool=None, easy=False):
+    def crafting(self, path, parts, result, count=1, tool=None, easy=False, kept=()):
         ingredients = [self.ing(name) for n, name in parts for _ in range(n)]
         if tool:
             ingredients.append(f"#{ID}:knives" if tool == "knife" else f"{ID}:{tool}")
+        ingredients += [f"{ID}:{name}" for name in kept]
         assert len(ingredients) <= 9, path
         recipe = {"type": f"{ID}:shapeless", "easy": easy, "category": "misc", "ingredients": ingredients,
                   "result": {"id": f"{ID}:{result}", "count": count}}

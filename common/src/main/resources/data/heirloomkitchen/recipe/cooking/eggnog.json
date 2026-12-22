@@ -1,6 +1,6 @@
 {
  "type": "heirloomkitchen:cooking",
- "station": "stove",
+ "station": "counter",
  "ingredients": [
   {
    "ingredient": "#heirloomkitchen:ing/milk",
@@ -27,6 +27,6 @@
   "id": "heirloomkitchen:eggnog",
   "count": 1
  },
- "time": "stove",
- "tool": "heirloomkitchen:cooking_pot"
+ "time": "whisk",
+ "tool": "heirloomkitchen:mixing_bowl"
 }

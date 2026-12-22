@@ -24,6 +24,9 @@ Spend: none
 - [x] Headless self test passes locally (w:2)
 - [x] Playthrough fixes: sliced food, recipes needing it, isometric block icons, food-only plates, counter tools including the mortar (w:3)
 - [x] Casey has played it and approved it (w:1)
+- [x] Play-test fixes of 2026-12-22 in code, checked in a hidden client: outlines and collision from the models, no z-fighting, wheel crack overlay, slicing only what recipes take, chopping with the player's own arm, knife and whisk held by the handle, mixing bowl recipes (w:3)
+- [ ] Casey has looked at those fixes in game (w:1)
+- [ ] Cheese wheels with two or three quarters cut look different from one cut (w:1)
 - [x] Sounds: our own events playing Minecraft's sounds, pitched, for hand tools, cutting and working stations (w:2)
 
 ## Branding and listing

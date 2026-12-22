@@ -56,6 +56,10 @@ public final class ChopTour {
                     TodoTour.plan(y);
                 } else if (System.getenv("HEIRLOOMKITCHEN_TOUR").equals("fixes")) {
                     FixTour.plan(y);
+                } else if (System.getenv("HEIRLOOMKITCHEN_TOUR").equals("shapes")) {
+                    ShapeTour.plan(y);
+                } else if (System.getenv("HEIRLOOMKITCHEN_TOUR").equals("cracks")) {
+                    ShapeTour.cracks(y);
                 } else {
                     plan();
                 }
@@ -221,7 +225,7 @@ public final class ChopTour {
     private static void chop(MinecraftServer server, int x) {
         BlockPos pos = new BlockPos(x, y, 2);
         ButcherBlockEntity block = (ButcherBlockEntity) server.overworld().getBlockEntity(pos);
-        block.face(net.minecraft.core.Direction.NORTH, server.getPlayerList().getPlayers().get(0).getId());
+        block.face(net.minecraft.core.Direction.NORTH);
         ButcherBlock.chop(server.overworld(), pos, block);
     }
 

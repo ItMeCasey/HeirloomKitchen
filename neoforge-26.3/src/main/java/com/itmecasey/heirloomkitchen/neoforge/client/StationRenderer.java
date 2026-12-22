@@ -93,26 +93,26 @@ public final class StationRenderer implements BlockEntityRenderer<KitchenBlockEn
         if (state.tool != null) {
             // the tool stands on the counter top; a stroke presses it down
             float dip = state.stroke >= 0 ? (float) Math.sin(state.stroke * Math.PI) * 0.12F : 0.0F;
-            standing(state, pose, collector, state.tool, 0.0F, 0.94F - dip, 0.0F, 0.6F);
+            standing(state, pose, collector, state.tool, 0.0F, 0.94F - dip, 0.0F, 0.6F, state.toolName.equals("whisk"));
         }
         if (whisking) {
             double turn = state.stroke * Math.PI * 4;
             TextureAtlasSprite whisk = icon(new ItemStack(com.itmecasey.heirloomkitchen.neoforge.Content.item("whisk")), null);
-            standing(state, pose, collector, whisk, (float) Math.cos(turn) * 0.1F, 1.08F, (float) Math.sin(turn) * 0.1F, 0.5F);
+            standing(state, pose, collector, whisk, (float) Math.cos(turn) * 0.1F, 1.08F, (float) Math.sin(turn) * 0.1F, 0.5F, true);
         }
         // three shelves of three jars on the front of the rack
         for (int i = 0; i < state.jars.size(); i++) {
             TextureAtlasSprite jar = state.jars.get(i);
             if (jar != null) {
                 // shelf tops are at 11.3, 6.3 and 1.3 pixels; the rack hangs on the back of its block
-                standing(state, pose, collector, jar, (i % 3 - 1) * 0.27F, (11.3F - i / 3 * 5.0F) / 16.0F - 0.02F, -0.25F, 0.28F);
+                standing(state, pose, collector, jar, (i % 3 - 1) * 0.27F, (11.3F - i / 3 * 5.0F) / 16.0F - 0.02F, -0.3125F, 0.26F, false);
             }
         }
         pose.popPose();
     }
 
     private static void standing(State state, PoseStack pose, SubmitNodeCollector collector, TextureAtlasSprite sprite, float x,
-            float bottom, float z, float size) {
+            float bottom, float z, float size, boolean turned) {
         if (sprite == null) {
             return;
         }
@@ -120,17 +120,17 @@ public final class StationRenderer implements BlockEntityRenderer<KitchenBlockEn
         collector.submitCustomGeometry(pose, RenderTypes.entityCutout(sprite.atlasLocation()), (at, buffer) -> {
             float half = size / 2;
             // both sides, so it shows from anywhere
-            quad(buffer, at, x - half, x + half, bottom, bottom + size, z, sprite, light, false);
-            quad(buffer, at, x - half, x + half, bottom, bottom + size, z, sprite, light, true);
+            quad(buffer, at, x - half, x + half, bottom, bottom + size, z, sprite, light, false, turned);
+            quad(buffer, at, x - half, x + half, bottom, bottom + size, z, sprite, light, true, turned);
         });
     }
 
     private static void quad(VertexConsumer buffer, PoseStack.Pose at, float x0, float x1, float y0, float y1, float z,
-            TextureAtlasSprite sprite, int light, boolean back) {
+            TextureAtlasSprite sprite, int light, boolean back, boolean turned) {
         float[][] corners = {{x0, y1, 0, 0}, {x0, y0, 0, 1}, {x1, y0, 1, 1}, {x1, y1, 1, 0}};
         for (int i = 0; i < 4; i++) {
             float[] c = corners[back ? 3 - i : i];
-            buffer.addVertex(at, c[0], c[1], z).setColor(255, 255, 255, 255).setUv(sprite.getU(c[2]), sprite.getV(c[3]))
+            buffer.addVertex(at, c[0], c[1], z).setColor(255, 255, 255, 255).setUv(sprite.getU(turned ? 1 - c[2] : c[2]), sprite.getV(turned ? 1 - c[3] : c[3]))
                     .setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(at, 0.0F, 1.0F, 0.0F);
         }
     }

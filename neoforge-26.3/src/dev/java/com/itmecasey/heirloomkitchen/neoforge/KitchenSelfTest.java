@@ -186,9 +186,9 @@ public final class KitchenSelfTest {
                 && box.getItem(KitchenBlockEntity.LEFTOVER).is(Items.BUCKET));
 
         KitchenBlockEntity counter = place("kitchen_counter");
-        fill(counter, null, stack("flour_sack", 1), stack("butter", 1));
+        fill(counter, null, stack("cream_jug", 1), stack("rennet", 1));
         tick(counter, 201);
-        check.accept("counter makes pie dough", is(out(counter), "pie_dough"));
+        check.accept("counter makes cream cheese by itself", is(out(counter), "cream_cheese"));
     }
 
     /** Sets a bowl, churn or press on a counter. */
@@ -305,8 +305,8 @@ public final class KitchenSelfTest {
 
     private static void grades() {
         KitchenBlockEntity counter = place("kitchen_counter");
-        ItemStack flour = Grade.mark(stack("flour_sack", 1), 5, false);
-        fill(counter, null, flour, stack("butter", 1));
+        ItemStack cream = Grade.mark(stack("cream_jug", 1), 5, false);
+        fill(counter, null, cream, stack("rennet", 1));
         tick(counter, 201);
         check.accept("ingredient grades average into the result", Grade.of(out(counter)) == 3);
     }
@@ -403,7 +403,7 @@ public final class KitchenSelfTest {
         BlockPos at = broken.getBlockPos();
         level.destroyBlock(at, true);
         var dough = level.getEntitiesOfClass(ItemEntity.class, new AABB(at).inflate(3)).stream().map(ItemEntity::getItem)
-                .filter(item -> is(item, "pie_dough")).toList();
+                .filter(item -> is(item, "cream_cheese")).toList();
         check.accept("breaking a station drops every lot as its own stack", dough.size() == 3
                 && dough.stream().filter(item -> Grade.of(item) == 3).count() == 1);
 
@@ -418,7 +418,7 @@ public final class KitchenSelfTest {
     }
 
     private static void dough(KitchenBlockEntity counter, int stars) {
-        fill(counter, null, Grade.mark(stack("flour_sack", 1), stars, false), stack("butter", 1));
+        fill(counter, null, Grade.mark(stack("cream_jug", 1), stars, false), stack("rennet", 1));
         tick(counter, 201);
     }
 

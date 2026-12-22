@@ -15,5 +15,6 @@
   "id": "heirloomkitchen:herbed_goat_cheese",
   "count": 1
  },
- "time": "counter"
+ "time": "whisk",
+ "tool": "heirloomkitchen:mixing_bowl"
 }

@@ -15,7 +15,7 @@ Cooking stations and about 250 dishes and drinks with food bonuses.
 - Blocks: butcher block, stove, oven, grill, kitchen counter, cellar barrel, wood smoker, still, aging rack, ice box, feast table, larder, spice rack.
 - Tool items, used at a block and part of its recipes, not consumed: knife, cooking pot, kettle, mixing bowl, whisk, butter churn, cheese press, fermenting crock, mortar and pestle.
 - Butcher block: place a food (its icon lies on top), right-click with the knife; chop animation and sound; the icon splits into slices.
-- Mixing bowl: right-click with the whisk to stir, with an animation.
+- Mixing bowl: right-click with the whisk to stir, with an animation. It makes doughs, batters, pasta, cheese sauce, butters, dressed salads, smoothies, eggnog and other mixed things (the `mixing bowl` rows of docs/RECIPES.md), and has its own recipe viewer category.
 - Larder block: stores food and slows spoilage.
 - Cheese: about 30 kinds; aged cheeses come as wheels that can be placed and cut.
 - Spices: salt, nutmeg, cloves, paprika and cumin join the ones Fields and Orchards grow, with spice jars. Sources not decided for salt, nutmeg, cloves and cumin; paprika is ground from peppers.
@@ -98,7 +98,7 @@ Detailed 32px textures on normal blocks; vanilla shapes for anything vanilla alr
 
 Sliced food
 - One item, `heirloomkitchen:sliced_food`, for every food of every mod. Its `heirloomkitchen:source` component names the food. It is named "Sliced X", fills, spoils, buffs and keeps its grade as X does, and its icon is X's own icon cut into four strips when drawn (flat icons on the slant, blocks straight across).
-- Any food that is not a drink, a meal or served in a vessel can be sliced, plus what a recipe wants sliced that is not eaten raw (tag `sliceable`: mushrooms, chilies and the like). Cheese wheels keep their own chopping recipes and give cheese pieces. Strokes: `cooking.sliceChops`.
+- A food can be sliced only while some loaded recipe takes it sliced (datapack and script recipes count), and it is not a drink, a meal or served in a vessel; what is not eaten raw is added by tag `sliceable` (mushrooms, chilies and the like). Cheese wheels keep their own chopping recipes and give cheese pieces. Strokes: `cooking.sliceChops`.
 - It is hidden from BEI's item list; each sliced food still has its chopping page there.
 - Recipes that say "sliced" in docs/RECIPES.md take only the sliced form (datapack ingredient `heirloomkitchen:sliced`, field `of`). 47 recipes: sandwiches, burgers, wraps, pizzas, salads, soups and stews, pies and a few more. Mixes made on the butcher block itself (salsa, sausages) still take whole food.
 - In meal data a sliced part is written `heirloomkitchen:sliced/<mod>/<food>`.

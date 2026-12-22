@@ -205,10 +205,10 @@ final class AutomationSelfTest {
 
         pos = place("kitchen_counter");
         counter = (KitchenBlockEntity) level.getBlockEntity(pos);
-        hopper(pos.west(), Direction.EAST, stack("flour_sack", 1), stack("butter", 1));
+        hopper(pos.west(), Direction.EAST, stack("cream_jug", 1), stack("rennet", 1));
         HopperBlockEntity bottom = hopper(pos.below(), Direction.DOWN);
         tick(counter, 300);
-        check.accept("a hopper beside a counter feeds it", count(bottom, "pie_dough") == 1);
+        check.accept("a hopper beside a counter feeds it", count(bottom, "cream_cheese") == 1);
 
         pos = place("cellar_barrel");
         KitchenBlockEntity barrel = (KitchenBlockEntity) level.getBlockEntity(pos);

@@ -39,7 +39,7 @@ public final class Pages {
     public static final int OUTPUT_X = 116;
     public static final int OUTPUT_Y = 7;
     /** Every place a page can come from, in viewer order, with the block that stands for it. */
-    public static final List<String> STATIONS = List.of("chopping", "butcher_block", "counter", "stove", "oven", "grill", "smoker", "still",
+    public static final List<String> STATIONS = List.of("chopping", "butcher_block", "counter", "mixing_bowl", "stove", "oven", "grill", "smoker", "still",
             "rack", "barrel", "ice_box", "feast_table", "assembly");
 
     /** One recipe: what each slot accepts, the tool, the result and how long it takes. */
@@ -152,8 +152,13 @@ public final class Pages {
                 }
                 ItemStack tool = recipe.tool().map(ItemStack::new)
                         .orElse(recipe.station().equals("butcher_block") ? new ItemStack(BuiltInRegistries.ITEM.getValue(category("knife"))) : ItemStack.EMPTY);
+                // bowl work has a category of its own: the bowl is its station and the whisk the tool in hand
+                String station = recipe.time().equals("whisk") ? "mixing_bowl" : recipe.station();
+                if (station.equals("mixing_bowl")) {
+                    tool = new ItemStack(BuiltInRegistries.ITEM.getValue(category("whisk")));
+                }
                 if (inputs.stream().noneMatch(List::isEmpty)) {
-                    pages.add(new Page(id, recipe.station(), inputs, tool, recipe.result().create(), time(recipe)));
+                    pages.add(new Page(id, station, inputs, tool, recipe.result().create(), time(recipe)));
                 }
             } else if (holder.value() instanceof ChoppingRecipe recipe) {
                 List<ItemStack> inputs = stacks(recipe.input(), 1, results, made);
@@ -233,7 +238,7 @@ public final class Pages {
         return List.copyOf(stacks.values());
     }
 
-    /** Every installed food the knife slices, one page each, so any sliced food can be looked up. */
+    /** Every installed food the knife slices, which is every food some recipe takes sliced, one page each. */
     private static List<Page> slicing(MinecraftServer server, Set<Item> results, Set<Item> made) {
         List<Ingredient> own = server.getRecipeManager().getRecipes().stream().map(RecipeHolder::value)
                 .filter(recipe -> recipe instanceof ChoppingRecipe).map(recipe -> ((ChoppingRecipe) recipe).input()).toList();
@@ -241,7 +246,7 @@ public final class Pages {
         List<Page> pages = new ArrayList<>();
         for (Item item : BuiltInRegistries.ITEM) {
             ItemStack whole = new ItemStack(item);
-            if (results.contains(item) && !made.contains(item) || !Sliced.sliceable(whole)
+            if (results.contains(item) && !made.contains(item) || !Sliced.sliceable(whole) || !Sliced.used(server, whole)
                     || own.stream().anyMatch(ingredient -> ingredient.test(whole))) {
                 continue;
             }

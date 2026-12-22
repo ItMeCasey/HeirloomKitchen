@@ -453,7 +453,8 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
 
     private void busy(ServerLevel server, boolean busy) {
         BlockState state = getBlockState();
-        int stage = busy ? 1 : 0;
+        // a bowl, churn or press standing on the counter is where the work shows; the counter's own clutter would poke through it
+        int stage = busy && !(server.getBlockState(worldPosition.above()).getBlock() instanceof CounterToolBlock) ? 1 : 0;
         if (state.hasProperty(StationBlock.STAGE) && state.getValue(StationBlock.STAGE) != stage) {
             server.setBlock(worldPosition, state.setValue(StationBlock.STAGE, stage), 2);
             BlockState above = server.getBlockState(worldPosition.above());

@@ -1,6 +1,6 @@
 {
  "type": "heirloomkitchen:shapeless",
- "easy": false,
+ "easy": true,
  "category": "misc",
  "ingredients": [
   {
@@ -8,7 +8,9 @@
    "of": "#heirloomkitchen:ing/cucumber"
   },
   "#heirloomkitchen:ing/yogurt",
-  "#heirloomkitchen:ing/mint"
+  "#heirloomkitchen:ing/mint",
+  "heirloomkitchen:mixing_bowl",
+  "heirloomkitchen:whisk"
  ],
  "result": {
   "id": "heirloomkitchen:cucumber_salad",
