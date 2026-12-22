@@ -114,7 +114,7 @@ public final class ChopTour {
         then(40, () -> server(server -> chop(server, 8)));
         then(3, () -> shot("knife_down"));
         // as the player chopping sees it
-        then(10, () -> commands("tp @p 8.5 " + y + " 0.7 0 38"));
+        then(10, () -> commands("tp @p 8.5 " + y + " 0.85 0 48"));
         then(30, () -> server(server -> chop(server, 8)));
         then(3, () -> shot("player_view"));
         then(20, () -> {
