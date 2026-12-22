@@ -1,0 +1,336 @@
+# Recipes and buffs (draft for review, nothing built from this yet)
+
+- Plates, bowls, cups, glasses and bottles come back after eating or drinking.
+- One meal buff and one drink buff at a time; a new one replaces the old.
+- Length follows effort: 1-2 ingredients 3 min, 3-4 ingredients 5 min, 5 or more 10 min.
+- "Other mods" lists which Heirloom mod grows an ingredient. With Kitchen alone, the trader sells it.
+
+
+## Cheese and dairy
+
+| Dish | Made at | Ingredients | Other mods | Buff |
+|---|---|---|---|---|
+| curds | counter | milk, rennet | - | Absorption (3 min) |
+| butter | counter (churn) | milk | - | Absorption (3 min) |
+| cream jug | counter (churn) | milk | - | Absorption (3 min) |
+| yogurt | stove (pot) | milk | - | Absorption (3 min) |
+| cream cheese | counter | cream jug, rennet | - | Absorption (3 min) |
+| cottage cheese | counter | curds, salt | - | Absorption (3 min) |
+| ricotta | stove (pot) | milk, lemon juice | Orchards | Absorption (3 min) |
+| mascarpone | stove (pot) | cream jug, lemon juice | Orchards | Absorption (3 min) |
+| string cheese | counter (press) | curds, salt | - | Absorption (3 min) |
+| halloumi | counter (press) | goat milk bottle, sheep milk bottle, rennet | Pastures | Absorption (5 min) |
+| feta | cellar barrel | sheep milk bottle, rennet, salt | Pastures | Absorption (5 min) |
+| buffalo mozzarella | counter | buffalo milk bottle, rennet, salt | Pastures | Absorption (5 min) |
+| goat cheese | counter (press) | goat milk bottle, rennet | Pastures | Absorption (3 min) |
+| herbed goat cheese | counter | goat cheese, dried herbs | Fields | Absorption (3 min) |
+| cheddar | press, then rack | curds, salt | - | Absorption II (3 min) |
+| gouda | press, then rack | curds, salt, cheese wax | - | Absorption II (5 min) |
+| edam | press, then rack | curds, cheese wax | - | Absorption II (3 min) |
+| swiss | press, then rack | curds, rennet | - | Absorption II (3 min) |
+| gruyere | press, then rack | curds, salt, rennet | - | Absorption II (5 min) |
+| parmesan | press, then rack | curds, 2 salt | - | Absorption II (5 min) |
+| provolone | press, then rack | curds, cheesecloth | - | Absorption II (3 min) |
+| havarti | press, then rack | curds, cream jug | - | Absorption II (3 min) |
+| monterey jack | press, then rack | curds, cream cheese | - | Absorption II (3 min) |
+| colby | press, then rack | curds, carrot | - | Absorption II (3 min) |
+| pepper jack | press, then rack | curds, chili | Fields | Absorption II, Fire Resistance (3 min) |
+| muenster | press, then rack | curds, paprika | - | Absorption II (3 min) |
+| smoked gouda | smoker | gouda | - | Absorption II (3 min) |
+| brie | rack | curds, cream jug | - | Absorption II (3 min) |
+| camembert | rack | curds, salt, cream jug | - | Absorption II (5 min) |
+| blue cheese | rack | curds, salt | - | Absorption II, Luck (3 min) |
+| stilton | rack | curds, cream jug, salt | - | Absorption II, Luck (5 min) |
+| manchego | press, then rack | sheep milk bottle, rennet, salt | Pastures | Absorption II (5 min) |
+| pecorino | press, then rack | sheep milk bottle, rennet, 2 salt | Pastures | Absorption II (5 min) |
+| sheep cheese | press, then rack | sheep milk bottle, rennet | Pastures | Absorption II (3 min) |
+| vanilla ice cream | ice box | milk, sugar, cured vanilla | Fields | Speed (5 min) |
+| strawberry ice cream | ice box | milk, sugar, strawberry | Fields | Speed (5 min) |
+| chocolate ice cream | ice box | milk, sugar, cocoa | - | Speed (5 min) |
+| mango sorbet | ice box | mango, sugar | Orchards | Fire Resistance (3 min) |
+| honey fruit yogurt | crafting table | yogurt, honey, any fruit | - | Regeneration (5 min) |
+
+## Doughs and pantry
+
+| Dish | Made at | Ingredients | Other mods | Buff |
+|---|---|---|---|---|
+| flour sack | mortar | 3 wheat | - | ingredient, no buff |
+| bread dough | counter | flour sack, water, salt | - | ingredient, no buff |
+| pie dough | counter | flour sack, butter | - | ingredient, no buff |
+| cake batter | counter | flour sack, egg, sugar | - | ingredient, no buff |
+| pasta sheets | counter | flour sack, egg | - | ingredient, no buff |
+| dried noodles | rack | pasta sheets | - | slower hunger (3 min) |
+| tofu | counter (press) | soybean, salt | Fields | Resistance (3 min) |
+| salt | mortar | salt block | Pastures | ingredient, no buff |
+
+## Bread and bakes
+
+| Dish | Made at | Ingredients | Other mods | Buff |
+|---|---|---|---|---|
+| sourdough | oven | 2 bread dough | - | slower hunger II (3 min) |
+| rye bread | oven | rye flour, water, salt | Fields | slower hunger (5 min) |
+| oat bread | oven | bread dough, rolled oats | Fields | slower hunger (3 min) |
+| cornbread | oven | cornmeal, egg, milk | Fields | slower hunger (5 min) |
+| corn flatbread | oven | cornmeal, water | Fields | slower hunger (3 min) |
+| tortillas | stove (pan) | cornmeal, water, salt | Fields | slower hunger (5 min) |
+| naan | oven | bread dough, yogurt | - | slower hunger (3 min) |
+| herb focaccia | oven | bread dough, rosemary, olive oil | Fields, Orchards | slower hunger, Resistance (5 min) |
+| garlic bread | oven | bread dough, garlic, butter | Fields | slower hunger, Resistance (5 min) |
+| cinnamon bread | oven | bread dough, ground cinnamon, sugar | Orchards | slower hunger, Speed (5 min) |
+| banana bread | oven | cake batter, banana bunch | Orchards | slower hunger, Speed (3 min) |
+| bagel | oven | bread dough, water | - | slower hunger (3 min) |
+| pretzel | oven | bread dough, salt | - | slower hunger (3 min) |
+| croissant | oven | pie dough, 2 butter | - | slower hunger II (5 min) |
+| scone | oven | flour sack, butter, milk | - | slower hunger (5 min) |
+| hardtack | oven | flour sack, water | - | slower hunger (3 min) |
+| cinnamon roll | oven | bread dough, ground cinnamon, butter, sugar | Orchards | slower hunger, Speed (5 min) |
+| sticky bun | oven | bread dough, maple syrup, shelled pecan | Orchards | slower hunger II, Speed (5 min) |
+| doughnut | stove (pan) | bread dough, sugar | - | Speed (3 min) |
+| churros | stove (pan) | pie dough, sugar, ground cinnamon | Orchards | Speed (5 min) |
+| blueberry muffin | oven | cake batter, blueberry | Fields | Speed, Night Vision (3 min) |
+| pancakes | stove (pan) | cake batter, milk, maple syrup | Orchards | slower hunger, Speed (5 min) |
+| waffle | stove (pan) | cake batter, butter | - | slower hunger (3 min) |
+| crepe | stove (pan) | flour sack, egg, milk | - | slower hunger (5 min) |
+| french toast | stove (pan) | bread, egg, milk, ground cinnamon | Orchards | slower hunger II (5 min) |
+| cheese bread roll | oven | bread dough, cheddar | - | slower hunger, Absorption (3 min) |
+| cheese straws | oven | pie dough, parmesan | - | slower hunger, Absorption (3 min) |
+| cheese danish | oven | pie dough, cream cheese, sugar | - | Absorption, Speed (5 min) |
+| raspberry danish | oven | pie dough, cream cheese, raspberry | Fields | Absorption, Speed (5 min) |
+
+## Pies, cakes and sweets
+
+| Dish | Made at | Ingredients | Other mods | Buff |
+|---|---|---|---|---|
+| apple pie | oven | pie dough, 2 apple, sugar | - | Speed, Regeneration (5 min) |
+| cherry pie | oven | pie dough, 2 sour cherry, sugar | Orchards | Speed, Regeneration (5 min) |
+| blueberry pie | oven | pie dough, 2 blueberry, sugar | Fields | Speed, Night Vision (5 min) |
+| pecan pie | oven | pie dough, shelled pecan, maple syrup, egg | Orchards | Speed II (5 min) |
+| lemon meringue pie | oven | pie dough, lemon, egg, sugar | Orchards | Speed, Resistance (5 min) |
+| peach tart | oven | pie dough, peach, sugar | Orchards | Speed (5 min) |
+| strawberry tart | oven | pie dough, strawberry, cream jug | Fields | Speed (5 min) |
+| raspberry tart | oven | pie dough, raspberry, cream jug | Fields | Speed (5 min) |
+| lime tart | oven | pie dough, lime, egg, sugar | Orchards | Speed (5 min) |
+| fig galette | oven | pie dough, fig, honey | Orchards | Speed, Regeneration (5 min) |
+| apple crumble | oven | apple, rolled oats, butter, sugar | Fields | Speed, slower hunger (5 min) |
+| pumpkin hand pie | oven | pie dough, pumpkin, sugar, ground nutmeg | - | Speed, no freezing (5 min) |
+| carrot cake | oven | cake batter, carrot, cream cheese, shelled walnut | Orchards | Speed, Night Vision (5 min) |
+| chocolate cake | oven | cake batter, cocoa, butter | - | Speed II (5 min) |
+| cheesecake | oven | pie dough, cream cheese, egg, sugar | - | Absorption II, Speed (5 min) |
+| honey cake | oven | cake batter, honey | - | Speed, Regeneration (3 min) |
+| olive oil cake | oven | flour sack, olive oil, egg, sugar | Orchards | Speed (5 min) |
+| plum cake | oven | cake batter, plum | Orchards | Speed (3 min) |
+| fruit cake | oven | cake batter, raisins, dried apricot, candied nuts | Fields, Orchards | Speed II, slower hunger (5 min) |
+| hazelnut torte | oven | shelled hazelnut, egg, sugar, cocoa, butter | Orchards | Speed II, Regeneration (10 min) |
+| chocolate eclair | oven | pie dough, cream jug, chocolate bar | - | Speed II (5 min) |
+| cream puff | oven | pie dough, cream jug, sugar | - | Speed (5 min) |
+| pistachio baklava | oven | pie dough, shelled pistachio, honey, butter | Orchards | Speed II (5 min) |
+| bread pudding | oven | bread, milk, egg, sugar | - | slower hunger, Regeneration (5 min) |
+| walnut brownie | oven | flour sack, cocoa, shelled walnut, butter, sugar | Orchards | Speed II (10 min) |
+| oatmeal cookie | oven | rolled oats, butter, sugar, raisins | Fields | Speed, slower hunger (5 min) |
+| gingerbread cookie | oven | flour sack, dried ginger, honey | Fields | Speed, no freezing (5 min) |
+| shortbread | oven | flour sack, butter, sugar | - | Speed (5 min) |
+| almond biscotti | oven | flour sack, shelled almond, egg, sugar | Orchards | Speed (5 min) |
+| date square | oven | date, rolled oats, butter | Fields, Orchards | Speed, slower hunger (5 min) |
+| macaron | oven | shelled almond, egg, sugar | Orchards | Speed (5 min) |
+| coconut macaroons | oven | coconut, egg, sugar | Orchards | Speed (5 min) |
+| strudel | oven | pie dough, apple, raisins, ground cinnamon | Fields, Orchards | Speed, slower hunger (5 min) |
+| chocolate bar | stove (pot) | 2 cocoa, sugar | - | Speed (5 min) |
+| chocolate truffles | counter | chocolate bar, cream jug | - | Speed II (3 min) |
+| caramels | stove (pot) | sugar, butter, cream jug | - | Speed (5 min) |
+| peanut brittle | stove (pot) | sugar, butter, shelled pecan | Orchards | Speed (5 min) |
+| candied nuts | stove (pot) | any nut, honey | - | Speed, slower hunger (3 min) |
+| nougat | stove (pot) | honey, egg, shelled almond | Orchards | Speed (5 min) |
+| marzipan | mortar | shelled almond, sugar | Orchards | Speed (3 min) |
+| lollipop | stove (pot) | sugar, any fruit juice | - | Speed (3 min) |
+| honey drops | stove (pot) | honey, sugar | - | Regeneration (3 min) |
+| fruit leather | rack | any fruit, honey | - | Speed (3 min) |
+| dried fruit pouch | crafting table | dried apple, dried apricot, empty pouch | Fields, Orchards | Speed, slower hunger (5 min) |
+| trail mix | crafting table | any nut, raisins, chocolate bar | Fields | Speed, slower hunger (5 min) |
+
+## Preserves and sauces
+
+| Dish | Made at | Ingredients | Other mods | Buff |
+|---|---|---|---|---|
+| strawberry jam | stove (pot) | strawberry, sugar, empty jam jar | Fields | Speed (5 min) |
+| blueberry jam | stove (pot) | blueberry, sugar, empty jam jar | Fields | Night Vision (5 min) |
+| apricot jam | stove (pot) | apricot, sugar, empty jam jar | Orchards | Speed (5 min) |
+| orange marmalade | stove (pot) | orange, sugar, empty jam jar | Orchards | Speed (5 min) |
+| apple butter | stove (pot) | 2 apple, ground cinnamon, empty jam jar | Orchards | Speed (5 min) |
+| maple butter | counter | butter, maple syrup | Orchards | slower hunger (3 min) |
+| pickled cucumbers | cellar barrel | cucumber, salt | Fields | Resistance (3 min) |
+| pickled onions | cellar barrel | onion, salt | Fields | Resistance (3 min) |
+| pickled beets | cellar barrel | beetroot, salt | - | Resistance (3 min) |
+| sauerkraut | crock | cabbage, salt | Fields | Resistance II (3 min) |
+| kimchi | crock | cabbage, chili, garlic, salt | Fields | Resistance II, no freezing (5 min) |
+| tomato sauce | stove (pot) | tomato, garlic, basil | Fields | ingredient, no buff |
+| chili sauce | stove (pot) | chili, garlic, salt | Fields | ingredient, no buff |
+| cheese sauce | stove (pot) | cheddar, milk, butter | - | ingredient, no buff |
+| pesto | mortar | basil, garlic, olive oil, parmesan | Fields, Orchards | ingredient, no buff |
+| salsa | butcher block | tomato, onion, chili, lime | Fields, Orchards | ingredient, no buff |
+| hummus | mortar | beans, garlic, olive oil, lemon | Fields, Orchards | Resistance (5 min) |
+| mustard | mortar | any seed, salt | - | ingredient, no buff |
+| mayonnaise | mixing bowl | egg, olive oil, lemon juice | Orchards | ingredient, no buff |
+
+## Cured and preserved
+
+| Dish | Made at | Ingredients | Other mods | Buff |
+|---|---|---|---|---|
+| salami | rack | porkchop, salt, black pepper | Fields | Strength (5 min) |
+| prosciutto | rack | porkchop, 2 salt | - | Strength II (5 min) |
+| pork sausages | butcher block | porkchop, dried herbs, salt | Fields | Strength (5 min) |
+| smoked bacon | smoker | porkchop, salt | - | Strength (3 min) |
+| salted pork | cellar barrel | porkchop, salt | - | Strength (3 min) |
+| black pudding | stove (pan) | porkchop, rolled oats, onion | Fields | Strength II (5 min) |
+| beef jerky | smoker | beef, salt | - | Strength (3 min) |
+| venison jerky | smoker | raw venison, salt | Pastures | Strength, Speed (3 min) |
+| smoked fish | smoker | any fish, salt | - | Water Breathing (3 min) |
+| pemmican | rack | beef jerky, tallow, sweet berries | Pastures | Strength, slower hunger (5 min) |
+| travel ration | crafting table | hardtack, beef jerky, dried fruit pouch | - | slower hunger II, Speed (5 min) |
+
+## Breakfast and light plates
+
+| Dish | Made at | Ingredients | Other mods | Buff |
+|---|---|---|---|---|
+| fried eggs | stove (pan) | egg, butter | - | slower hunger (3 min) |
+| omelette | stove (pan) | 2 egg, butter | - | slower hunger, Absorption (5 min) |
+| cheese omelette | stove (pan) | 2 egg, cheddar | - | slower hunger, Absorption II (5 min) |
+| shakshuka | stove (pan) | egg, tomato, onion, paprika | Fields | Resistance, Fire Resistance (5 min) |
+| quiche | oven | pie dough, egg, cream jug, spinach | Fields | Resistance, Absorption (5 min) |
+| cheese and crackers | crafting table | cheddar, hardtack | - | Absorption (3 min) |
+| cheese board | crafting table | brie, gouda, grape, shelled walnut | Fields, Orchards | Absorption II, Luck (5 min) |
+| fried cheese sticks | stove (pan) | string cheese, flour sack, egg | - | Absorption (5 min) |
+| cheese fondue | stove (pot) | gruyere, swiss, white wine, bread | - | Absorption II, no freezing (5 min) |
+| buttered snails | stove (pan) | snail, butter, garlic | Fields, Pastures | Resistance, Luck (5 min) |
+
+## Sandwiches and handheld
+
+| Dish | Made at | Ingredients | Other mods | Buff |
+|---|---|---|---|---|
+| ham sandwich | crafting table | bread, cooked porkchop, lettuce | Fields | Strength, slower hunger (5 min) |
+| chicken sandwich | crafting table | bread, cooked chicken, lettuce | Fields | Strength, slower hunger (5 min) |
+| fish sandwich | crafting table | bread, cooked any fish, mayonnaise | - | Water Breathing, slower hunger (5 min) |
+| grilled cheese | stove (pan) | bread, cheddar, butter | - | Absorption, slower hunger (5 min) |
+| beef burger | grill | bread, beef, lettuce, tomato | Fields | Strength II (5 min) |
+| cheeseburger | grill | bread, beef, cheddar | - | Strength II, Absorption (5 min) |
+| mushroom burger | grill | bread, mushroom, lettuce | Fields | Resistance, slower hunger (5 min) |
+| pulled pork bun | smoker | bread, porkchop, apple cider | Orchards | Strength II (5 min) |
+| vegetable wrap | crafting table | tortillas, lettuce, cucumber, hummus | Fields | Resistance II (5 min) |
+| taco | crafting table | tortillas, cooked beef, salsa | - | Strength, Fire Resistance (5 min) |
+| burrito | crafting table | tortillas, rice, beans, cooked beef | Fields | Strength, slower hunger II (5 min) |
+| cheese quesadilla | stove (pan) | tortillas, monterey jack | - | Absorption, slower hunger (3 min) |
+| loaded nachos | oven | tortillas, colby, salsa, beans | Fields | Absorption II, Fire Resistance (5 min) |
+| kebab | grill | mutton, onion, pepper | Fields | Strength, Resistance (5 min) |
+| margherita pizza | oven | bread dough, tomato sauce, buffalo mozzarella, basil | Fields | Absorption II, Resistance (5 min) |
+| mushroom pizza | oven | bread dough, tomato sauce, mushroom, provolone | - | Absorption, Resistance (5 min) |
+| cheese pizza slice | crafting table | margherita pizza | - | Absorption (3 min) |
+| calzone | oven | bread dough, tomato sauce, ricotta, salami | - | Strength, Absorption (5 min) |
+
+## Soups and stews
+
+| Dish | Made at | Ingredients | Other mods | Buff |
+|---|---|---|---|---|
+| mushroom soup | stove (pot) | 2 mushroom, cream jug | - | Resistance, Night Vision (5 min) |
+| tomato soup | stove (pot) | 2 tomato, basil | Fields | Resistance, no freezing (5 min) |
+| onion soup | stove (pot) | 2 onion, butter | Fields | Resistance, no freezing (5 min) |
+| french onion soup | oven | onion soup, bread, gruyere | - | Resistance, no freezing (5 min) |
+| leek potato soup | stove (pot) | leek, potato, milk | Fields | Resistance II, no freezing (5 min) |
+| corn chowder | stove (pot) | corn, potato, cream jug | Fields | slower hunger II, no freezing (5 min) |
+| bone broth | stove (pot) | marrow bones, onion, celery | Fields, Pastures | Regeneration, no freezing (5 min) |
+| chicken noodle soup | stove (pot) | chicken, dried noodles, carrot, celery | Fields | Regeneration, no freezing (5 min) |
+| beef stew | stove (pot) | beef, potato, carrot, onion | Fields | Strength II, no freezing (5 min) |
+| lamb stew | stove (pot) | mutton, potato, turnip, rosemary | Fields | Strength II, no freezing (5 min) |
+| venison stew | stove (pot) | raw venison, mushroom, sweet berries | Pastures | Strength II, Speed (5 min) |
+| seafood gumbo | stove (pot) | raw crayfish, cod, celery, white rice | Fields, Pastures | Water Breathing II, no freezing (5 min) |
+| bean chili | stove (pot) | beans, tomato, chili, cumin jar | Fields | Resistance, Fire Resistance (5 min) |
+| ramen | stove (pot) | bone broth, dried noodles, egg, porkchop | - | Strength, slower hunger II (5 min) |
+
+## Salads
+
+| Dish | Made at | Ingredients | Other mods | Buff |
+|---|---|---|---|---|
+| garden salad | crafting table | lettuce, cucumber, radish | Fields | Resistance (5 min) |
+| caesar salad | crafting table | lettuce, parmesan, cooked chicken, bread | Fields | Resistance, Strength (5 min) |
+| greek salad | crafting table | cucumber, tomato, olive, feta | Fields, Orchards | Resistance II (5 min) |
+| cucumber salad | crafting table | cucumber, yogurt, mint | Fields | Resistance, Fire Resistance (5 min) |
+| coleslaw | crafting table | cabbage, carrot, mayonnaise | Fields | Resistance (5 min) |
+| spinach pear salad | crafting table | spinach, pear, shelled walnut, blue cheese | Fields, Orchards | Resistance II, Luck (5 min) |
+| quinoa salad | crafting table | quinoa, cucumber, lemon juice | Fields, Orchards | Resistance, Speed (5 min) |
+| fruit salad | crafting table | 3 any fruit | - | Speed II, Regeneration (5 min) |
+
+## Pasta, rice and grains
+
+| Dish | Made at | Ingredients | Other mods | Buff |
+|---|---|---|---|---|
+| tomato spaghetti | stove (pot) | pasta sheets, tomato sauce | - | slower hunger II, Resistance (3 min) |
+| pesto pasta | stove (pot) | pasta sheets, pesto | - | slower hunger II, Resistance (3 min) |
+| fettuccine | stove (pot) | pasta sheets, cream jug, parmesan | - | slower hunger II, Absorption (5 min) |
+| lasagna | oven | pasta sheets, tomato sauce, ricotta, beef | - | Strength, slower hunger II (5 min) |
+| macaroni and cheese | stove (pot) | dried noodles, cheese sauce | - | slower hunger II, Absorption (3 min) |
+| macaroni gratin | oven | macaroni and cheese, gruyere, bread | - | slower hunger II, Absorption II (5 min) |
+| soba noodles | stove (pot) | buckwheat flour, water, leek | Fields | slower hunger II, Speed (5 min) |
+| dumplings | stove (pot) | flour sack, porkchop, cabbage | Fields | Strength, slower hunger (5 min) |
+| egg fried rice | stove (pan) | white rice, egg, peas | Fields | slower hunger II (5 min) |
+| mushroom risotto | stove (pot) | white rice, shiitake, parmesan, white wine | Fields | slower hunger II, Night Vision (5 min) |
+| rice and beans | stove (pot) | white rice, beans | Fields | slower hunger II, Resistance (3 min) |
+| sushi rolls | counter | white rice, salmon, kelp | Fields | Water Breathing II, Speed (5 min) |
+| paella | stove (pan) | white rice, raw crayfish, chicken, saffron | Fields, Pastures | Water Breathing, Strength (5 min) |
+| curry rice | stove (pot) | white rice, chicken, turmeric powder, paprika | Fields | Strength, Fire Resistance (5 min) |
+| stuffed peppers | oven | pepper, white rice, beef, tomato sauce | Fields | Strength, Resistance (5 min) |
+
+## Roasts and mains
+
+| Dish | Made at | Ingredients | Other mods | Buff |
+|---|---|---|---|---|
+| mashed potatoes | stove (pot) | 2 potato, butter, milk | - | slower hunger II (5 min) |
+| roast vegetables | oven | carrot, turnip, onion, olive oil | Fields, Orchards | Resistance II (5 min) |
+| cheesy baked potato | oven | potato, cheddar, butter | - | slower hunger, Absorption (5 min) |
+| roast chicken | oven | chicken, dried herbs, butter | Fields | Strength II (5 min) |
+| roast turkey | oven | raw turkey, bread, sage, butter | Fields, Pastures | Strength II, slower hunger II (5 min) |
+| glazed ham | oven | porkchop, honey, cloves | - | Strength II, slower hunger (5 min) |
+| roast duck | oven | raw duck, orange, honey | Orchards, Pastures | Strength II, Speed (5 min) |
+| roast lamb rack | oven | mutton, rosemary, garlic | Fields | Strength II, Resistance (5 min) |
+| venison roast | oven | raw venison, thyme, red wine | Fields, Pastures | Strength II, Speed (5 min) |
+| stuffed goose | oven | raw goose, apple, bread, sage | Fields, Pastures | Strength II, Resistance, slower hunger (5 min) |
+| barbecue ribs | grill | 2 porkchop, maple syrup, chili | Fields, Orchards | Strength II, Fire Resistance (5 min) |
+| grilled trout | grill | raw trout, butter, lemon | Orchards, Pastures | Water Breathing II, Speed (5 min) |
+| fried catfish | stove (pan) | raw catfish, cornmeal | Fields, Pastures | Water Breathing II, slower hunger (3 min) |
+| crayfish boil | stove (pot) | raw crayfish, corn, potato, paprika | Fields, Pastures | Water Breathing II, Fire Resistance (5 min) |
+| meat pot pie | oven | pie dough, beef, carrot, peas | Fields | Strength II, no freezing (5 min) |
+| harvest feast | feast table | roast turkey, mashed potatoes, roast vegetables, apple pie | - | Strength II, Resistance II, slower hunger II, Regeneration (5 min) |
+
+## Drinks
+
+| Dish | Made at | Ingredients | Other mods | Buff |
+|---|---|---|---|---|
+| apple juice glass | crafting table | 2 apple, empty glass | - | Speed (5 min) |
+| orange juice glass | crafting table | 2 orange, empty glass | Orchards | Speed, Resistance (5 min) |
+| grape juice glass | crafting table | 2 grape, empty glass | Fields | Speed (5 min) |
+| pink lemonade | crafting table | lemon, raspberry, sugar, empty glass | Fields, Orchards | Speed II (5 min) |
+| berry smoothie | crafting table | strawberry, blueberry, yogurt, empty glass | Fields | Regeneration (5 min) |
+| mango smoothie | crafting table | mango, banana bunch, yogurt, empty glass | Orchards | Regeneration, Fire Resistance (5 min) |
+| milkshake | crafting table | vanilla ice cream, milk, empty glass | - | Absorption (5 min) |
+| eggnog | stove (pot) | milk, egg, sugar, ground nutmeg, empty mug | - | Absorption, no freezing (10 min) |
+| hot chocolate | stove (pot) | milk, cocoa, sugar, empty mug | - | Absorption, no freezing (5 min) |
+| mulled cider | stove (pot) | apple cider, ground cinnamon, cloves, empty mug | Orchards | Strength, no freezing (5 min) |
+| black tea | stove (kettle) | dried tea, water, empty teacup | Fields | Haste (5 min) |
+| green tea | stove (kettle) | tea, water, empty teacup | Fields | Haste, Regeneration (5 min) |
+| mint tea | stove (kettle) | mint, water, empty teacup | Fields | Regeneration (5 min) |
+| ginger tea | stove (kettle) | dried ginger, water, empty teacup | Fields | Regeneration, no freezing (5 min) |
+| chamomile tea | stove (kettle) | dried herbs, water, empty teacup | Fields | Regeneration, Slow Falling (5 min) |
+| chai | stove (kettle) | dried tea, milk, ground cinnamon, cloves, empty teacup | Fields, Orchards | Haste, no freezing (10 min) |
+| coffee | stove (kettle) | roasted coffee beans, water, empty mug | Orchards | Haste II (5 min) |
+| latte | stove (kettle) | coffee, milk, empty mug | - | Haste, Absorption (5 min) |
+| iced coffee | ice box | coffee, milk, empty glass | - | Haste II, Fire Resistance (5 min) |
+| pale ale | cellar barrel | barley, hops, water, empty mug | Fields | Strength (5 min) |
+| stout | cellar barrel | barley, hops, roasted coffee beans, empty mug | Fields, Orchards | Strength, Resistance (5 min) |
+| wheat beer | cellar barrel | wheat, hops, water, empty mug | Fields | Strength, slower hunger (5 min) |
+| mead | cellar barrel | 2 honey, water, empty wine bottle | - | Strength, Regeneration (5 min) |
+| pear cider | cellar barrel | 2 pear, empty wine bottle | Orchards | Strength, Speed (5 min) |
+| red wine | cellar barrel | 3 grape, empty wine bottle | Fields | Strength, Regeneration (5 min) |
+| white wine | cellar barrel | 2 grape, sugar, empty wine bottle | Fields | Strength, Luck (5 min) |
+| plum wine | cellar barrel | 2 plum, sugar, empty wine bottle | Orchards | Strength, Slow Falling (5 min) |
+| rice wine | cellar barrel | rice, water, empty wine bottle | Fields | Strength, Jump Boost (5 min) |
+| fruit brandy | still | plum wine, any fruit, empty brandy bottle | - | Strength II (5 min) |
+| whiskey | still, then barrel | wheat beer, corn, empty brandy bottle | Fields | Strength II, no freezing (5 min) |
+| rum | still, then barrel | 2 sugar, water, empty brandy bottle | - | Strength II, Jump Boost (5 min) |
+| herbal liqueur | still | fruit brandy, dried herbs, honey, empty flask | Fields | Strength, Regeneration (5 min) |
