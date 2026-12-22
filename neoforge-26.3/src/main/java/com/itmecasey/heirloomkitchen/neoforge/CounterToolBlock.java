@@ -14,6 +14,8 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -24,7 +26,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * its tool; clicking the tool is clicking the counter. The counter's top is a pixel under the block, so the model and the
  * shape reach a pixel down.
  */
-public final class CounterToolBlock extends StationBlock {
+public final class CounterToolBlock extends StationBlock implements EntityBlock {
     private static final int WORK_TICKS = 8;
 
     private final VoxelShape shape;
@@ -37,6 +39,12 @@ public final class CounterToolBlock extends StationBlock {
             case "mortar_and_pestle" -> Block.box(4, -1, 4, 12, 7, 12);
             default -> Block.box(2, -1, 3, 14, 15, 13);
         };
+    }
+
+    /** A way in from above and beside for hoppers and pipes, which the tool would otherwise block. */
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new KitchenPortBlockEntity(pos, state);
     }
 
     /** Shows the stroke for a moment. */

@@ -106,6 +106,11 @@ final class AutomationSelfTest {
         hopper(pos.west(), Direction.EAST, stack("minecraft:coal", 1));
         HopperBlockEntity bottom = hopper(pos.below(), Direction.DOWN);
         tick(oven, 1600);
+        for (int i = 0; i < 10; i++) {
+            System.out.println("DEBUG slot " + i + " " + oven.getItem(i) + " top " + (i < 5 ? top.getItem(i) : "") + " bottom "
+                    + (i < 5 ? bottom.getItem(i) : ""));
+        }
+        System.out.println("DEBUG recipe " + oven.recipeId() + " queue " + oven.queued());
         check.accept("hoppers feed an oven from the top and side and empty it from below: " + count(bottom, "apple_pie") + " pies",
                 count(bottom, "apple_pie") == 2 && top.isEmpty() && oven.queued().isEmpty());
 
