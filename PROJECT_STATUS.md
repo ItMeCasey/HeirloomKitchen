@@ -32,7 +32,7 @@ Spend: none
 - [x] Wiki live (w:1)
 
 ## Testing and release
-- [x] Shared CI installed and green (w:1)
+- [~] Shared CI installed; its first full build is refused by the Maven mirror (401, this repository's IMC_MAVEN secrets) (w:1)
 - [~] Recipe viewer (BEI, JEI, REI) and SMWTI integrations; no EMI build for 26.3 (w:3)
 - [~] ModJS global written, untried with ModJS; datapack JSON for KubeJS (no 26.3 build) (w:3)
 - [ ] First beta on CurseForge (w:1)
