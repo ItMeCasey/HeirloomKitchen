@@ -10,7 +10,7 @@ sections:
       - **About 250 dishes and drinks** with food buffs, about 80 of them from vanilla ingredients alone.
       - **Your own plates, bowls and cups,** built in the crafting grid from any mod's food, with a matching name, icon and buff.
       - **Cheese wheels** that age on a rack and can be placed and cut.
-      - **Harvest feast:** set it on the feast table and share it.
+      - **Harvest feast:** a roast turkey dinner to set on the feast table and share; the turkey comes from Heirloom Pastures.
   - header: features
     title: Features
     text: |
@@ -30,7 +30,7 @@ sections:
 
       - **BEI, JEI and REI:** recipe pages for every station.
       - **Heirloom Orchards, Fields and Pastures:** their harvest goes into the recipes.
-      - **Other farming mods:** their items work through tags.
+      - **Other farming mods:** crops, fruit, nuts and mushrooms in the common tags work in the recipes.
 
       Recipes are datapack files.
 faq:
