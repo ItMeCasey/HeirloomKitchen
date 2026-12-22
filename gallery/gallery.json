@@ -1,0 +1,102 @@
+{
+  "curseforgeProject": null,
+  "mediaPage": null,
+  "images": [
+    {
+      "file": "kitchen.png",
+      "title": "A working kitchen",
+      "description": "Stations for cooking, baking, smoking, distilling and aging, and tools that stand on the counter.",
+      "uploaded": null
+    },
+    {
+      "file": "counter.png",
+      "title": "On the counter",
+      "description": "Tools stand on the kitchen counter, beside the spice rack and the stove.",
+      "uploaded": null
+    },
+    {
+      "file": "butcher_block.png",
+      "title": "Butcher block",
+      "description": "Food lies on the block and splits into slices as you chop.",
+      "uploaded": null
+    },
+    {
+      "file": "stove_screen.png",
+      "title": "Stove",
+      "description": "Slots for the pot, ingredients, fuel and the finished dish.",
+      "uploaded": null
+    },
+    {
+      "file": "cooking.png",
+      "title": "Cooking stations",
+      "description": "The stove, oven, grill, butcher block, kitchen counter and still.",
+      "uploaded": null
+    },
+    {
+      "file": "storage.png",
+      "title": "Aging and storage",
+      "description": "The cellar barrel, spice rack and feast table.",
+      "uploaded": null
+    },
+    {
+      "file": "counter_tools.png",
+      "title": "Counter tools",
+      "description": "The mixing bowl, butter churn, cheese press and mortar and pestle, which stand on the kitchen counter.",
+      "uploaded": null
+    },
+    {
+      "file": "cheese.png",
+      "title": "Cheese wheels",
+      "description": "Cheese wheels that can be placed and cut.",
+      "uploaded": null
+    },
+    {
+      "file": "baked.png",
+      "title": "From the oven",
+      "description": "Breads, pastries, pies and cakes.",
+      "uploaded": null
+    },
+    {
+      "file": "meals.png",
+      "title": "Meals",
+      "description": "Some of the meals.",
+      "uploaded": null
+    },
+    {
+      "file": "drinks.png",
+      "title": "Drinks",
+      "description": "Some of the drinks.",
+      "uploaded": null
+    },
+    {
+      "file": "pantry.png",
+      "title": "Preserves and spices",
+      "description": "Preserves, cured foods, dairy and spice jars.",
+      "uploaded": null
+    },
+    {
+      "file": "tools.png",
+      "title": "Kitchen tools",
+      "description": "Knives, whisk, pots, cups, plates and other kitchen items.",
+      "uploaded": null
+    },
+    {
+      "file": "counter_screen.png",
+      "title": "Kitchen Counter",
+      "description": "The counter's own slots for a tool and ingredients.",
+      "uploaded": null
+    },
+    {
+      "file": "larder_screen.png",
+      "title": "Larder",
+      "description": "Storage that slows spoilage.",
+      "uploaded": null
+    },
+    {
+      "file": "wallpaper.png",
+      "title": "Heirloom Kitchen wallpaper",
+      "description": "Heirloom Kitchen art.",
+      "uploaded": null
+    }
+  ]
+}
