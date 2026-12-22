@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "heirloomkitchen:block/aging_rack_idle"
+  "model": "heirloomkitchen:item/aging_rack"
  }
 }

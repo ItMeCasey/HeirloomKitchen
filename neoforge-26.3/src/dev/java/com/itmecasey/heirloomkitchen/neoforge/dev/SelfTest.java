@@ -3,6 +3,10 @@ package com.itmecasey.heirloomkitchen.neoforge.dev;
 import com.itmecasey.heirloomkitchen.ModInfo;
 import com.itmecasey.barelycore.api.event.BarelyCoreEvents;
 import com.itmecasey.heirloomkitchen.neoforge.Content;
+import com.itmecasey.heirloomkitchen.neoforge.TallStationBlock;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.MinecraftServer;
 
@@ -33,10 +37,24 @@ public final class SelfTest {
             check(Content.ITEMS.size() + " items registered",
                     !Content.ITEMS.isEmpty() && Content.ITEMS.stream().allMatch(i -> BuiltInRegistries.ITEM.getKey(i.get()).getNamespace().equals(ModInfo.ID)));
             long facing = Content.BLOCKS.stream()
-                    .filter(b -> b.get().getStateDefinition().getProperty("facing") != null
-                            && b.get().getStateDefinition().getPossibleStates().size() == 8)
+                    .filter(b -> b.get().getStateDefinition().getProperty("facing") != null)
                     .count();
-            check(facing + " kitchen blocks face four ways with two looks", facing == Content.BLOCKS.size());
+            check(facing + " kitchen blocks face the player", facing == Content.BLOCKS.size());
+            var level = server.overworld();
+            long tall = 0;
+            for (var holder : Content.BLOCKS) {
+                if (holder.get() instanceof TallStationBlock block) {
+                    BlockPos pos = new BlockPos((int) tall * 2, 200, 0);
+                    level.setBlockAndUpdate(pos, block.defaultBlockState());
+                    block.setPlacedBy(level, pos, block.defaultBlockState(), null, ItemStack.EMPTY);
+                    boolean both = level.getBlockState(pos.above()).is(block);
+                    level.setBlockAndUpdate(pos.above(), Blocks.AIR.defaultBlockState());
+                    check(BuiltInRegistries.BLOCK.getKey(block).getPath() + " places two halves and breaks as one",
+                            both && level.getBlockState(pos).isAir());
+                    tall++;
+                }
+            }
+            check(tall + " two-block stations", tall == 4);
         } catch (Throwable t) {
             t.printStackTrace();
             check("self test threw " + t, false);

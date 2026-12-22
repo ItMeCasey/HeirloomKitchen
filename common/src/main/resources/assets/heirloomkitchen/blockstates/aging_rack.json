@@ -1,34 +1,58 @@
 {
  "variants": {
-  "facing=north,stage=0": {
+  "facing=north,half=lower,stage=0": {
    "model": "heirloomkitchen:block/aging_rack_idle"
   },
-  "facing=north,stage=1": {
+  "facing=north,half=upper,stage=0": {
+   "model": "heirloomkitchen:block/aging_rack_top"
+  },
+  "facing=north,half=lower,stage=1": {
    "model": "heirloomkitchen:block/aging_rack_busy"
   },
-  "facing=east,stage=0": {
+  "facing=north,half=upper,stage=1": {
+   "model": "heirloomkitchen:block/aging_rack_top"
+  },
+  "facing=east,half=lower,stage=0": {
    "model": "heirloomkitchen:block/aging_rack_idle",
    "y": 90
   },
-  "facing=east,stage=1": {
+  "facing=east,half=upper,stage=0": {
+   "model": "heirloomkitchen:block/aging_rack_top"
+  },
+  "facing=east,half=lower,stage=1": {
    "model": "heirloomkitchen:block/aging_rack_busy",
    "y": 90
   },
-  "facing=south,stage=0": {
+  "facing=east,half=upper,stage=1": {
+   "model": "heirloomkitchen:block/aging_rack_top"
+  },
+  "facing=south,half=lower,stage=0": {
    "model": "heirloomkitchen:block/aging_rack_idle",
    "y": 180
   },
-  "facing=south,stage=1": {
+  "facing=south,half=upper,stage=0": {
+   "model": "heirloomkitchen:block/aging_rack_top"
+  },
+  "facing=south,half=lower,stage=1": {
    "model": "heirloomkitchen:block/aging_rack_busy",
    "y": 180
   },
-  "facing=west,stage=0": {
+  "facing=south,half=upper,stage=1": {
+   "model": "heirloomkitchen:block/aging_rack_top"
+  },
+  "facing=west,half=lower,stage=0": {
    "model": "heirloomkitchen:block/aging_rack_idle",
    "y": 270
   },
-  "facing=west,stage=1": {
+  "facing=west,half=upper,stage=0": {
+   "model": "heirloomkitchen:block/aging_rack_top"
+  },
+  "facing=west,half=lower,stage=1": {
    "model": "heirloomkitchen:block/aging_rack_busy",
    "y": 270
+  },
+  "facing=west,half=upper,stage=1": {
+   "model": "heirloomkitchen:block/aging_rack_top"
   }
  }
 }

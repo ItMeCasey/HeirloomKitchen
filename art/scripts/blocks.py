@@ -287,24 +287,27 @@ def cellar_barrel():
 
 
 def wood_smoker():
-    e = legs("dark_post", 2, 1.5, 2) + [box(1.5, 2, 2, 14.5, 3, 14.5, "dark"), box(2, 3, 12.5, 14, 13, 14, "dark"),
-                                         box(2, 3, 2.5, 3.5, 13, 12.5, "dark"), box(12.5, 3, 2.5, 14, 13, 12.5, "dark")]
-    e += [box(3.5, 3, 2.5, 12.5, 4, 12.5, "soot"), box(3.5, 12, 2.5, 12.5, 13, 12.5, "dark")]
-    e += frame(2, 3, 14, 13, 1.6, 2.5, "oak", 1.2)
+    e = legs("dark_post", 2, 1.5, 2) + [box(1.5, 2, 2, 14.5, 3, 14.5, "dark"), box(2, 3, 12.5, 14, 25, 14, "dark"),
+                                         box(2, 3, 2.5, 3.5, 25, 12.5, "dark"), box(12.5, 3, 2.5, 14, 25, 12.5, "dark")]
+    e += [box(3.5, 3, 2.5, 12.5, 4, 12.5, "soot"), box(3.5, 24, 2.5, 12.5, 25, 12.5, "dark")]
+    # firebox drawer below, smoking chamber above
+    e += frame(2, 3, 14, 9, 1.6, 2.5, "oak", 1.2) + frame(2, 9, 14, 25, 1.6, 2.5, "oak", 1.2)
+    e += [box(x, y, 1.2, x + 0.8, y + 1.6, 1.6, "iron") for x in (2.2,) for y in (12, 21)]
     # pitched roof: two boards tipped 22.5 degrees, with the gable ends filled under them
     for z0, z1 in ((2.1, 2.9), (12.8, 13.8)):
         for k in range(6):
-            y = 13 + k * 0.5
-            half = min(6.4, (15.9 - y) / math.tan(math.radians(22.5)))
+            y = 25 + k * 0.5
+            half = min(6.4, (27.9 - y) / math.tan(math.radians(22.5)))
             if half > 0.5:
                 e.append(box(8 - half, y, z0, 8 + half, y + 0.5, z1, "dark"))
     for x0, x1, angle in ((-0.6, 8, 22.5), (8, 16.6, -22.5)):
-        e.append({**box(x0, 16, 1, x1, 17, 15, "shingle"), "rotation": {"origin": [8, 17, 8], "axis": "z", "angle": angle}})
-    e += [box(7.2, 16.6, 0.8, 8.8, 17.4, 15.2, "dark_post")]
-    e += [box(10.5, 14, 9, 13, 19.5, 11.5, "iron"), box(10, 19.5, 8.5, 13.5, 20.2, 12, "black")]
-    e += [box(4, 10.6, 6.5, 12, 11, 7, "iron")]
-    busy = [box(5, 6.5, 6, 6.6, 10.6, 7.5, "fish"), box(7.4, 5.8, 6, 9.2, 10.6, 8, "ham"), box(10, 6.8, 6, 11.4, 10.6, 7.5, "sausage"),
-            box(4, 4, 4, 12, 4.8, 11, "coal"), box(5, 4.8, 8, 7, 5.6, 10, "ember"), box(9, 4.8, 5, 11, 5.4, 7, "ember")]
+        e.append({**box(x0, 28, 1, x1, 29, 15, "shingle"), "rotation": {"origin": [8, 29, 8], "axis": "z", "angle": angle}})
+    e += [box(7.2, 28.6, 0.8, 8.8, 29.4, 15.2, "dark_post")]
+    e += [box(10.5, 26, 9, 13, 31, 11.5, "iron"), box(10, 31, 8.5, 13.5, 31.8, 12, "black")]
+    e += [box(3.5, 21.6, 6.5, 12.5, 22.2, 7.1, "iron"), box(3.5, 9, 2.5, 12.5, 9.6, 12.5, "iron")]
+    busy = [box(4.4, 15, 6, 6.2, 21.6, 7.8, "fish"), box(7, 13.5, 6, 9.4, 21.6, 8.4, "ham"), box(10.2, 15.5, 6, 11.8, 21.6, 7.6, "sausage"),
+            box(4, 4, 4, 12, 5, 11, "coal"), box(5, 5, 6, 7, 6.4, 8, "ember"), box(9, 5, 4, 11, 6, 6, "flame"),
+            box(5, 9.6, 5, 11, 11, 9, "meat")]
     return e, busy
 
 
@@ -322,27 +325,28 @@ def still():
 
 
 def aging_rack():
-    e = legs("dark_post", 16, 0, 1.6)
-    for y in (1, 6, 11):
+    e = legs("dark_post", 32, 0, 1.6)
+    for y in (1, 7, 13, 19, 25):
         e += [box(0.4, y, 0.6, 15.6, y + 0.8, 15.4, "oak")]
-    e += [box(1.6, 15, 0.2, 14.4, 16, 1.2, "dark"), box(1.6, 15, 14.8, 14.4, 16, 15.8, "dark")]
+    e += [box(1.6, 30.5, 0.2, 14.4, 31.5, 1.2, "dark"), box(1.6, 30.5, 14.8, 14.4, 31.5, 15.8, "dark")]
     busy = []
-    for x, y, mat in ((4.2, 1.8, "cheese"), (11.8, 1.8, "rind_red"), (4.2, 6.8, "cream"), (11.8, 6.8, "cheese")):
-        busy += disc(x, 4.6, 3.4, y, y + 3.4, mat)
-    busy += disc(8, 11, 3.4, 11.8, 14.4, "cheese_in")
-    busy += [box(x, 9, 2, x + 0.3, 11, 2.3, "linen") for x in (8, )] + [box(7.4, 6.8, 1.4, 8.9, 9, 2.9, "sausage")]
+    for x, y, mat in ((4.2, 1.8, "cheese"), (11.8, 1.8, "rind_red"), (4.2, 7.8, "cream"), (11.8, 7.8, "cheese"),
+                      (4.2, 13.8, "cheese_in"), (11.8, 13.8, "crust"), (8, 25.8, "cheese")):
+        busy += disc(x, 4.6 if y < 25 else 8, 3.4, y, y + 3.4, mat)
+    # sausages hung from the top shelf
+    busy += [box(x, 19.8, 3, x + 1.6, 25, 4.6, "sausage") for x in (2.6, 5.8, 9, 12.2)]
     return e, busy
 
 
 def ice_box():
-    e = legs("dark_post", 1.5, 1, 2) + [box(1, 1.5, 2, 15, 14, 15, "pale"), box(0.5, 1.5, 1.5, 15.5, 2.5, 15.5, "oak"),
-                                        box(0.5, 14, 1, 15.5, 16, 15.5, "oak")]
-    e += frame(1.5, 8.5, 14.5, 13.5, 1.2, 2, "oak", 0.8) + frame(1.5, 3, 14.5, 8, 1.2, 2, "oak", 0.8)
-    e += [box(11.5, 10, 0.4, 12.5, 12.4, 2, "steel"), box(11.5, 4.5, 0.4, 12.5, 6.9, 2, "steel")]
-    e += [box(x, y, 0.8, x + 1.2, y + 0.9, 1.2, "iron") for x in (1.6, ) for y in (4, 6.2, 9.5, 11.8)]
-    e += [box(15, 3, 3, 15.3, 13, 14, "oak"), box(0.7, 3, 3, 1, 13, 14, "oak")]
+    e = legs("dark_post", 1.5, 1, 2) + [box(1, 1.5, 2, 15, 29, 15, "pale"), box(0.5, 1.5, 1.5, 15.5, 2.5, 15.5, "oak"),
+                                        box(0.5, 29, 1, 15.5, 31, 15.5, "oak"), box(2, 31, 2.5, 14, 32, 14, "dark")]
+    e += frame(1.5, 16, 14.5, 28.5, 1.2, 2, "oak", 1) + frame(1.5, 3, 14.5, 15, 1.2, 2, "oak", 1)
+    e += [box(11.5, 18, 0.4, 12.5, 23, 2, "steel"), box(11.5, 8, 0.4, 12.5, 13, 2, "steel")]
+    e += [box(1.6, y, 0.8, 2.8, y + 1, 1.2, "iron") for y in (4, 13, 17, 27)]
+    e += [box(15, 3, 3, 15.3, 27, 14, "oak"), box(0.7, 3, 3, 1, 27, 14, "oak")]
     busy = [box(3, 2.5, 0.9, 6, 3.6, 2, "ice"), box(6.5, 2.5, 1.1, 8.5, 4.2, 2, "ice"), box(9, 2.5, 0.8, 12, 3.3, 2, "ice"),
-            box(4, 16, 5, 7, 18, 8, "ice"), box(8, 16, 7, 12, 17.4, 11, "ice")]
+            box(4, 15, 0.9, 5, 16, 2, "ice"), box(10, 15, 0.8, 12.5, 16, 2, "ice")]
     return e, busy
 
 
@@ -361,24 +365,26 @@ def feast_table():
 
 
 def larder():
-    e = legs("dark_post", 1.5, 1, 2) + [box(1, 1.5, 2.5, 2, 15, 15, "oak_post"), box(14, 1.5, 2.5, 15, 15, 15, "oak_post"),
-                                        box(2, 1.5, 14, 14, 15, 15, "dark"), box(2, 1.5, 2.5, 14, 2.5, 14, "dark"),
-                                        box(0.5, 15, 1.5, 15.5, 16, 15.5, "oak"), box(1.5, 16, 2.5, 14.5, 16.6, 14.5, "dark")]
-    e += [box(2, y, 3, 14, y + 0.6, 14, "board") for y in (6, 10.5)]
+    e = legs("dark_post", 1.5, 1, 2) + [box(1, 1.5, 2.5, 2, 30, 15, "oak_post"), box(14, 1.5, 2.5, 15, 30, 15, "oak_post"),
+                                        box(2, 1.5, 14, 14, 30, 15, "dark"), box(2, 1.5, 2.5, 14, 2.5, 14, "dark"),
+                                        box(0.5, 30, 1.5, 15.5, 31, 15.5, "oak"), box(1.5, 31, 2.5, 14.5, 32, 14.5, "dark")]
+    e += [box(2, y, 3, 14, y + 0.6, 14, "board") for y in (8, 14, 20, 25)]
     closed = []
     for x0, x1, h in ((2, 7.95, 6.6), (8.05, 14, 8.6)):
-        closed += frame(x0, 2, x1, 15, 1.8, 2.8, "oak", 1) + [box(x0 + 1, 8, 1.9, x1 - 1, 9, 2.7, "oak"),
-                                                             box(x0 + 1, 9, 2.2, x1 - 1, 14, 2.5, "mesh"),
-                                                             box(x0 + 1, 3, 2.2, x1 - 1, 8, 2.5, "oak_post"),
-                                                             box(h, 7.4, 1.2, h + 0.8, 9.6, 1.8, "iron")]
+        closed += frame(x0, 2, x1, 30, 1.8, 2.8, "oak", 1) + [box(x0 + 1, 15, 1.9, x1 - 1, 16.2, 2.7, "oak"),
+                                                             box(x0 + 1, 16.2, 2.2, x1 - 1, 29, 2.5, "mesh"),
+                                                             box(x0 + 1, 3, 2.2, x1 - 1, 15, 2.5, "oak_post"),
+                                                             box(h, 14, 1.2, h + 0.8, 18, 1.8, "iron")]
     for x in (2.2, 13):
-        closed += [box(x, y, 1.5, x + 0.8, y + 1, 1.8, "iron") for y in (3.5, 12.5)]
+        closed += [box(x, y, 1.5, x + 0.8, y + 1.4, 1.8, "iron") for y in (5, 26)]
     # open: the doors swung out to the sides, shelves stocked
-    stocked = [box(1.2, 2, -3, 2, 15, 2.5, "oak"), box(14, 2, -3, 14.8, 15, 2.5, "oak"),
-               box(2.6, 2.5, 5, 6, 5.6, 9, "linen"), box(7, 2.5, 6, 10, 5, 10, "linen"), box(10.5, 2.5, 4, 13.5, 4.5, 7, "crust")]
-    stocked += disc(5.2, 6, 2.4, 6.6, 9, "cheese") + [box(9, 6.6, 4, 11, 9.4, 6, "spice_red"), box(11.5, 6.6, 4, 13.5, 9.4, 6, "spice_gold")]
-    stocked += [box(x, 11.1, 4, x + 1.8, 13.4, 5.8, m) for x, m in ((2.8, "spice_brown"), (5.2, "green"), (7.6, "cream"))]
-    stocked += [box(x, 11.6, 5, x + 1, 15, 6, "sausage") for x in (10.4, 12.2)]
+    stocked = [box(1.2, 2, -3, 2, 30, 2.5, "oak"), box(14, 2, -3, 14.8, 30, 2.5, "oak"),
+               box(2.6, 2.5, 5, 6, 6.5, 9, "linen"), box(7, 2.5, 6, 10, 6, 10, "linen"), box(10.5, 2.5, 4, 13.5, 5, 7, "crust")]
+    stocked += disc(5.2, 6.5, 2.6, 8.6, 11.5, "cheese") + disc(11, 7, 2.2, 8.6, 11, "rind_red")
+    stocked += [box(x, 14.6, 4, x + 2, 17.6, 6, m) for x, m in ((2.8, "spice_red"), (6, "spice_gold"), (9.2, "green"))]
+    stocked += [box(x, 20.6, 4, x + 1.8, 23, 5.8, m) for x, m in ((2.8, "spice_brown"), (5.2, "green"), (7.6, "cream"), (10.6, "salt"))]
+    stocked += [box(x, 25.6, 4, x + 2.6, 28, 7, m) for x, m in ((3, "bread"), (9, "crust"))]
+    stocked += [box(x, 21, 9, x + 1, 25, 10, "sausage") for x in (4, 7.5, 11)]
     return e, closed, stocked
 
 

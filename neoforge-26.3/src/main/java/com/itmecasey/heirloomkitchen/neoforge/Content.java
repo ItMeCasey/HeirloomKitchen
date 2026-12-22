@@ -91,6 +91,7 @@ public final class Content {
             case "trapdoor" -> new TrapDoorBlock(BlockSetType.OAK, wood.noOcclusion()) { };
             case "staged" -> StagedBlock.of(stages, wood.noOcclusion());
             case "station" -> new StationBlock(wood.noOcclusion());
+            case "tall" -> new TallStationBlock(wood.noOcclusion());
             case "crop" -> StagedBlock.of(stages, base.noCollision().instabreak().sound(SoundType.GRASS).noOcclusion());
             default -> throw new IllegalStateException("content.json has an unknown block type: " + type);
         };

@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "heirloomkitchen:block/larder_idle"
+  "model": "heirloomkitchen:item/larder"
  }
 }

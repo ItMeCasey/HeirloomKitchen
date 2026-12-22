@@ -32,7 +32,7 @@
   },
   {
    "id": "wood_smoker",
-   "type": "station",
+   "type": "tall",
    "item": true
   },
   {
@@ -42,12 +42,12 @@
   },
   {
    "id": "aging_rack",
-   "type": "station",
+   "type": "tall",
    "item": true
   },
   {
    "id": "ice_box",
-   "type": "station",
+   "type": "tall",
    "item": true
   },
   {
@@ -57,7 +57,7 @@
   },
   {
    "id": "larder",
-   "type": "station",
+   "type": "tall",
    "item": true
   },
   {

@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "heirloomkitchen:block/wood_smoker_idle"
+  "model": "heirloomkitchen:item/wood_smoker"
  }
 }

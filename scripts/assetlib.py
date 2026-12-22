@@ -99,6 +99,27 @@ class Mod:
                               for face, y in turns for i, model in enumerate(models)})
         self.block(ident, "station", sprite=sprite, model=models[0])
 
+    def tall(self, ident, models):
+        """Two blocks high and facing the player. The lower half draws the whole model; the upper half draws nothing."""
+        turns = (("north", 0), ("east", 90), ("south", 180), ("west", 270))
+        empty = self.model(f"{ident}_top", "minecraft:block/block", {"particle": f"{self.id}:block/{ident}"})
+        variants = {}
+        for face, y in turns:
+            for i, model in enumerate(models):
+                variants[f"facing={face},half=lower,stage={i}"] = {"model": model, **({"y": y} if y else {})}
+                variants[f"facing={face},half=upper,stage={i}"] = {"model": empty}
+        self.variants(ident, variants)
+        # its own inventory model, shrunk so both blocks fit in a slot
+        display = {"gui": {"rotation": [30, 225, 0], "translation": [0, -2.5, 0], "scale": [0.4, 0.4, 0.4]},
+                   "ground": {"translation": [0, 2, 0], "scale": [0.18, 0.18, 0.18]},
+                   "fixed": {"translation": [0, -2, 0], "scale": [0.32, 0.32, 0.32]},
+                   "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 1, 0], "scale": [0.22, 0.22, 0.22]},
+                   "firstperson_righthand": {"rotation": [0, 45, 0], "translation": [0, -2, 0], "scale": [0.24, 0.24, 0.24]}}
+        self.write(f"models/item/{ident}.json", {"parent": models[0], "display": display})
+        self.blocks.append({"id": ident, "type": "tall", "item": True})
+        self.title("block", ident)
+        self.item_model(ident, f"{self.id}:item/{ident}")
+
     def vanilla(self, path):
         return self.jar.read(f"assets/minecraft/{path}").decode("utf-8")
 

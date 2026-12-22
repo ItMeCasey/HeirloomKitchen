@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "heirloomkitchen:block/ice_box_idle"
+  "model": "heirloomkitchen:item/ice_box"
  }
 }
