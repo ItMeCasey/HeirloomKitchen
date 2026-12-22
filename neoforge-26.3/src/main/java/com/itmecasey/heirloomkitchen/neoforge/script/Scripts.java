@@ -144,7 +144,7 @@ public final class Scripts {
                     "stars", Grade.of(stack), "seasoned", stack.has(KitchenContent.SEASONED.get()));
         }
 
-        /** A station's contents, or null: station, recipe, servings, items. */
+        /** A station's contents, or null: station, recipe, servings, items, queue (lots behind the result, next first). */
         public Map<String, Object> stationAt(Level level, int x, int y, int z) {
             if (!(level.getBlockEntity(new BlockPos(x, y, z)) instanceof KitchenBlockEntity block)) {
                 return null;
@@ -153,7 +153,8 @@ public final class Scripts {
             for (int i = 0; i < block.getContainerSize(); i++) {
                 items.add(block.getItem(i).copy());
             }
-            return Map.of("station", block.station().id(), "recipe", block.recipeId(), "servings", block.servings(), "items", items);
+            return Map.of("station", block.station().id(), "recipe", block.recipeId(), "servings", block.servings(), "items", items,
+                    "queue", block.queued());
         }
     }
 }

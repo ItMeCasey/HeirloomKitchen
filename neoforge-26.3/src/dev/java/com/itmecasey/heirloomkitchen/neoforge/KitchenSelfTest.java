@@ -23,6 +23,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.trading.VillagerTrade;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 
@@ -309,41 +310,129 @@ public final class KitchenSelfTest {
         check.accept("ingredient grades average into the result", Grade.of(out(counter)) == 3);
     }
 
-    /** A finished batch only joins a waiting one that is exactly the same. */
+    /** A finished batch only joins a lot that is exactly the same; anything else queues behind the result slot. */
     private static void mixedBatches() {
         KitchenBlockEntity counter = place("kitchen_counter");
-        fill(counter, null, stack("flour_sack", 1), stack("butter", 1));
-        tick(counter, 201);
+        dough(counter, 1);
         ItemStack first = out(counter).copy();
-        fill(counter, null, stack("flour_sack", 1), stack("butter", 1));
-        tick(counter, 201);
-        check.accept("an identical batch joins the one waiting", out(counter).getCount() == first.getCount() * 2);
+        dough(counter, 1);
+        check.accept("an identical batch joins the one waiting", out(counter).getCount() == first.getCount() * 2
+                && counter.queued().isEmpty());
         ItemStack waiting = out(counter).copy();
-        ItemStack flour = Grade.mark(stack("flour_sack", 1), 5, false);
-        fill(counter, null, flour, stack("butter", 1));
-        tick(counter, 201);
-        check.accept("a better batch waits rather than taking the waiting stack's grade", ItemStack.matches(out(counter), waiting)
-                && counter.getItem(KitchenBlockEntity.INPUT).getCount() == 1);
-        counter.setItem(KitchenBlockEntity.OUTPUT, ItemStack.EMPTY);
-        tick(counter, 201);
-        check.accept("and is made with its own grade once the slot is clear", Grade.of(out(counter)) == 3);
+        dough(counter, 5);
+        check.accept("a better batch queues behind it, grades unchanged", ItemStack.matches(out(counter), waiting)
+                && counter.queued().size() == 1 && Grade.of(counter.queued().get(0)) == 3
+                && counter.getItem(KitchenBlockEntity.INPUT).isEmpty());
+        dough(counter, 5);
+        check.accept("a batch like the last lot joins it", counter.queued().size() == 1 && counter.queued().get(0).getCount() == 2);
+        dough(counter, 1);
+        check.accept("a batch like the slot but not the last lot goes to the back", out(counter).getCount() == 2
+                && counter.queued().size() == 2 && Grade.of(counter.queued().get(1)) == 1);
+        counter.removeItem(KitchenBlockEntity.OUTPUT, 1);
+        tick(counter, 2);
+        check.accept("taking some of a lot moves nothing up", out(counter).getCount() == 1 && counter.queued().size() == 2);
+        counter.removeItem(KitchenBlockEntity.OUTPUT, 1);
+        tick(counter, 2);
+        check.accept("emptying the slot moves the oldest lot up", Grade.of(out(counter)) == 3 && out(counter).getCount() == 2
+                && counter.queued().size() == 1);
+
+        // a lot from another day is another lot
+        counter.clearContent();
+        check.accept("clearing a station clears its queue", counter.queued().isEmpty() && out(counter).isEmpty());
+        dough(counter, 1);
+        Long today = out(counter).get(KitchenContent.MADE.get());
+        if (today != null) {
+            out(counter).set(KitchenContent.MADE.get(), today - Spoilage.step());
+            dough(counter, 1);
+            check.accept("a new day's batch queues and neither date changes",
+                    out(counter).get(KitchenContent.MADE.get()) == today - Spoilage.step()
+                            && counter.queued().size() == 1 && counter.queued().get(0).get(KitchenContent.MADE.get()).equals(today));
+        }
 
         KitchenBlockEntity oven = place("oven");
-        oven.setItem(KitchenBlockEntity.FUEL, stack("minecraft:coal", 1));
-        fill(oven, null, stack("pie_dough", 1), cut("minecraft:apple", 2), stack("minecraft:sugar", 1), stack("salt", 1));
-        tick(oven, 401);
-        fill(oven, null, stack("pie_dough", 1), cut("minecraft:apple", 2), stack("minecraft:sugar", 1));
+        oven.setItem(KitchenBlockEntity.FUEL, stack("minecraft:coal", 3));
+        for (int i = 0; i <= KitchenBlockEntity.QUEUE; i++) {
+            pie(oven, i % 2 == 0);
+        }
+        check.accept("nine differing batches fill the slot and eight lots", out(oven).getCount() == 1
+                && oven.queued().size() == KitchenBlockEntity.QUEUE && oven.queued().stream().allMatch(lot -> lot.getCount() == 1));
         int fuel = oven.data.get(1);
-        tick(oven, 1000);
-        check.accept("an unseasoned pie does not join a seasoned one, and no fuel is spent waiting",
-                out(oven).getCount() == 1 && out(oven).has(KitchenContent.SEASONED.get()) && oven.data.get(1) == fuel
-                        && !oven.getItem(KitchenBlockEntity.INPUT).isEmpty());
+        pie(oven, false);
+        check.accept("a full queue stops a differing batch and spends no fuel", oven.queued().size() == KitchenBlockEntity.QUEUE
+                && oven.data.get(1) == fuel && !oven.getItem(KitchenBlockEntity.INPUT).isEmpty());
+        pie(oven, true);
+        check.accept("but a batch like the last lot still joins it", oven.queued().get(KitchenBlockEntity.QUEUE - 1).getCount() == 2);
+        var tag = oven.saveWithFullMetadata(level.registryAccess());
+        var loaded = (KitchenBlockEntity) net.minecraft.world.level.block.entity.BlockEntity.loadStatic(oven.getBlockPos(),
+                oven.getBlockState(), tag, level.registryAccess());
+        check.accept("the queue is saved and loaded", loaded != null && same(loaded.queued(), oven.queued()));
 
-        KitchenBlockEntity churn = place("kitchen_counter");
-        stand(churn, "mortar_and_pestle");
-        churn.setItem(KitchenBlockEntity.OUTPUT, Grade.mark(stack("flour_sack", 1), 5, false));
-        fill(churn, null, stack("minecraft:wheat", 3));
-        check.accept("hand work will not start on a different waiting stack", !churn.readyByHand());
+        // a hopper underneath
+        List<ItemStack> lots = oven.queued();
+        BlockPos below = oven.getBlockPos().below();
+        level.setBlockAndUpdate(below, Blocks.HOPPER.defaultBlockState());
+        HopperBlockEntity hopper = (HopperBlockEntity) level.getBlockEntity(below);
+        for (int i = 0; i < hopper.getContainerSize(); i++) {
+            hopper.setItem(i, stack("minecraft:stick", 64));
+        }
+        HopperBlockEntity.suckInItems(level, hopper);
+        tick(oven, 2);
+        check.accept("a full hopper takes nothing and loses no lot", out(oven).getCount() == 1 && same(oven.queued(), lots));
+        hopper.clearContent();
+        HopperBlockEntity.suckInItems(level, hopper);
+        tick(oven, 2);
+        check.accept("a hopper empties the slot and the next lot moves up", !hopper.getItem(0).isEmpty()
+                && ItemStack.matches(out(oven), lots.get(0)) && oven.queued().size() == lots.size() - 1);
+        level.setBlockAndUpdate(below, Blocks.AIR.defaultBlockState());
+
+        // age and spoil as stored food does
+        long now = level.getGameTime();
+        long before = oven.queued().get(0).get(KitchenContent.MADE.get());
+        oven.age(now + 5 * Spoilage.step(), Spoilage.step());
+        check.accept("queued lots age with the station", oven.queued().get(0).get(KitchenContent.MADE.get()) == before + Spoilage.step());
+        int pies = count(oven.queued());
+        oven.age(now + Settings.days(100), 0);
+        check.accept("and spoil into compost, none lost", oven.queued().stream().noneMatch(lot -> lot.is(stack("apple_pie", 1).getItem()))
+                && count(oven.queued()) == pies);
+
+        KitchenBlockEntity broken = place("kitchen_counter");
+        dough(broken, 1);
+        dough(broken, 5);
+        dough(broken, 1);
+        BlockPos at = broken.getBlockPos();
+        level.destroyBlock(at, true);
+        var dough = level.getEntitiesOfClass(ItemEntity.class, new AABB(at).inflate(3)).stream().map(ItemEntity::getItem)
+                .filter(item -> is(item, "pie_dough")).toList();
+        check.accept("breaking a station drops every lot as its own stack", dough.size() == 3
+                && dough.stream().filter(item -> Grade.of(item) == 3).count() == 1);
+
+        KitchenBlockEntity mortar = place("kitchen_counter");
+        stand(mortar, "mortar_and_pestle");
+        mortar.setItem(KitchenBlockEntity.OUTPUT, Grade.mark(stack("flour_sack", 1), 5, false));
+        fill(mortar, null, stack("minecraft:wheat", 3));
+        for (int i = 0; i < 4; i++) {
+            mortar.stroke(level);
+        }
+        check.accept("hand work queues behind a different stack", Grade.of(out(mortar)) == 5 && mortar.queued().size() == 1);
+    }
+
+    private static void dough(KitchenBlockEntity counter, int stars) {
+        fill(counter, null, Grade.mark(stack("flour_sack", 1), stars, false), stack("butter", 1));
+        tick(counter, 201);
+    }
+
+    private static void pie(KitchenBlockEntity oven, boolean seasoned) {
+        fill(oven, null, stack("pie_dough", 1), cut("minecraft:apple", 2), stack("minecraft:sugar", 1),
+                seasoned ? stack("salt", 1) : ItemStack.EMPTY);
+        tick(oven, 401);
+    }
+
+    private static boolean same(List<ItemStack> a, List<ItemStack> b) {
+        return a.size() == b.size() && java.util.stream.IntStream.range(0, a.size()).allMatch(i -> ItemStack.matches(a.get(i), b.get(i)));
+    }
+
+    private static int count(List<ItemStack> stacks) {
+        return stacks.stream().mapToInt(ItemStack::getCount).sum();
     }
 
     private static void spoiling() {

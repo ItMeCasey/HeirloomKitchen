@@ -43,7 +43,7 @@ Works alone on vanilla ingredients. Food spoils, with a config option to turn sp
 - Spices without the other mods: salt boiled from water on the stove (pot), nutmeg and cloves from jungle leaves, cumin seeds from grass; also the butcher villager and wandering trader.
 - Easy recipes cover the counter's hand work and the butcher block, not pot or kettle cooking.
 - Young cheese wheels, young whiskey and young rum are the first step of two step recipes.
-- A finished batch joins the result slot only when it is exactly the same stack (grade, seasoning and day); otherwise the station waits for the slot to be emptied, spending no fuel.
+- A finished batch joins a lot only when it is exactly the same stack (grade, seasoning and day). Otherwise it queues behind the result slot, up to 8 lots, and the next moves up when the slot is emptied. The station waits, spending no fuel, only when the queue is full.
 - Food is stamped with its day when carried or in kitchen storage; food in other chests starts aging once seen. Underground slows carried and larder food, not ordinary chests.
 - Arc Effects is not used: none of its presets fits a chopping crumb or a tool stroke, so this mod has no setting for it.
 

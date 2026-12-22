@@ -53,7 +53,8 @@ public final class FixTour {
 
     private static void slots(String when) {
         server(server -> log(when + ": result=" + describe(counter(server).getItem(KitchenBlockEntity.OUTPUT))
-                + " input=" + describe(counter(server).getItem(KitchenBlockEntity.INPUT))));
+                + " input=" + describe(counter(server).getItem(KitchenBlockEntity.INPUT))
+                + " queue=" + counter(server).queued().stream().map(FixTour::describe).toList()));
     }
 
     private static void open() {
@@ -120,16 +121,16 @@ public final class FixTour {
         then(1, () -> load(1));
         then(260, () -> slots("second plain batch (should merge)"));
         then(1, () -> load(5));
-        then(400, () -> slots("five star flour batch after 400 ticks (should wait)"));
+        then(260, () -> slots("five star flour batch (should queue)"));
         then(1, FixTour::open);
-        then(30, () -> shot("fix_batch_waiting"));
+        then(30, () -> shot("fix_queue_behind"));
         then(5, () -> {
             mc.gui.setScreen(null);
             server(server -> counter(server).setItem(KitchenBlockEntity.OUTPUT, ItemStack.EMPTY));
         });
-        then(260, () -> slots("after emptying the result slot"));
+        then(20, () -> slots("after emptying the result slot (next lot up)"));
         then(1, FixTour::open);
-        then(30, () -> shot("fix_batch_graded"));
+        then(30, () -> shot("fix_queue_promoted"));
         // a dish sliced the way a player does it, on the butcher block
         then(5, () -> {
             mc.gui.setScreen(null);

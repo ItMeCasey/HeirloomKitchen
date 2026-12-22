@@ -51,7 +51,7 @@ The `HeirloomKitchen` global:
 | `foods()` | The full id of every dish and drink, such as `heirloomkitchen:beef_stew` |
 | `food(id)` | `hunger`, `saturation`, `buffMinutes` and `buffs` for one of those ids (the namespace may be left out); null for anything else |
 | `grade(stack)`, `isStale(level, stack)`, `buffs(level, stack)` | What a stack counts as |
-| `stationAt(level, x, y, z)` | A station's contents |
+| `stationAt(level, x, y, z)` | `station`, `recipe`, `servings`, `items` (every slot) and `queue` (finished lots waiting behind the result slot, next first) |
 | `on("dishEaten" or "dishCooked", listener)` | Events |
 
 ```js

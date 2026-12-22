@@ -55,6 +55,8 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
     public static final TagKey<Item> ICE = tag("ice");
     public static final TagKey<Item> JARS = tag("spice_jars");
     private static final int STORAGE_INTERVAL = 100;
+    /** Most lots that wait behind the result slot. */
+    public static final int QUEUE = 8;
 
     private final Station station;
     private NonNullList<ItemStack> items;
@@ -70,6 +72,8 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
     private long iceLeft;
     private long saved;
     private int servings;
+    /** Finished lots that differ from the one in the result slot, oldest first. */
+    private final List<ItemStack> queue = new ArrayList<>();
 
     /** Permille done, batches of fuel left, and whether the batch is made by hand. */
     final ContainerData data = new ContainerData() {
@@ -222,18 +226,50 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
         server.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
     }
 
-    /** Whether the batch in the slots can go to the result slot: it is empty, or holds exactly the same dish. */
+    /** Copies of the lots waiting behind the result slot, the next one first. */
+    public List<ItemStack> queued() {
+        return queue.stream().map(ItemStack::copy).toList();
+    }
+
+    /** The lot a new batch could join: the last one waiting, or the result slot when none is. */
+    private ItemStack newest() {
+        return queue.isEmpty() ? items.get(OUTPUT) : queue.get(queue.size() - 1);
+    }
+
+    private static boolean joins(ItemStack lot, ItemStack made) {
+        return ItemStack.isSameItemSameComponents(lot, made) && lot.getCount() + made.getCount() <= lot.getMaxStackSize();
+    }
+
+    /** Whether the batch in the slots has somewhere to go: only a full queue can stop it. */
     private boolean fits() {
-        ItemStack there = items.get(OUTPUT);
-        if (there.isEmpty()) {
+        if (queue.size() < QUEUE) {
             return true;
         }
         CookingRecipe.Plan plan = recipe.value().plan(input());
-        if (plan == null) {
-            return false;
+        return plan != null && joins(newest(), finished(plan));
+    }
+
+    /** Joins a finished batch to the newest lot when it is exactly the same, and makes a new lot of it otherwise. */
+    private void deposit(ItemStack result) {
+        ItemStack last = newest();
+        if (!last.isEmpty() && joins(last, result)) {
+            last.grow(result.getCount());
+        } else if (queue.isEmpty() && last.isEmpty()) {
+            items.set(OUTPUT, result);
+        } else {
+            queue.add(result);
         }
-        ItemStack made = finished(plan);
-        return ItemStack.isSameItemSameComponents(there, made) && there.getCount() + made.getCount() <= there.getMaxStackSize();
+    }
+
+    /**
+     * Moves the next lot up once the result slot is empty. Done on the tick rather than as the slot empties, because a
+     * hopper that cannot place what it took puts it straight back.
+     */
+    private void promote() {
+        if (items.get(OUTPUT).isEmpty() && !queue.isEmpty()) {
+            items.set(OUTPUT, queue.remove(0));
+            super.setChanged();
+        }
     }
 
     /** The dish these ingredients make, graded and seasoned by them and stamped with its day. */
@@ -273,12 +309,7 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
             }
             stack.shrink(plan.take()[i]);
         }
-        ItemStack there = items.get(OUTPUT);
-        if (there.isEmpty()) {
-            items.set(OUTPUT, result);
-        } else {
-            there.grow(result.getCount());
-        }
+        deposit(result);
         back.forEach(this::giveBack);
         progress = 0;
         strokes = 0;
@@ -301,6 +332,7 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
         long now = server.getGameTime();
         long elapsed = lastTick == 0 ? 1 : Math.max(1, now - lastTick);
         lastTick = now;
+        promote();
         if (now % STORAGE_INTERVAL == 0) {
             keep(server, now);
         }
@@ -398,17 +430,24 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
             saved -= shift;
         }
         for (int i = 0; i < items.size(); i++) {
-            ItemStack stack = items.get(i);
-            ItemStack aged = Spoilage.age(stack, now, shift);
-            if (aged != stack) {
-                ItemStack back = Spoilage.container(stack);
-                items.set(i, aged);
-                if (!back.isEmpty()) {
-                    Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY() + 1, worldPosition.getZ(), back);
-                }
-                super.setChanged();
+            items.set(i, aged(items.get(i), now, shift));
+        }
+        queue.replaceAll(lot -> aged(lot, now, shift));
+    }
+
+    /** One stack after aging, leaving its bowl or bucket behind if it spoiled. */
+    private ItemStack aged(ItemStack stack, long now, long shift) {
+        ItemStack aged = Spoilage.age(stack, now, shift);
+        if (aged != stack) {
+            ItemStack back = Spoilage.container(stack);
+            if (!back.isEmpty()) {
+                Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY() + 1, worldPosition.getZ(), back);
             }
         }
+        if (aged != stack || shift > 0 && !stack.isEmpty()) {
+            super.setChanged();
+        }
+        return aged;
     }
 
     private void busy(ServerLevel server, boolean busy) {
@@ -450,10 +489,20 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
     @Override
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
         super.preRemoveSideEffects(pos, state);
+        if (level != null) {
+            queue.forEach(lot -> Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), lot));
+            queue.clear();
+        }
         // an untouched feast can be carried off again
         if (level != null && servings >= Settings.feastServings.get() && !served.isEmpty()) {
             Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), served);
         }
+    }
+
+    @Override
+    public void clearContent() {
+        super.clearContent();
+        queue.clear();
     }
 
     @Override
@@ -527,6 +576,8 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
         super.loadAdditional(input);
         items = NonNullList.withSize(getContainerSize(), ItemStack.EMPTY);
         ContainerHelper.loadAllItems(input, items);
+        queue.clear();
+        input.listOrEmpty("queue", ItemStack.CODEC).forEach(queue::add);
         recipeId = input.getStringOr("recipe", "");
         progress = input.getLongOr("progress", 0L);
         strokes = input.getIntOr("strokes", 0);
@@ -544,6 +595,8 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         ContainerHelper.saveAllItems(output, items);
+        var lots = output.list("queue", ItemStack.CODEC);
+        queue.forEach(lots::add);
         output.putString("recipe", recipeId);
         output.putLong("progress", progress);
         output.putInt("strokes", strokes);
