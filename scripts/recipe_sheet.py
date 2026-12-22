@@ -318,12 +318,13 @@ def ids(mod):
 
 MODS = {name: ids(name) for name in ("Kitchen", "Orchards", "Fields", "Pastures")}
 missing = {}
-# what the wandering trader sells, so these never require another mod
-PANTRY = set("salt paprika cloves nutmeg ground_cloves ground_nutmeg cumin_seeds black_pepper ground_cinnamon rice white_rice tomato "
-             "onion hops".split())
+# the wandering trader sells only what no Heirloom mod grows
+PANTRY = set("salt cloves nutmeg ground_cloves ground_nutmeg cumin_seeds cumin_jar".split())
 
 
 def needs(token):
+    if token == "paprika":
+        return "Fields"
     if token in PANTRY or token in VANILLA or token in GENERIC or token in MODS["Kitchen"]:
         return None
     for name in ("Orchards", "Fields", "Pastures"):
@@ -346,7 +347,7 @@ def main():
              "- Plates, bowls, cups, glasses and bottles come back after eating or drinking.",
              "- One meal buff and one drink buff at a time; a new one replaces the old.",
              "- Length follows effort: 1-2 ingredients 3 min, 3-4 ingredients 5 min, 5 or more 10 min.",
-             "- The trader sells only salt, spices, rice, tomatoes, onions and hops. \"Needs\" names the other Heirloom mods a dish "
+             "- The trader sells only salt, cloves, nutmeg and cumin. \"Needs\" names the other Heirloom mods a dish "
              "requires; without them, recipe viewers hide it.", ""]
     dishes = []
     for row in SHEET.strip().split("\n"):
