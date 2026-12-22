@@ -4,6 +4,7 @@ import com.itmecasey.barelycore.api.client.BarelyCoreClient;
 import com.itmecasey.heirloomkitchen.neoforge.Buffs;
 import com.itmecasey.heirloomkitchen.neoforge.KitchenContent;
 import com.itmecasey.heirloomkitchen.neoforge.Settings;
+import com.itmecasey.heirloomkitchen.neoforge.Sliced;
 import com.itmecasey.heirloomkitchen.neoforge.Spoilage;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -33,7 +34,7 @@ public final class KitchenClient {
     /** The buffs a dish gives, as a potion lists its effects, and whether it has gone stale. */
     private static void lines(ItemStack stack, List<Component> lines) {
         var level = Minecraft.getInstance().level;
-        if (level == null || !stack.has(KitchenContent.MEAL.get()) && !Settings.FOODS.containsKey(BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath())
+        if (level == null || !stack.has(KitchenContent.MEAL.get()) && !Settings.FOODS.containsKey(BuiltInRegistries.ITEM.getKey(Sliced.whole(stack).getItem()).getPath())
                 && !Spoilage.spoils(stack)) {
             return;
         }

@@ -48,7 +48,8 @@ The `HeirloomKitchen` global:
 | --- | --- |
 | `buildMeal(vessel, ids)` | The composed stack, or null. `vessel` is `"plate"`, `"empty_stew_bowl"`, `"empty_mug"` or `"empty_glass"`; a cup's drink is picked out of `ids`. A sliced part is written `heirloomkitchen:sliced/<mod>/<food>` |
 | `readMeal(stack)` | `vessel`, `drink`, `foods`, `parts` (main first), `name`, `stars`, `seasoned`; null when the stack is not a composed meal |
-| `foods()`, `food(id)` | Dish ids, and a dish's hunger, saturation, buff minutes and buffs |
+| `foods()` | The full id of every dish and drink, such as `heirloomkitchen:beef_stew` |
+| `food(id)` | `hunger`, `saturation`, `buffMinutes` and `buffs` for one of those ids (the namespace may be left out); null for anything else |
 | `grade(stack)`, `isStale(level, stack)`, `buffs(level, stack)` | What a stack counts as |
 | `stationAt(level, x, y, z)` | A station's contents |
 | `on("dishEaten" or "dishCooked", listener)` | Events |

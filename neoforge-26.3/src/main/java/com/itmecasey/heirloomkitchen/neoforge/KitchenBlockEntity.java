@@ -195,7 +195,7 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
         if (stale()) {
             match();
         }
-        return recipe != null && recipe.value().handsOn() && fits(recipe.value().result());
+        return recipe != null && recipe.value().handsOn() && fits();
     }
 
     /** One stroke of the prep tool; the last one makes the batch. */
@@ -222,22 +222,46 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
         server.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
     }
 
-    private boolean fits(ItemStackTemplate result) {
-        ItemStack made = result.create();
+    /** Whether the batch in the slots can go to the result slot: it is empty, or holds exactly the same dish. */
+    private boolean fits() {
         ItemStack there = items.get(OUTPUT);
-        return there.isEmpty() || ItemStack.isSameItem(there, made) && there.getCount() + made.getCount() <= there.getMaxStackSize();
+        if (there.isEmpty()) {
+            return true;
+        }
+        CookingRecipe.Plan plan = recipe.value().plan(input());
+        if (plan == null) {
+            return false;
+        }
+        ItemStack made = finished(plan);
+        return ItemStack.isSameItemSameComponents(there, made) && there.getCount() + made.getCount() <= there.getMaxStackSize();
+    }
+
+    /** The dish these ingredients make, graded and seasoned by them and stamped with its day. */
+    private ItemStack finished(CookingRecipe.Plan plan) {
+        CookingRecipe made = recipe.value();
+        ItemStack result = made.result().create();
+        int units = 0;
+        int stars = 0;
+        for (int i = 0; i < INPUTS; i++) {
+            if (i != plan.seasoning()) {
+                units += plan.take()[i];
+                stars += plan.take()[i] * Grade.of(items.get(INPUT + i));
+            }
+        }
+        if (units > 0 && !made.time().equals("chop")) {
+            Grade.mark(result, Math.round((float) stars / units), plan.seasoning() >= 0);
+        }
+        // stamped now, so that it compares equal to a batch already waiting from the same day
+        return Spoilage.age(result, level.getGameTime(), 0);
     }
 
     /** Takes the ingredients and puts the dish in the result slot, graded by what went in. */
     private void craft(ServerLevel server) {
-        CookingRecipe made = recipe.value();
-        CookingRecipe.Plan plan = made.plan(input());
-        ItemStack result = made.result().create();
-        if (plan == null || !fits(made.result())) {
+        CookingRecipe.Plan plan = recipe.value().plan(input());
+        if (plan == null || !fits()) {
             return;
         }
-        int units = 0;
-        int stars = 0;
+        ItemStack result = finished(plan);
         List<ItemStack> back = new ArrayList<>();
         for (int i = 0; i < INPUTS; i++) {
             ItemStack stack = items.get(INPUT + i);
@@ -246,21 +270,13 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
                 if (remainder != null) {
                     back.add(remainder.create());
                 }
-                if (i != plan.seasoning()) {
-                    units++;
-                    stars += Grade.of(stack);
-                }
             }
             stack.shrink(plan.take()[i]);
-        }
-        if (units > 0 && !made.time().equals("chop")) {
-            Grade.mark(result, Math.round((float) stars / units), plan.seasoning() >= 0);
         }
         ItemStack there = items.get(OUTPUT);
         if (there.isEmpty()) {
             items.set(OUTPUT, result);
         } else {
-            // a different grade joins the pile rather than stalling the station
             there.grow(result.getCount());
         }
         back.forEach(this::giveBack);
@@ -304,7 +320,7 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
             if (stale()) {
                 match();
             }
-            if (recipe != null && !recipe.value().handsOn() && fits(recipe.value().result()) && powered(server)
+            if (recipe != null && !recipe.value().handsOn() && fits() && powered(server)
                     && (station != Station.ICE_BOX || iceLeft > 0)) {
                 busy = true;
                 // long batches go on while the chunk is away

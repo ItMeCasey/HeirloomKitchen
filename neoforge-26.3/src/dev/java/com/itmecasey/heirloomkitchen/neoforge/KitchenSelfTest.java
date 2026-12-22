@@ -46,6 +46,7 @@ public final class KitchenSelfTest {
         cheese();
         dishesAndBuffs();
         grades();
+        mixedBatches();
         spoiling();
         storage();
         feast();
@@ -306,6 +307,43 @@ public final class KitchenSelfTest {
         fill(counter, null, flour, stack("butter", 1));
         tick(counter, 201);
         check.accept("ingredient grades average into the result", Grade.of(out(counter)) == 3);
+    }
+
+    /** A finished batch only joins a waiting one that is exactly the same. */
+    private static void mixedBatches() {
+        KitchenBlockEntity counter = place("kitchen_counter");
+        fill(counter, null, stack("flour_sack", 1), stack("butter", 1));
+        tick(counter, 201);
+        ItemStack first = out(counter).copy();
+        fill(counter, null, stack("flour_sack", 1), stack("butter", 1));
+        tick(counter, 201);
+        check.accept("an identical batch joins the one waiting", out(counter).getCount() == first.getCount() * 2);
+        ItemStack waiting = out(counter).copy();
+        ItemStack flour = Grade.mark(stack("flour_sack", 1), 5, false);
+        fill(counter, null, flour, stack("butter", 1));
+        tick(counter, 201);
+        check.accept("a better batch waits rather than taking the waiting stack's grade", ItemStack.matches(out(counter), waiting)
+                && counter.getItem(KitchenBlockEntity.INPUT).getCount() == 1);
+        counter.setItem(KitchenBlockEntity.OUTPUT, ItemStack.EMPTY);
+        tick(counter, 201);
+        check.accept("and is made with its own grade once the slot is clear", Grade.of(out(counter)) == 3);
+
+        KitchenBlockEntity oven = place("oven");
+        oven.setItem(KitchenBlockEntity.FUEL, stack("minecraft:coal", 1));
+        fill(oven, null, stack("pie_dough", 1), cut("minecraft:apple", 2), stack("minecraft:sugar", 1), stack("salt", 1));
+        tick(oven, 401);
+        fill(oven, null, stack("pie_dough", 1), cut("minecraft:apple", 2), stack("minecraft:sugar", 1));
+        int fuel = oven.data.get(1);
+        tick(oven, 1000);
+        check.accept("an unseasoned pie does not join a seasoned one, and no fuel is spent waiting",
+                out(oven).getCount() == 1 && out(oven).has(KitchenContent.SEASONED.get()) && oven.data.get(1) == fuel
+                        && !oven.getItem(KitchenBlockEntity.INPUT).isEmpty());
+
+        KitchenBlockEntity churn = place("kitchen_counter");
+        stand(churn, "mortar_and_pestle");
+        churn.setItem(KitchenBlockEntity.OUTPUT, Grade.mark(stack("flour_sack", 1), 5, false));
+        fill(churn, null, stack("minecraft:wheat", 3));
+        check.accept("hand work will not start on a different waiting stack", !churn.readyByHand());
     }
 
     private static void spoiling() {

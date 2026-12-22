@@ -1,5 +1,6 @@
 package com.itmecasey.heirloomkitchen.neoforge.script;
 
+import com.itmecasey.heirloomkitchen.ModInfo;
 import com.itmecasey.heirloomkitchen.neoforge.Buffs;
 import com.itmecasey.heirloomkitchen.neoforge.Grade;
 import com.itmecasey.heirloomkitchen.neoforge.KitchenBlockEntity;
@@ -86,14 +87,15 @@ public final class Scripts {
             return true;
         }
 
-        /** The ids of every food and drink. */
+        /** The full ids of every food and drink, such as {@code heirloomkitchen:beef_stew}, sorted. */
         public List<String> foods() {
-            return new ArrayList<>(Settings.FOODS.keySet());
+            return Settings.FOODS.keySet().stream().sorted().map(path -> ModInfo.ID + ":" + path).toList();
         }
 
         /** A dish's current numbers, or null: hunger, saturation, buffMinutes, buffs. */
         public Map<String, Object> food(String id) {
-            Settings.FoodNumbers numbers = Settings.FOODS.get(id.substring(id.indexOf(':') + 1));
+            Identifier name = Identifier.tryParse(id.contains(":") ? id : ModInfo.ID + ":" + id);
+            Settings.FoodNumbers numbers = name != null && name.getNamespace().equals(ModInfo.ID) ? Settings.FOODS.get(name.getPath()) : null;
             return numbers == null ? null : Map.of("hunger", numbers.hunger().get(), "saturation", numbers.saturation().get(),
                     "buffMinutes", numbers.minutes().get(), "buffs", numbers.buffs().get());
         }

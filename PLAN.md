@@ -7,10 +7,10 @@ Cooking stations and dishes with food bonuses.
 - License: MIT
 
 ## What it does
-Cooking stations and about 200 dishes and drinks with food bonuses.
+Cooking stations and about 250 dishes and drinks with food bonuses.
 
 ## Content
-14 stations reworked (2026-12-22) into 13 blocks and 9 tool items, about 200 dishes and drinks, signature effects and free-form dishes.
+14 stations reworked (2026-12-22) into 13 blocks and 9 tool items, about 250 dishes and drinks, signature effects and free-form dishes.
 
 - Blocks: butcher block, stove, oven, grill, kitchen counter, cellar barrel, wood smoker, still, aging rack, ice box, feast table, larder, spice rack.
 - Tool items, used at a block and part of its recipes, not consumed: knife, cooking pot, kettle, mixing bowl, whisk, butter churn, cheese press, fermenting crock, mortar and pestle.
@@ -43,6 +43,7 @@ Works alone on vanilla ingredients. Food spoils, with a config option to turn sp
 - Spices without the other mods: salt boiled from water on the stove (pot), nutmeg and cloves from jungle leaves, cumin seeds from grass; also the butcher villager and wandering trader.
 - Easy recipes cover the counter's hand work and the butcher block, not pot or kettle cooking.
 - Young cheese wheels, young whiskey and young rum are the first step of two step recipes.
+- A finished batch joins the result slot only when it is exactly the same stack (grade, seasoning and day); otherwise the station waits for the slot to be emptied, spending no fuel.
 - Food is stamped with its day when carried or in kitchen storage; food in other chests starts aging once seen. Underground slows carried and larder food, not ordinary chests.
 - Arc Effects is not used: none of its presets fits a chopping crumb or a tool stroke, so this mod has no setting for it.
 

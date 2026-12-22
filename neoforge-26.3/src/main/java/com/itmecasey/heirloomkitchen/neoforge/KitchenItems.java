@@ -83,6 +83,7 @@ public final class KitchenItems {
                 if (consumable != null) {
                     consumable.onConsumeEffects().forEach(effect -> effect.apply(level, eaten, player));
                 }
+                Buffs.eatSliced(player, eaten);
                 Scripts.eaten(player, eaten);
             }
             return left;

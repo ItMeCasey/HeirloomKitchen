@@ -19,7 +19,7 @@
 
 ## Summary
 
-> About 200 dishes and drinks, hands-on prep, cooking and aging stations, meal buffs, cheese wheels, a feast table and spoilage.
+> About 250 dishes and drinks, hands-on prep, cooking and aging stations, meal buffs, cheese wheels, a feast table and spoilage.
 
 ## Description
 

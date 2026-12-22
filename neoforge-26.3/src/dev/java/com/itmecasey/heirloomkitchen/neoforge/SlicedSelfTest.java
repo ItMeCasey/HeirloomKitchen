@@ -1,5 +1,6 @@
 package com.itmecasey.heirloomkitchen.neoforge;
 
+import com.itmecasey.heirloomkitchen.neoforge.script.Scripts;
 import com.mojang.brigadier.StringReader;
 import java.util.ArrayList;
 import java.util.List;
@@ -11,6 +12,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -35,6 +37,8 @@ final class SlicedSelfTest {
         check = report;
         recipesNeedSlices();
         anyFood();
+        slicedBuffs();
+        scriptIds();
         onlyFoodOnPlates();
         counterTools();
     }
@@ -146,6 +150,34 @@ final class SlicedSelfTest {
         ItemStack out = block.take();
         check.accept("the block slices a food with no chopping recipe", laid
                 && ItemStack.isSameItemSameComponents(out, sliced("minecraft:cooked_porkchop")));
+    }
+
+    private static void slicedBuffs() {
+        long now = level.getGameTime();
+        ItemStack dish = Grade.mark(stack("beef_stew"), 5, true);
+        ItemStack slice = Sliced.of(dish);
+        List<Buffs.Buff> wanted = Buffs.of(dish, now);
+        check.accept("a sliced dish has the whole dish's buffs, grade and seasoning", !wanted.isEmpty() && Buffs.of(slice, now).equals(wanted));
+        ServerPlayer player = FakePlayerFactory.getMinecraft(level);
+        player.removeAllEffects();
+        player.getPersistentData().remove("heirloomkitchen");
+        player.getFoodData().setFoodLevel(2);
+        slice.finishUsingItem(level, player);
+        check.accept("eating it gives them", player.hasEffect(MobEffects.STRENGTH)
+                && player.getEffect(MobEffects.STRENGTH).getDuration() == wanted.get(0).ticks());
+        Buffs.eat(player, stack("sourdough"));
+        check.accept("and they take the meal buff's place", !player.hasEffect(MobEffects.STRENGTH));
+        check.accept("a sliced vanilla food gives no buff", Buffs.of(sliced("minecraft:apple"), now).isEmpty());
+        player.removeAllEffects();
+    }
+
+    private static void scriptIds() {
+        Scripts.Api api = new Scripts.Api("SERVER");
+        List<String> ids = api.foods();
+        check.accept("scripts get " + ids.size() + " full dish ids", ids.size() == Foods.all().size()
+                && ids.stream().allMatch(id -> BuiltInRegistries.ITEM.containsKey(Identifier.parse(id)) && id.startsWith("heirloomkitchen:")));
+        check.accept("and read a dish by them, not another mod's", api.food("heirloomkitchen:beef_stew") != null
+                && api.food("beef_stew") != null && api.food("minecraft:beef_stew") == null);
     }
 
     private static void onlyFoodOnPlates() {

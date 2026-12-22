@@ -37,8 +37,9 @@ public final class Buffs {
         if (meal != null) {
             return ofMeal(stack, meal, gameTime);
         }
-        String id = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
-        Settings.FoodNumbers numbers = Settings.FOODS.get(id);
+        // sliced food gives what the whole one gives, with its own grade, seasoning and age
+        Identifier id = BuiltInRegistries.ITEM.getKey(Sliced.whole(stack).getItem());
+        Settings.FoodNumbers numbers = id.getNamespace().equals(ModInfo.ID) ? Settings.FOODS.get(id.getPath()) : null;
         List<Buff> buffs = new ArrayList<>();
         if (numbers == null || Spoilage.stale(stack, gameTime)) {
             return buffs;
@@ -100,6 +101,15 @@ public final class Buffs {
             drank(player, now);
         }
         Scripts.eaten(player, stack);
+    }
+
+    /** Eating a slice gives the whole dish's buffs, in the meal place; only food is ever sliced. */
+    static void eatSliced(ServerPlayer player, ItemStack stack) {
+        long now = player.level().getGameTime();
+        List<Buff> buffs = of(stack, now);
+        if (!buffs.isEmpty()) {
+            give(player, "meal", buffs, now);
+        }
     }
 
     /** What eating or drinking one of a dish does: hunger, buffs and, for alcohol, the count toward a wobble. */
