@@ -54,6 +54,8 @@ public final class ChopTour {
                 planned = true;
                 if (System.getenv("HEIRLOOMKITCHEN_TOUR").equals("todos")) {
                     TodoTour.plan(y);
+                } else if (System.getenv("HEIRLOOMKITCHEN_TOUR").equals("fixes")) {
+                    FixTour.plan(y);
                 } else {
                     plan();
                 }
