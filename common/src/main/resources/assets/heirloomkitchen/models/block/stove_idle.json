@@ -1,0 +1,173 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "body": "minecraft:block/smooth_stone",
+  "top": "minecraft:block/iron_block",
+  "door": "minecraft:block/furnace_front",
+  "fire": "minecraft:block/furnace_front_on",
+  "knob": "minecraft:block/coal_block",
+  "particle": "minecraft:block/smooth_stone"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "to": [
+    16,
+    13,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#body"
+    },
+    "south": {
+     "texture": "#body"
+    },
+    "east": {
+     "texture": "#body"
+    },
+    "west": {
+     "texture": "#body"
+    },
+    "up": {
+     "texture": "#body"
+    },
+    "down": {
+     "texture": "#body"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    13,
+    0
+   ],
+   "to": [
+    16,
+    14,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#top"
+    },
+    "south": {
+     "texture": "#top"
+    },
+    "east": {
+     "texture": "#top"
+    },
+    "west": {
+     "texture": "#top"
+    },
+    "up": {
+     "texture": "#top"
+    },
+    "down": {
+     "texture": "#top"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    14,
+    3
+   ],
+   "to": [
+    7,
+    15,
+    7
+   ],
+   "faces": {
+    "north": {
+     "texture": "#knob"
+    },
+    "south": {
+     "texture": "#knob"
+    },
+    "east": {
+     "texture": "#knob"
+    },
+    "west": {
+     "texture": "#knob"
+    },
+    "up": {
+     "texture": "#knob"
+    },
+    "down": {
+     "texture": "#knob"
+    }
+   }
+  },
+  {
+   "from": [
+    9,
+    14,
+    9
+   ],
+   "to": [
+    13,
+    15,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#knob"
+    },
+    "south": {
+     "texture": "#knob"
+    },
+    "east": {
+     "texture": "#knob"
+    },
+    "west": {
+     "texture": "#knob"
+    },
+    "up": {
+     "texture": "#knob"
+    },
+    "down": {
+     "texture": "#knob"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    2,
+    0
+   ],
+   "to": [
+    13,
+    9,
+    1
+   ],
+   "faces": {
+    "north": {
+     "texture": "#door"
+    },
+    "south": {
+     "texture": "#door"
+    },
+    "east": {
+     "texture": "#door"
+    },
+    "west": {
+     "texture": "#door"
+    },
+    "up": {
+     "texture": "#door"
+    },
+    "down": {
+     "texture": "#door"
+    }
+   }
+  }
+ ]
+}

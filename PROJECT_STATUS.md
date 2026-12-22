@@ -1,11 +1,17 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-22
-Summary: Cooking stations and dishes with food bonuses.
+Summary: Art made and stations and foods registered on NeoForge 26.3; no mechanics yet.
 Spend: none
+
+## Artwork
+- [~] Food, drink and empty container sprites, unapproved by Casey (w:4)
+- [~] Station models, unapproved (w:3)
 
 ## Foundation
 - [x] Repository, pinned scaffold and Command Center entry (w:1)
+- [~] Stations and foods registered with art, unseen by Casey in game (w:3)
+- [ ] Cooking, food bonuses and spoilage (w:5)
 
 ## First iteration
 - [ ] Feature code (w:5)

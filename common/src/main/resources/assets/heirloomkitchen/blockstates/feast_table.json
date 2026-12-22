@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "stage=0": {
+   "model": "heirloomkitchen:block/feast_table_idle"
+  },
+  "stage=1": {
+   "model": "heirloomkitchen:block/feast_table_busy"
+  }
+ }
+}
