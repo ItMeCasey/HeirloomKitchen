@@ -432,7 +432,8 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
         for (int i = 0; i < items.size(); i++) {
             items.set(i, aged(items.get(i), now, shift));
         }
-        queue.replaceAll(lot -> aged(lot, now, shift));
+        long by = shift;
+        queue.replaceAll(lot -> aged(lot, now, by));
     }
 
     /** One stack after aging, leaving its bowl or bucket behind if it spoiled. */
