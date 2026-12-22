@@ -1,6 +1,7 @@
 package com.itmecasey.heirloomkitchen.neoforge;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -17,6 +18,9 @@ public final class ButcherBlockEntity extends BlockEntity {
     private int chops;
     private int needed;
     private long lastChop;
+    /** Who last chopped, and which side of the block they stood on, so their arms and the cuts face them. */
+    private int chopper = -1;
+    private Direction side = Direction.NORTH;
 
     public ButcherBlockEntity(BlockPos pos, BlockState state) {
         super(ButcherContent.BLOCK_ENTITY.get(), pos, state);
@@ -37,6 +41,19 @@ public final class ButcherBlockEntity extends BlockEntity {
 
     public long lastChop() {
         return lastChop;
+    }
+
+    public int chopper() {
+        return chopper;
+    }
+
+    public Direction side() {
+        return side;
+    }
+
+    void face(Direction towards, int entityId) {
+        side = towards;
+        chopper = entityId;
     }
 
     void place(ItemStack stack, int chopsNeeded) {
@@ -77,6 +94,8 @@ public final class ButcherBlockEntity extends BlockEntity {
         chops = input.getIntOr("chops", 0);
         needed = input.getIntOr("needed", 0);
         lastChop = input.getLongOr("last_chop", 0L);
+        chopper = input.getIntOr("chopper", -1);
+        side = Direction.from2DDataValue(input.getIntOr("side", 0));
     }
 
     @Override
@@ -88,6 +107,8 @@ public final class ButcherBlockEntity extends BlockEntity {
         output.putInt("chops", chops);
         output.putInt("needed", needed);
         output.putLong("last_chop", lastChop);
+        output.putInt("chopper", chopper);
+        output.putInt("side", side.get2DDataValue());
     }
 
     @Override

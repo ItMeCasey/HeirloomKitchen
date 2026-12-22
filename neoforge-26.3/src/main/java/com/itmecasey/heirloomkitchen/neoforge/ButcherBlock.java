@@ -45,6 +45,7 @@ public final class ButcherBlock extends StationBlock implements EntityBlock {
         }
         if (knife && !block.food().isEmpty()) {
             if (block.needed() > 0) {
+                block.face(player.getDirection().getOpposite(), player.getId());
                 chop(server, pos, block);
             }
             return InteractionResult.SUCCESS_SERVER;
@@ -52,6 +53,7 @@ public final class ButcherBlock extends StationBlock implements EntityBlock {
         if (block.food().isEmpty() && !held.isEmpty()) {
             Optional<RecipeHolder<ChoppingRecipe>> recipe = recipe(server, held);
             if (recipe.isPresent()) {
+                block.face(player.getDirection().getOpposite(), -1);
                 block.place(held.consumeAndReturn(1, player), recipe.get().value().chops());
                 server.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 1.0F, 0.9F);
                 return InteractionResult.SUCCESS_SERVER;

@@ -113,6 +113,10 @@ public final class ChopTour {
         then(1, () -> shot("knife_raised"));
         then(40, () -> server(server -> chop(server, 8)));
         then(3, () -> shot("knife_down"));
+        // as the player chopping sees it
+        then(10, () -> commands("tp @p 8.5 " + y + " 0.85 0 48"));
+        then(30, () -> server(server -> chop(server, 8)));
+        then(3, () -> shot("player_view"));
         then(20, () -> {
             String[] names = {"spice_rack", "larder", "wood_smoker", "ice_box", "aging_rack", "stove", "oven", "grill",
                     "kitchen_counter", "cellar_barrel", "still", "feast_table", "cheddar_wheel", "brie_wheel"};
@@ -146,7 +150,9 @@ public final class ChopTour {
 
     private static void chop(MinecraftServer server, int x) {
         BlockPos pos = new BlockPos(x, y, 2);
-        ButcherBlock.chop(server.overworld(), pos, (ButcherBlockEntity) server.overworld().getBlockEntity(pos));
+        ButcherBlockEntity block = (ButcherBlockEntity) server.overworld().getBlockEntity(pos);
+        block.face(net.minecraft.core.Direction.NORTH, server.getPlayerList().getPlayers().get(0).getId());
+        ButcherBlock.chop(server.overworld(), pos, block);
     }
 
     private static void then(int delay, Runnable action) {
