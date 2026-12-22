@@ -104,14 +104,14 @@ public final class ChopTour {
         then(30, () -> shot("chop_stages"));
         then(5, () -> server(server -> chop(server, 0)));
         then(2, () -> shot("chop_stroke"));
-        // close up, from the player's side of the block
+        // a lone block, seen low and square to the blade
         then(20, () -> {
-            server(server -> put(server, 0, Items.APPLE.getDefaultInstance(), 1));
-            commands("tp @p 0.5 " + (y + 1) + " 0.9 0 56");
+            commands("setblock 8 " + y + " 2 heirloomkitchen:butcher_block[facing=north]", "tp @p 9.75 " + y + " 1.5 51 27");
+            server(server -> put(server, 8, Items.APPLE.getDefaultInstance(), 0));
         });
-        then(20, () -> server(server -> chop(server, 0)));
+        then(40, () -> server(server -> chop(server, 8)));
         then(1, () -> shot("knife_raised"));
-        then(20, () -> server(server -> chop(server, 0)));
+        then(40, () -> server(server -> chop(server, 8)));
         then(3, () -> shot("knife_down"));
         then(20, () -> {
             String[] names = {"spice_rack", "larder", "wood_smoker", "ice_box", "aging_rack", "stove", "oven", "grill",
@@ -125,7 +125,7 @@ public final class ChopTour {
                     commands("setblock " + x + " " + (y + 1) + " " + z + " heirloomkitchen:" + names[i] + "[facing=north,half=upper]");
                 }
             }
-            commands("fill -2 " + y + " 2 1 " + y + " 2 minecraft:air", "tp @p 0.0 " + (y + 1) + " -1.0 0 14");
+            commands("fill -2 " + y + " 2 1 " + y + " 2 minecraft:air", "setblock 8 " + y + " 2 minecraft:air", "tp @p 0.0 " + (y + 1) + " -1.0 0 14");
         });
         then(60, () -> shot("stations"));
         then(20, () -> {

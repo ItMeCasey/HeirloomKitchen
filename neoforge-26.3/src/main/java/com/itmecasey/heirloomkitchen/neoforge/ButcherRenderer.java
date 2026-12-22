@@ -26,8 +26,8 @@ public final class ButcherRenderer implements BlockEntityRenderer<ButcherBlockEn
     private static final float SIZE = 0.72F;
     private static final float STROKE_TICKS = 7.0F;
     private static final float KNIFE = 0.75F;
-    /** How high the knife's icon center sits when the cutting edge, about 0.14 of its size below it, meets the food. */
-    private static final float EDGE = KNIFE * 0.14F;
+    /** How high the knife's icon center sits when the cutting edge, about 0.18 of its size below it, meets the food. */
+    private static final float EDGE = KNIFE * 0.177F;
 
     public static final class State extends BlockEntityRenderState {
         Direction facing = Direction.NORTH;
