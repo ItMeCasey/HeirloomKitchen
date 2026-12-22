@@ -3,7 +3,7 @@
 - Plates, bowls, cups, glasses and bottles come back after eating or drinking.
 - One meal buff and one drink buff at a time; a new one replaces the old.
 - Length follows effort: 1-2 ingredients 3 min, 3-4 ingredients 5 min, 5 or more 10 min.
-- The trader sells only salt, cloves, nutmeg and cumin. "Needs" names the other Heirloom mods a dish requires; without them, recipe viewers hide it.
+- The wandering trader and the butcher villager sell only salt, cloves, nutmeg and cumin. "Needs" names the other Heirloom mods a dish requires; without them, recipe viewers hide it.
 
 
 ## Cheese and dairy
