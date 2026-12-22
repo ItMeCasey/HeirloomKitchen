@@ -7,6 +7,8 @@ from PIL import Image, ImageDraw
 
 ART = Path(__file__).resolve().parent.parent
 URL = "https://backblaze.pixellab.ai/file/pixellab-characters/objects/36262a20-cef9-4b5c-9383-e88225a38f12/{}/rotations/frame_{}.png"
+# repainted by hand after download; keep the local file
+HAND_EDITED = {"empty_mug"}
 BATCHES = {
     "bakes": ("5f983718-2dd4-49bc-a1e7-f85cc6677677", """rye_bread corn_flatbread sourdough oat_bread herb_focaccia pretzel bagel naan tortillas
         cornbread cinnamon_bread banana_bread apple_pie cherry_pie blueberry_pie pecan_pie lemon_meringue_pie peach_tart strawberry_tart
@@ -45,7 +47,11 @@ for batch, (obj, names) in BATCHES.items():
         request = urllib.request.Request(URL.format(obj, i), headers={"User-Agent": "Mozilla/5.0"})
         im = Image.open(io.BytesIO(urllib.request.urlopen(request).read())).convert("RGBA")
         folder = "empty" if name.startswith("empty_") else "drink" if batch == "drinks" else "food"
-        im.save(ART / "items" / folder / f"{name}.png")
+        out = ART / "items" / folder / f"{name}.png"
+        if name in HAND_EDITED:
+            im = Image.open(out).convert("RGBA")
+        else:
+            im.save(out)
         x, y = i % 8 * 120, i // 8 * 120
         sheet.alpha_composite(im.resize((96, 96), Image.NEAREST), (x + 12, y + 4))
         draw.text((x + 4, y + 104), name, fill="white")
