@@ -46,7 +46,7 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 /** Registers everything listed in {@code content.json}, which scripts/gen_assets.py writes from the art. Mechanics live with their blocks. */
 public final class Content {
     private static final java.util.Set<String> TOOLS = java.util.Set.of("knife", "cheese_knife", "cooking_pot", "kettle",
-            "whisk", "fermenting_crock", "mortar_and_pestle");
+            "whisk", "fermenting_crock");
     public static final List<Supplier<Block>> BLOCKS = new ArrayList<>();
     public static final List<Supplier<Item>> ITEMS = new ArrayList<>();
 

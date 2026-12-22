@@ -181,7 +181,7 @@ final class SlicedSelfTest {
         level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(3)).forEach(ItemEntity::discard);
         level.setBlockAndUpdate(pos, Content.block("kitchen_counter").defaultBlockState());
         KitchenBlockEntity counter = (KitchenBlockEntity) level.getBlockEntity(pos);
-        for (String tool : List.of("mixing_bowl", "butter_churn", "cheese_press")) {
+        for (String tool : List.of("mixing_bowl", "butter_churn", "cheese_press", "mortar_and_pestle")) {
             Block block = Content.block(tool);
             level.setBlockAndUpdate(pos.above(), block.defaultBlockState());
             var shape = level.getBlockState(pos.above()).getShape(level, pos.above());

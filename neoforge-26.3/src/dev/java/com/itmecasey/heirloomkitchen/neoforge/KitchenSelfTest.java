@@ -195,14 +195,15 @@ public final class KitchenSelfTest {
 
     private static void handWork() {
         KitchenBlockEntity counter = place("kitchen_counter");
-        fill(counter, "mortar_and_pestle", stack("minecraft:wheat", 3));
+        stand(counter, "mortar_and_pestle");
+        fill(counter, null, stack("minecraft:wheat", 3));
         tick(counter, 500);
         check.accept("hand work does not finish by itself", out(counter).isEmpty() && counter.readyByHand());
         for (int i = 0; i < 4; i++) {
             counter.stroke(level);
         }
         check.accept("four strokes of the mortar grind flour", is(out(counter), "flour_sack")
-                && is(counter.getItem(KitchenBlockEntity.TOOL), "mortar_and_pestle"));
+                && is(counter.tool(), "mortar_and_pestle"));
         KitchenBlockEntity churn = place("kitchen_counter");
         stand(churn, "butter_churn");
         fill(churn, null, stack("minecraft:milk_bucket", 1));

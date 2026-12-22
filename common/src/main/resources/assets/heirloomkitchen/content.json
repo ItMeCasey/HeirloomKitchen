@@ -179,6 +179,11 @@
    "id": "cheese_press",
    "type": "countertool",
    "item": true
+  },
+  {
+   "id": "mortar_and_pestle",
+   "type": "countertool",
+   "item": true
   }
  ],
  "items": [
@@ -461,7 +466,6 @@
   "fermenting_crock",
   "kettle",
   "knife",
-  "mortar_and_pestle",
   "rennet",
   "whisk",
   "black_pepper_jar",

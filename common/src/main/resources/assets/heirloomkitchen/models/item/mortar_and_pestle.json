@@ -1,6 +1,22 @@
 {
- "parent": "minecraft:item/generated",
- "textures": {
-  "layer0": "heirloomkitchen:item/mortar_and_pestle"
+ "parent": "heirloomkitchen:block/mortar_and_pestle_idle",
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    4.6,
+    0
+   ],
+   "scale": [
+    1.15,
+    1.15,
+    1.15
+   ]
+  }
  }
 }

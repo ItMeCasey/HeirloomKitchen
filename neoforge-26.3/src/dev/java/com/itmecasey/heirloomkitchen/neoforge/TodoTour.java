@@ -73,8 +73,8 @@ public final class TodoTour {
         for (int i = 0; i < whole.length; i++) {
             held.setItem(9 + i, stack(whole[i]));
         }
-        String[] blocks = {"mixing_bowl", "butter_churn", "cheese_press", "cheddar_wheel", "brie_wheel", "kitchen_counter",
-                "spice_rack", "larder", "stove"};
+        String[] blocks = {"mixing_bowl", "butter_churn", "cheese_press", "mortar_and_pestle", "cheddar_wheel", "brie_wheel",
+                "kitchen_counter", "spice_rack", "larder"};
         for (int i = 0; i < blocks.length; i++) {
             held.setItem(18 + i, stack(blocks[i]));
         }
@@ -140,6 +140,7 @@ public final class TodoTour {
             commands("setblock 1 " + (y + 1) + " 2 heirloomkitchen:mixing_bowl[facing=north]",
                     "setblock 0 " + (y + 1) + " 2 heirloomkitchen:butter_churn[facing=north]",
                     "setblock -1 " + (y + 1) + " 2 heirloomkitchen:cheese_press[facing=north]",
+                    "setblock -2 " + (y + 1) + " 2 heirloomkitchen:mortar_and_pestle[facing=north]",
                     "gamemode creative @p", "tp @p -0.2 " + (y + 0.9) + " 0.1 0 30");
             server(server -> {
                 counter(server, 1).setItem(KitchenBlockEntity.INPUT, stack("minecraft:egg"));
@@ -148,13 +149,16 @@ public final class TodoTour {
                 counter(server, 0).setItem(KitchenBlockEntity.INPUT, stack("minecraft:milk_bucket"));
                 counter(server, -1).setItem(KitchenBlockEntity.INPUT, stack("curds"));
                 counter(server, -1).setItem(KitchenBlockEntity.INPUT + 1, stack("salt"));
-                counter(server, -2).setItem(KitchenBlockEntity.TOOL, stack("mortar_and_pestle"));
+                ItemStack wheat = stack("minecraft:wheat");
+                wheat.setCount(3);
+                counter(server, -2).setItem(KitchenBlockEntity.INPUT, wheat);
             });
         });
         then(40, () -> shot("todo_counter_tools"));
         then(5, () -> server(server -> {
             counter(server, 0).stroke(server.overworld());
             counter(server, -1).stroke(server.overworld());
+            counter(server, -2).stroke(server.overworld());
             counter(server, 1).stroke(server.overworld());
         }));
         then(4, () -> shot("todo_counter_working"));

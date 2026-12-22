@@ -21,7 +21,7 @@ Spend: none
 ## First iteration
 - [x] Feature code (w:5)
 - [x] Headless self test passes locally (w:2)
-- [x] Playthrough fixes: sliced food, recipes needing it, isometric block icons, food-only plates, counter tools (w:3)
+- [x] Playthrough fixes: sliced food, recipes needing it, isometric block icons, food-only plates, counter tools including the mortar (w:3)
 - [~] Casey has played it and approved it (w:1)
 
 ## Branding and listing

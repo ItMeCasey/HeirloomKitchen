@@ -29,7 +29,7 @@ MATERIALS = {
     "rind_red": ((170, 44, 40), "speckle"), "meat": ((150, 56, 44), "speckle"), "sausage": ((128, 52, 36), "speckle"),
     "ham": ((196, 110, 96), "speckle"), "bread": ((204, 142, 66), "speckle"), "crust": ((160, 98, 40), "speckle"),
     "fish": ((140, 154, 170), "speckle"), "apple": ((190, 40, 38), "speckle"), "green": ((92, 140, 56), "speckle"),
-    "stoneware": ((214, 200, 170), "speckle"), "stripe": ((74, 108, 158), "speckle"), "batter": ((246, 224, 160), "speckle"),
+    "stoneware": ((214, 200, 170), "speckle"), "granite": ((138, 138, 144), "speckle"), "stripe": ((74, 108, 158), "speckle"), "batter": ((246, 224, 160), "speckle"),
     "carrot": ((232, 130, 36), "speckle"), "salt": ((236, 240, 244), "speckle"), "milk": ((240, 244, 248), "speckle"),
     "spice_red": ((186, 44, 30), "speckle"), "spice_gold": ((222, 160, 36), "speckle"), "spice_brown": ((132, 84, 46), "speckle"),
 }
@@ -558,7 +558,26 @@ def cheese_press():
     return e, up, down
 
 
-COUNTER_TOOLS = (mixing_bowl, butter_churn, cheese_press)
+def mortar_and_pestle():
+    # a thick stone bowl on a narrow foot, grain in it, the pestle leaning at rest or held upright and ground down
+    e = disc(8, 8, 2.6, 0, 1.2, "granite")
+    for y0, y1, r in ((1.2, 3, 2.9), (3, 5.2, 3.4)):
+        e += [box(8 - r * 0.6, y0, 8 - r, 8 + r * 0.6, y1, 8 - r + 1.4, "granite"),
+              box(8 - r * 0.6, y0, 8 + r - 1.4, 8 + r * 0.6, y1, 8 + r, "granite"),
+              box(8 - r, y0, 8 - r * 0.6, 8 - r + 1.4, y1, 8 + r * 0.6, "granite"),
+              box(8 + r - 1.4, y0, 8 - r * 0.6, 8 + r, y1, 8 + r * 0.6, "granite")]
+        for x in (8 - r * 0.6 - 0.6, 8 + r * 0.6 - 0.8):
+            for z in (8 - r * 0.6 - 0.6, 8 + r * 0.6 - 0.8):
+                e.append(box(x, y0 + 0.02, z, x + 1.4, y1 - 0.02, z + 1.4, "granite"))
+    e += disc(8, 8, 1.8, 1.22, 2.4, "board")
+    # the pestle is a short stack of steps, so that it leans without a rotated box
+    up = [box(8.4, 2.4, 7.2, 10, 3.8, 8.8, "pale"), box(9.2, 3.8, 7.4, 10.4, 5.4, 8.6, "pale"),
+          box(9.8, 5.4, 7.4, 11, 7, 8.6, "pale"), box(10.4, 7, 7.4, 11.6, 8, 8.6, "pale")]
+    down = [box(6.4, 2.4, 7.2, 8, 3.6, 8.8, "pale"), box(6.6, 3.6, 7.4, 7.8, 8.6, 8.6, "pale")]
+    return e, up, down
+
+
+COUNTER_TOOLS = (mixing_bowl, butter_churn, cheese_press, mortar_and_pestle)
 
 
 def lowered(elements):

@@ -105,8 +105,8 @@ Plates, bowls and cups
 - Only food goes on. Refused: empty vessels, composed meals, drinks (except the one drink of a cup), and every dish whose picture is a vessel with food in it (tag `meal/in_vessel`). That includes roast chicken, mashed potatoes, the salads, soups, stews and jams. A cup's picture shows its drink as color only.
 
 Counter tools
-- Mixing bowl, butter churn and cheese press are blocks that stand on the kitchen counter; the counter uses them as its tool and clicking them is clicking the counter. They break if the counter goes, and a recipe grid hands them back. One found in an old counter's tool slot is set on top.
+- Mixing bowl, butter churn, cheese press and mortar and pestle are blocks that stand on the kitchen counter; the counter uses them as its tool and clicking them is clicking the counter. They break if the counter goes, and a recipe grid hands them back. One found in an old counter's tool slot is set on top.
 
 Icons
-- Cheese wheels and the three counter tools show their block model in the inventory. Young (unaged) wheels are items only and keep their flat picture.
+- Cheese wheels and the four counter tools show their block model in the inventory. Young (unaged) wheels are items only and keep their flat picture.
 

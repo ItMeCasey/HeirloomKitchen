@@ -20,7 +20,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * A mixing bowl, butter churn or cheese press standing on the kitchen counter. The counter below does the work with it as
+ * A mixing bowl, butter churn, cheese press or mortar and pestle standing on the kitchen counter. The counter below does the work with it as
  * its tool; clicking the tool is clicking the counter. The counter's top is a pixel under the block, so the model and the
  * shape reach a pixel down.
  */
@@ -34,6 +34,7 @@ public final class CounterToolBlock extends StationBlock {
         shape = switch (id) {
             case "mixing_bowl" -> Block.box(3, -1, 3, 13, 5, 13);
             case "butter_churn" -> Block.box(4, -1, 4, 12, 15, 12);
+            case "mortar_and_pestle" -> Block.box(4, -1, 4, 12, 7, 12);
             default -> Block.box(2, -1, 3, 14, 15, 13);
         };
     }

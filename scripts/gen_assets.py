@@ -9,7 +9,7 @@ m = Mod("heirloomkitchen", "Heirloom Kitchen")
 BLOCKS = ("butcher_block stove oven grill kitchen_counter cellar_barrel wood_smoker still aging_rack ice_box feast_table "
           "larder spice_rack").split()
 # stand on the kitchen counter, a pixel down from their block
-COUNTER_TOOLS = ("mixing_bowl", "butter_churn", "cheese_press")
+COUNTER_TOOLS = ("mixing_bowl", "butter_churn", "cheese_press", "mortar_and_pestle")
 TALL = ("larder", "wood_smoker", "ice_box", "aging_rack")
 WHEELS = [png.stem for png in sorted((ART / "items/wheels").glob("*.png"))]
 for ident in BLOCKS + WHEELS:

@@ -146,7 +146,8 @@ public final class ChopTour {
                     "setblock -2 " + y + " 2 heirloomkitchen:stove[facing=north]",
                     "tp @p 0.0 " + (y + 0.6) + " 0.0 0 28");
             server(server -> {
-                station(server, 1).setItem(KitchenBlockEntity.TOOL, stack("mortar_and_pestle"));
+                server.overworld().setBlockAndUpdate(station(server, 1).getBlockPos().above(),
+                        Content.block("mortar_and_pestle").defaultBlockState());
                 station(server, 1).setItem(KitchenBlockEntity.INPUT, new ItemStack(Items.WHEAT, 6));
                 station(server, 0).setItem(KitchenBlockEntity.TOOL, stack("mixing_bowl"));
                 station(server, 0).setItem(KitchenBlockEntity.INPUT, new ItemStack(Items.EGG));

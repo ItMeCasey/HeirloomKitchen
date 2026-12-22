@@ -89,7 +89,7 @@ public final class KitchenItems {
         }
     }
 
-    /** A mixing bowl, churn or press: stands on the kitchen counter, and a recipe in the grid hands it back. */
+    /** A mixing bowl, churn, press or mortar: stands on the kitchen counter, and a recipe in the grid hands it back. */
     public static final class CounterTool extends BlockItem {
         public CounterTool(Block block, Properties properties) {
             super(block, properties);

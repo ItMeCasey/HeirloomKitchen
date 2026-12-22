@@ -104,8 +104,8 @@ class Mod:
         turns = (("north", 0), ("east", 90), ("south", 180), ("west", 270))
         self.variants(ident, {f"facing={face},stage={i}": {"model": model, **({"y": y} if y else {})}
                               for face, y in turns for i, model in enumerate(models)})
-        # the bowl is low and small, so it is drawn larger and moved up to the middle of the slot
-        lift, size = (5.8, 1.15) if ident == "mixing_bowl" else (0, 0.78)
+        # the bowl and mortar are low and small, so they are drawn larger and moved up to the middle of the slot
+        lift, size = {"mixing_bowl": (5.8, 1.15), "mortar_and_pestle": (4.6, 1.15)}.get(ident, (0, 0.78))
         display = {"gui": {"rotation": [30, 225, 0], "translation": [0, lift, 0], "scale": [size, size, size]}}
         self.write(f"models/item/{ident}.json", {"parent": models[0], "display": display})
         self.blocks.append({"id": ident, "type": "countertool", "item": True})
