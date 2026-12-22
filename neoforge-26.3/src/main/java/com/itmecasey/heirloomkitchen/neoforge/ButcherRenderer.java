@@ -32,7 +32,7 @@ public final class ButcherRenderer implements BlockEntityRenderer<ButcherBlockEn
     /** How long the chopper's arms and knife stay after a stroke. */
     private static final float ARMS_TICKS = 30.0F;
     private static final float ARM_LENGTH = 0.62F;
-    private static final float ARM_WIDTH = 0.2F;
+    private static final float ARM_WIDTH = 0.17F;
     private static final float KNIFE = 0.75F;
     /** How high the knife's icon center sits when the cutting edge, about 0.18 of its size below it, meets the food. */
     private static final float EDGE = KNIFE * 0.177F;
@@ -168,10 +168,10 @@ public final class ButcherRenderer implements BlockEntityRenderer<ButcherBlockEn
             float width = slim ? ARM_WIDTH * 0.75F : ARM_WIDTH;
             int pixels = slim ? 3 : 4;
             // right arm, then its sleeve; left arm, then its sleeve: where each starts on a 64x64 skin
-            arm(buffer, at, grip, new Vector3f(0.62F, 0.52F, 0.95F), width, pixels, 40, 16, light);
-            arm(buffer, at, grip, new Vector3f(0.62F, 0.52F, 0.95F), width * 1.1F, pixels, 40, 32, light);
-            arm(buffer, at, hold, new Vector3f(-0.62F, 0.52F, 0.95F), width, pixels, 32, 48, light);
-            arm(buffer, at, hold, new Vector3f(-0.62F, 0.52F, 0.95F), width * 1.1F, pixels, 48, 48, light);
+            arm(buffer, at, grip, new Vector3f(0.5F, 0.22F, 1.05F), width, pixels, 40, 16, light);
+            arm(buffer, at, grip, new Vector3f(0.5F, 0.22F, 1.05F), width * 1.1F, pixels, 40, 32, light);
+            arm(buffer, at, hold, new Vector3f(-0.55F, 0.22F, 1.05F), width, pixels, 32, 48, light);
+            arm(buffer, at, hold, new Vector3f(-0.55F, 0.22F, 1.05F), width * 1.1F, pixels, 48, 48, light);
         });
     }
 
