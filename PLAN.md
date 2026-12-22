@@ -22,6 +22,8 @@ Cooking stations and about 200 dishes and drinks with food bonuses.
 - Spice rack block: stores and shows jars. Mortar and pestle: tool item for grinding.
 - Works on its own (no other Heirloom mod required): spices are optional in most recipes and add an extra bonus; the wandering trader and the butcher villager sell only what no Heirloom mod grows (salt, cloves, nutmeg and cumin); the wandering trader charges a high price; recipe viewers hide dishes nobody could make with what is installed.
 - Station play (decided 2026-12-22): cooking and aging stations open a menu screen with slots, including one for the tool. Stove, oven, grill, smoker and still burn any furnace fuel. Food cooks or ages on a timer and is never ruined. Only prep tools (knife, whisk, mortar, churn, press) are hands-on, in the world.
+- Spoilage (decided 2026-12-22): only fresh meat, fish, milk, produce and cooked dishes spoil; dry, cured, aged and preserved foods and drinks do not. Stale food loses its buff first and later turns into compost.
+- Ingredient grades lengthen a dish's buff by their average. Food values are a bit better than vanilla: simple dishes match bread, big meals beat steak.
 - Easy recipes config option (off by default): tool recipes craft in a crafting grid with the tool as a kept ingredient. Timed stations (oven, smoker, still, aging rack, cellar barrel and the like) are still required.
 
 ## How it plays
