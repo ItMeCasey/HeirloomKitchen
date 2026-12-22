@@ -1,8 +1,9 @@
 {
-  "stage": "created",
+  "stage": "tested",
   "id": "heirloomkitchen",
   "name": "Heirloom Kitchen",
   "repo": "ItMeCasey/HeirloomKitchen",
   "private": false,
-  "approved": "once I answer, you start art and scaffolding one at a time; All four; Yes, public; Scaffold with art"
+  "approved": "once I answer, you start art and scaffolding one at a time; All four; Yes, public; Scaffold with art",
+  "tested_commit": "49cd0f4babb2777cc195075b681252ee9445d3e1"
 }
