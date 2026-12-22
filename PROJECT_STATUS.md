@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-22
-Summary: Every PLAN feature is built on NeoForge 26.3 and passes the headless self test; played once, playthrough fixes in, awaiting a second look.
+Summary: Built on NeoForge 26.3 and approved by Casey; banners, listing and gallery are ready; the CurseForge project, wiki, CI and first beta are left.
 Spend: none
 
 ## Artwork
@@ -22,10 +22,11 @@ Spend: none
 - [x] Feature code (w:5)
 - [x] Headless self test passes locally (w:2)
 - [x] Playthrough fixes: sliced food, recipes needing it, isometric block icons, food-only plates, counter tools including the mortar (w:3)
-- [~] Casey has played it and approved it (w:1)
+- [x] Casey has played it and approved it (w:1)
 
 ## Branding and listing
-- [ ] Icon picked, banners, description and listing (w:2)
+- [x] Banners, CurseForge description and listing kit (w:2)
+- [x] Gallery pictures rendered with Diorama and captured in game (w:2)
 - [ ] CurseForge project created and id recorded (w:1)
 - [ ] Wiki built (w:2)
 - [ ] Wiki live (w:1)
