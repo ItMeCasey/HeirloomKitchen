@@ -90,7 +90,7 @@ public final class StationRenderer implements BlockEntityRenderer<KitchenBlockEn
             // the tool stands on the counter top; a stroke presses it down, the bowl sways under the whisk
             float dip = state.stroke >= 0 && !whisking ? (float) Math.sin(state.stroke * Math.PI) * 0.12F : 0.0F;
             float x = whisking ? (float) Math.sin(state.stroke * Math.PI * 4) * 0.03F : 0.0F;
-            standing(state, pose, collector, state.tool, x, 1.0F - dip, 0.0F, 0.6F);
+            standing(state, pose, collector, state.tool, x, 0.94F - dip, 0.0F, 0.6F);
             if (whisking) {
                 double turn = state.stroke * Math.PI * 4;
                 TextureAtlasSprite whisk = icon(new ItemStack(com.itmecasey.heirloomkitchen.neoforge.Content.item("whisk")), null);
@@ -101,7 +101,8 @@ public final class StationRenderer implements BlockEntityRenderer<KitchenBlockEn
         for (int i = 0; i < state.jars.size(); i++) {
             TextureAtlasSprite jar = state.jars.get(i);
             if (jar != null) {
-                standing(state, pose, collector, jar, (i % 3 - 1) * 0.28F, 0.66F - i / 3 * 0.29F, 0.51F, 0.26F);
+                // shelf tops are at 11.3, 6.3 and 1.3 pixels; the rack hangs on the back of its block
+                standing(state, pose, collector, jar, (i % 3 - 1) * 0.27F, (11.3F - i / 3 * 5.0F) / 16.0F - 0.02F, -0.25F, 0.28F);
             }
         }
         pose.popPose();

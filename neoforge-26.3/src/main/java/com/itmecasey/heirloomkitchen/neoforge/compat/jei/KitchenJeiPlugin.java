@@ -81,8 +81,16 @@ public class KitchenJeiPlugin implements IModPlugin {
         }
     }
 
+    private static IJeiRuntime opened;
+
+    /** For the dev check: opens one station's pages. */
+    public static void show(String station) {
+        opened.getRecipesGui().showTypes(java.util.List.of(TYPES.get(station)));
+    }
+
     @Override
     public void onRuntimeAvailable(IJeiRuntime runtime) {
+        opened = runtime;
         if (!Pages.hidden().isEmpty()) {
             runtime.getIngredientManager().removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, Pages.hidden());
         }

@@ -30,6 +30,22 @@ Cooking stations and about 200 dishes and drinks with food bonuses.
 ## How it plays
 Works alone on vanilla ingredients. Food spoils, with a config option to turn spoilage off. Other farming mods' items work through tags.
 
+## Build choices (26.3, made while building)
+- Every dish is read from docs/RECIPES.md by scripts/gen_data.py; recipes are datapack JSON (`heirloomkitchen:cooking`, `heirloomkitchen:chopping`, `heirloomkitchen:shapeless`). Food values and buffs per dish are config values (defaults in `foods.json`).
+- Hand work happens at the kitchen counter: with the tool in its slot, right click with an empty hand (mortar, churn, press) or with a whisk (mixing bowl); sneak right click opens the menu. Holding a tool and clicking the counter sets it in the empty tool slot.
+- Pot, kettle and crock are tool slot items on timed stations (stove and cellar barrel). Stove "pan" dishes need no tool.
+- The butcher block takes several ingredients one by one for salsa and sausages.
+- Soups and stews need a stew bowl and give it back.
+- One extra spice or herb in a cooked dish's free slot seasons it: buffs last 25% longer.
+- Fuel is counted as burn time, 200 a batch, so coal does eight and none is wasted.
+- Numbers table tiers decide hunger and saturation; buff lengths are the ones in RECIPES.md, with roasts and the harvest feast at 10 minutes.
+- A harvest feast set on the feast table gives 8 servings.
+- Spices without the other mods: salt boiled from water on the stove (pot), nutmeg and cloves from jungle leaves, cumin seeds from grass; also the butcher villager and wandering trader.
+- Easy recipes cover the counter's hand work and the butcher block, not pot or kettle cooking.
+- Young cheese wheels, young whiskey and young rum are the first step of two step recipes.
+- Food is stamped with its day when carried or in kitchen storage; food in other chests starts aging once seen. Underground slows carried and larder food, not ordinary chests.
+- Arc Effects is not used: none of its presets fits a chopping crumb or a tool stroke, so this mod has no setting for it.
+
 ## First iteration
 Tonight: project scaffold with blocks and items registered with their art. No mechanics.
 
@@ -59,6 +75,6 @@ Detailed 32px textures on normal blocks; vanilla shapes for anything vanilla alr
 
 ## Compatibility (required for the first release)
 
-- [ ] BEI, JEI, REI, EMI (whatever this Minecraft version and loader has), or "adds no items, blocks, fluids or recipes"
-- [ ] SMWTI or Jade, or "adds no blocks or entities"
-- [ ] ModJS global, then the KubeJS bridge and datapack JSON
+- [x] BEI, JEI, REI, EMI (whatever this Minecraft version and loader has), or "adds no items, blocks, fluids or recipes"
+- [x] SMWTI or Jade, or "adds no blocks or entities"
+- [x] ModJS global, then the KubeJS bridge and datapack JSON (no KubeJS build for 26.3: datapack JSON)

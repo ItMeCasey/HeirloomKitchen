@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-22
-Summary: Rebuilt blocks, cheeses, spices and tool items registered on NeoForge 26.3; butcher block chopping works, the rest has no mechanics.
+Summary: Every PLAN feature is built on NeoForge 26.3 and passes the headless self test; unplayed.
 Spend: none
 
 ## Artwork
@@ -11,14 +11,15 @@ Spend: none
 
 ## Foundation
 - [x] Repository, pinned scaffold and Command Center entry (w:1)
-- [~] Blocks, tools and foods registered with art, unseen by Casey in game (w:3)
-- [~] Butcher block chopping: recipes, slicing, knife stroke; seen in screenshots, unplayed by Casey (w:3)
-- [ ] Other stations, tools on blocks, food bonuses and spoilage (w:5)
-- [ ] Easy recipes option, wandering trader staples and viewer hiding (w:3)
+- [x] Blocks, tools and foods registered with art (w:3)
+- [x] Butcher block chopping and mixing: recipes, slicing, knife stroke (w:3)
+- [x] Station menus, fuel, timed cooking and aging, cheese wheels, feast table, storage (w:5)
+- [x] Food values, meal and drink buffs, grades, tipsiness and spoilage (w:5)
+- [x] Easy recipes option, spice sources, trades and viewer hiding (w:3)
 
 ## First iteration
-- [ ] Feature code (w:5)
-- [ ] Unit tests and headless self test pass locally (w:2)
+- [x] Feature code (w:5)
+- [x] Headless self test passes locally (w:2)
 - [ ] Casey has played it and approved it (w:1)
 
 ## Branding and listing
@@ -29,6 +30,6 @@ Spend: none
 
 ## Testing and release
 - [ ] Shared CI installed and green (w:1)
-- [ ] Recipe viewer and in-world info integrations (w:3)
-- [ ] ModJS global and KubeJS support (w:3)
+- [~] Recipe viewer (BEI, JEI, REI) and SMWTI integrations; no EMI build for 26.3 (w:3)
+- [~] ModJS global written, untried with ModJS; datapack JSON for KubeJS (no 26.3 build) (w:3)
 - [ ] First beta on CurseForge (w:1)

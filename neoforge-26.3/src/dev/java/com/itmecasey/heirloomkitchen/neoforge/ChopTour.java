@@ -132,6 +132,69 @@ public final class ChopTour {
             commands("fill -2 " + y + " 2 1 " + y + " 2 minecraft:air", "setblock 8 " + y + " 2 minecraft:air", "tp @p 0.0 " + (y + 1) + " -1.0 0 14");
         });
         then(60, () -> shot("stations"));
+        // tools at work on the counter and jars on the rack
+        then(10, () -> {
+            mc.gui.hud.toggle();
+            commands("fill -6 " + y + " 2 6 " + (y + 1) + " 6 minecraft:air",
+                    "setblock 1 " + y + " 2 heirloomkitchen:kitchen_counter[facing=north]",
+                    "setblock 0 " + y + " 2 heirloomkitchen:kitchen_counter[facing=north]",
+                    "setblock -1 " + y + " 2 heirloomkitchen:spice_rack[facing=north]",
+                    "setblock -2 " + y + " 2 heirloomkitchen:stove[facing=north]",
+                    "tp @p 0.0 " + (y + 0.6) + " 0.0 0 28");
+            server(server -> {
+                station(server, 1).setItem(KitchenBlockEntity.TOOL, stack("mortar_and_pestle"));
+                station(server, 1).setItem(KitchenBlockEntity.INPUT, new ItemStack(Items.WHEAT, 6));
+                station(server, 0).setItem(KitchenBlockEntity.TOOL, stack("mixing_bowl"));
+                station(server, 0).setItem(KitchenBlockEntity.INPUT, new ItemStack(Items.EGG));
+                String[] jars = {"salt_jar", "cumin_jar", "nutmeg_jar", "paprika_jar", "clove_jar", "cinnamon_jar", "ginger_jar"};
+                for (int i = 0; i < jars.length; i++) {
+                    station(server, -1).setItem(KitchenBlockEntity.STORAGE + i, stack(jars[i]));
+                }
+                for (int x = -1; x <= 1; x++) {
+                    station(server, x).sync();
+                }
+                KitchenBlockEntity stove = station(server, -2);
+                stove.setItem(KitchenBlockEntity.TOOL, stack("cooking_pot"));
+                stove.setItem(KitchenBlockEntity.INPUT, new ItemStack(Items.BROWN_MUSHROOM, 2));
+                stove.setItem(KitchenBlockEntity.INPUT + 1, stack("cream_jug"));
+                stove.setItem(KitchenBlockEntity.INPUT + 2, stack("empty_stew_bowl"));
+                stove.setItem(KitchenBlockEntity.FUEL, new ItemStack(Items.COAL, 3));
+            });
+        });
+        then(40, () -> shot("counters_and_rack"));
+        then(5, () -> server(server -> station(server, 1).stroke(server.overworld())));
+        then(5, () -> shot("mortar_stroke"));
+        then(20, () -> open(1));
+        then(20, () -> shot("menu_counter"));
+        then(5, () -> open(-2));
+        then(20, () -> shot("menu_stove"));
+        then(5, () -> {
+            commands("setblock 3 " + y + " 2 heirloomkitchen:larder[facing=north]",
+                    "setblock 3 " + (y + 1) + " 2 heirloomkitchen:larder[facing=north,half=upper]");
+            server(server -> station(server, 3).setItem(KitchenBlockEntity.STORAGE, stack("beef_stew")));
+        });
+        then(10, () -> open(3));
+        then(20, () -> shot("menu_larder"));
+        then(5, () -> {
+            mc.gui.setScreen(null);
+            server(server -> Buffs.eat(server.getPlayerList().getPlayers().get(0), stack("beef_stew")));
+        });
+        then(20, () -> {
+            if (com.itmecasey.barelycore.api.compat.BarelyCoreMods.isLoaded("jei")) {
+                com.itmecasey.heirloomkitchen.neoforge.compat.jei.KitchenJeiPlugin.show("stove");
+            }
+            if (com.itmecasey.barelycore.api.compat.BarelyCoreMods.isLoaded("bei")) {
+                try {
+                    mc.gui.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player));
+                    Class.forName("com.itmecasey.bei.client.ViewerFacade").getMethod("showCategories", java.util.List.class)
+                            .invoke(null, java.util.List.of("heirloomkitchen:stove"));
+                } catch (ReflectiveOperationException e) {
+                    throw new IllegalStateException(e);
+                }
+            }
+            System.out.println("KITCHEN-TOUR pages " + com.itmecasey.heirloomkitchen.neoforge.compat.Pages.pages().size());
+        });
+        then(30, () -> shot("viewer_stove"));
         then(20, () -> {
             System.out.println("KITCHEN-TOUR DONE");
             mc.stop();
@@ -153,6 +216,23 @@ public final class ChopTour {
         ButcherBlockEntity block = (ButcherBlockEntity) server.overworld().getBlockEntity(pos);
         block.face(net.minecraft.core.Direction.NORTH, server.getPlayerList().getPlayers().get(0).getId());
         ButcherBlock.chop(server.overworld(), pos, block);
+    }
+
+    private static KitchenBlockEntity station(MinecraftServer server, int x) {
+        return (KitchenBlockEntity) server.overworld().getBlockEntity(new BlockPos(x, y, 2));
+    }
+
+    private static ItemStack stack(String id) {
+        return new ItemStack(Content.item(id));
+    }
+
+    private static void open(int x) {
+        server(server -> {
+            KitchenBlockEntity block = station(server, x);
+            KitchenContent.MENU.open(server.getPlayerList().getPlayers().get(0), block.getDisplayName(),
+                    new KitchenMenu.Open(block.getBlockPos(), block.station().ordinal()),
+                    (id, inventory, player) -> block.createMenu(id, inventory, player));
+        });
     }
 
     private static void then(int delay, Runnable action) {

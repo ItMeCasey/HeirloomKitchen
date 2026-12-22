@@ -109,6 +109,11 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
         return station;
     }
 
+    /** How far along the batch is, 0 to 1. */
+    public float fraction() {
+        return data.get(0) / 1000.0F;
+    }
+
     public int servings() {
         return servings;
     }

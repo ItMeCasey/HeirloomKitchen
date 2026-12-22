@@ -53,7 +53,6 @@ public final class Settings {
     public static Supplier<Double> undergroundRate;
     public static Supplier<Double> iceBoxRate;
     public static Supplier<String> compostItem;
-    public static Supplier<Boolean> arcEffects;
 
     private Settings() {
     }
@@ -132,7 +131,6 @@ public final class Settings {
             PRICES.put(price[0], b.comment("Emeralds for " + price[2]).define(price[0], Integer.parseInt(price[1]), 1, 64));
         }
         b.pop();
-        arcEffects = b.comment("Use Arc Effects for this mod's particles when Arc Effects is installed").define("arcEffects", true);
         b.push("food");
         for (var entry : Foods.all().entrySet()) {
             Foods.Food food = entry.getValue();
