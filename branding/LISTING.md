@@ -15,6 +15,7 @@
 | Required dependencies | Barely Core (`barely-core`) |
 | License | MIT |
 | Source / Issues | https://github.com/ItMeCasey/HeirloomKitchen and `/issues` |
+| Wiki | https://itmecasey.com/wiki/heirloomkitchen/ |
 
 ## Summary
 

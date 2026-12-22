@@ -1,6 +1,6 @@
 ![Heirloom Kitchen](https://raw.githubusercontent.com/ItMeCasey/HeirloomKitchen/main/branding/banners/banner.png)
 
-[![GitHub](https://img.shields.io/badge/GitHub-Source-181717?logo=github&logoColor=white)](https://github.com/ItMeCasey/HeirloomKitchen)
+[![Wiki](https://img.shields.io/badge/Wiki-Read-2ea44f)](https://itmecasey.com/wiki/heirloomkitchen/) [![GitHub](https://img.shields.io/badge/GitHub-Source-181717?logo=github&logoColor=white)](https://github.com/ItMeCasey/HeirloomKitchen)
 
 **About 200 dishes and drinks, hands-on prep, cooking and aging stations, meal buffs, cheese wheels, a feast table and spoilage.**
 
