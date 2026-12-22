@@ -1,0 +1,9 @@
+{
+ "type": "heirloomkitchen:chopping",
+ "ingredient": "heirloomkitchen:cheddar_wheel",
+ "result": {
+  "id": "heirloomkitchen:cheddar",
+  "count": 4
+ },
+ "chops": 4
+}

@@ -1,0 +1,9 @@
+{
+ "type": "heirloomkitchen:chopping",
+ "ingredient": "heirloomkitchen:havarti_wheel",
+ "result": {
+  "id": "heirloomkitchen:havarti",
+  "count": 4
+ },
+ "chops": 4
+}

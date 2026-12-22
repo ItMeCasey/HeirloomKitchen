@@ -1,0 +1,9 @@
+{
+ "type": "heirloomkitchen:chopping",
+ "ingredient": "heirloomkitchen:pork_sausages",
+ "result": {
+  "id": "heirloomkitchen:sliced_pork_sausages",
+  "count": 1
+ },
+ "chops": 4
+}

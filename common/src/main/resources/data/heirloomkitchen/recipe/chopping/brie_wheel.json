@@ -1,0 +1,9 @@
+{
+ "type": "heirloomkitchen:chopping",
+ "ingredient": "heirloomkitchen:brie_wheel",
+ "result": {
+  "id": "heirloomkitchen:brie",
+  "count": 4
+ },
+ "chops": 4
+}

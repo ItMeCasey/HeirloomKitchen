@@ -1,0 +1,9 @@
+{
+ "type": "heirloomkitchen:chopping",
+ "ingredient": "minecraft:beetroot",
+ "result": {
+  "id": "heirloomkitchen:sliced_beetroot",
+  "count": 1
+ },
+ "chops": 4
+}

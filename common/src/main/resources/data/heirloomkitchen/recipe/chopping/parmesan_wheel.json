@@ -1,0 +1,9 @@
+{
+ "type": "heirloomkitchen:chopping",
+ "ingredient": "heirloomkitchen:parmesan_wheel",
+ "result": {
+  "id": "heirloomkitchen:parmesan",
+  "count": 4
+ },
+ "chops": 4
+}

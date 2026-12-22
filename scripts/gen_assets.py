@@ -1,5 +1,6 @@
 """Builds Heirloom Kitchen's resources from art/. Run after changing art: python scripts/gen_assets.py"""
 import json
+import shutil
 
 from assetlib import ART, Mod
 
@@ -21,7 +22,25 @@ for ident in BLOCKS + WHEELS:
     else:
         m.facing(ident, models, sprite=sprite)
 
-for folder in ("items/food", "items/drink", "items/empty", "items/tools", "items/spices"):
+for folder in ("items/food", "items/drink", "items/empty", "items/tools", "items/spices", "items/sliced"):
     for png in sorted((ART / folder).glob("*.png")):
         m.item(png.stem, f"{folder}/{png.name}")
+# what the butcher block turns each thing into; more can be added or changed by datapack
+CHOPPING = {f"minecraft:{n}": (f"sliced_{n}", 1) for n in "apple carrot potato beetroot porkchop beef chicken mutton rabbit cod salmon bread".split()}
+CHOPPING.update({f"{m.id}:{n}": (f"sliced_{n}", 1) for n in "salami pork_sausages sourdough rye_bread".split()})
+CHOPPING.update({f"{m.id}:{w}": (w.removesuffix("_wheel"), 4) for w in WHEELS})
+data = ART.parent / "common/src/main/resources/data"
+shutil.rmtree(data, ignore_errors=True)
+
+
+def write_data(path, value):
+    (data / path).parent.mkdir(parents=True, exist_ok=True)
+    (data / path).write_text(json.dumps(value, indent=1) + "\n", encoding="utf-8")
+
+
+for source, (result, count) in CHOPPING.items():
+    assert result in m.items, result
+    write_data(f"{m.id}/recipe/chopping/{source.split(':')[1]}.json",
+               {"type": f"{m.id}:chopping", "ingredient": source, "result": {"id": f"{m.id}:{result}", "count": count}, "chops": 4})
+write_data(f"{m.id}/tags/item/knives.json", {"values": [f"{m.id}:knife", f"{m.id}:cheese_knife"]})
 m.finish()

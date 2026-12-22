@@ -1,0 +1,9 @@
+{
+ "type": "heirloomkitchen:chopping",
+ "ingredient": "heirloomkitchen:pecorino_wheel",
+ "result": {
+  "id": "heirloomkitchen:pecorino",
+  "count": 4
+ },
+ "chops": 4
+}

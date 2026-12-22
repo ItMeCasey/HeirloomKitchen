@@ -16,8 +16,10 @@ import java.util.List;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -39,7 +41,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 
-/** Registers everything listed in {@code content.json}, which scripts/gen_assets.py writes from the art. Looks only; no mechanics. */
+/** Registers everything listed in {@code content.json}, which scripts/gen_assets.py writes from the art. Mechanics live with their blocks. */
 public final class Content {
     public static final List<Supplier<Block>> BLOCKS = new ArrayList<>();
     public static final List<Supplier<Item>> ITEMS = new ArrayList<>();
@@ -55,8 +57,11 @@ public final class Content {
             String type = entry.get("type").getAsString();
             int stages = entry.has("stages") ? entry.get("stages").getAsInt() : 1;
             Supplier<Block> block = BarelyCoreRegistrations.register(ModInfo.ID, Registries.BLOCK, id,
-                    name -> create(type, stages, BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, name))));
+                    name -> create(id, type, stages, BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, name))));
             BLOCKS.add(block);
+            if (id.equals("butcher_block")) {
+                ButcherContent.register(block);
+            }
             if (entry.get("item").getAsBoolean()) {
                 item(id, properties -> new BlockItem(block.get(), properties.useBlockDescriptionPrefix()));
             }
@@ -68,12 +73,21 @@ public final class Content {
                 () -> ITEMS.get(0).get(), output -> ITEMS.forEach(item -> output.accept(item.get())));
     }
 
+    public static Block block(String path) {
+        return BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath(ModInfo.ID, path));
+    }
+
+    /** A registered item by its path, for code that needs one in particular. */
+    public static Item item(String path) {
+        return BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(ModInfo.ID, path));
+    }
+
     private static void item(String id, Function<Item.Properties, Item> factory) {
         ITEMS.add(BarelyCoreRegistrations.register(ModInfo.ID, Registries.ITEM, id,
                 name -> factory.apply(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, name)))));
     }
 
-    private static Block create(String type, int stages, BlockBehaviour.Properties base) {
+    private static Block create(String id, String type, int stages, BlockBehaviour.Properties base) {
         BlockBehaviour.Properties wood = base.strength(2.0F, 3.0F).sound(SoundType.WOOD);
         return switch (type) {
             case "cube" -> new Block(wood);
@@ -90,7 +104,7 @@ public final class Content {
             case "door" -> new DoorBlock(BlockSetType.OAK, wood.noOcclusion()) { };
             case "trapdoor" -> new TrapDoorBlock(BlockSetType.OAK, wood.noOcclusion()) { };
             case "staged" -> StagedBlock.of(stages, wood.noOcclusion());
-            case "station" -> new StationBlock(wood.noOcclusion());
+            case "station" -> id.equals("butcher_block") ? new ButcherBlock(wood.noOcclusion()) : new StationBlock(wood.noOcclusion());
             case "tall" -> new TallStationBlock(wood.noOcclusion());
             case "crop" -> StagedBlock.of(stages, base.noCollision().instabreak().sound(SoundType.GRASS).noOcclusion());
             default -> throw new IllegalStateException("content.json has an unknown block type: " + type);

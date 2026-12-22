@@ -1,0 +1,9 @@
+{
+ "type": "heirloomkitchen:chopping",
+ "ingredient": "heirloomkitchen:manchego_wheel",
+ "result": {
+  "id": "heirloomkitchen:manchego",
+  "count": 4
+ },
+ "chops": 4
+}

@@ -1,0 +1,9 @@
+{
+ "type": "heirloomkitchen:chopping",
+ "ingredient": "heirloomkitchen:stilton_wheel",
+ "result": {
+  "id": "heirloomkitchen:stilton",
+  "count": 4
+ },
+ "chops": 4
+}

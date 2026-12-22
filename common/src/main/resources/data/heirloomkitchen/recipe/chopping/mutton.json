@@ -1,0 +1,9 @@
+{
+ "type": "heirloomkitchen:chopping",
+ "ingredient": "minecraft:mutton",
+ "result": {
+  "id": "heirloomkitchen:sliced_mutton",
+  "count": 1
+ },
+ "chops": 4
+}

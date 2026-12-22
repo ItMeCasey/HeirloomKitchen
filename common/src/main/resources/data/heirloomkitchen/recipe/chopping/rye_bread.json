@@ -1,0 +1,9 @@
+{
+ "type": "heirloomkitchen:chopping",
+ "ingredient": "heirloomkitchen:rye_bread",
+ "result": {
+  "id": "heirloomkitchen:sliced_rye_bread",
+  "count": 1
+ },
+ "chops": 4
+}

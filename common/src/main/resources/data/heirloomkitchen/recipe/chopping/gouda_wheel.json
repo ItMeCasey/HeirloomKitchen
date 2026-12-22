@@ -1,0 +1,9 @@
+{
+ "type": "heirloomkitchen:chopping",
+ "ingredient": "heirloomkitchen:gouda_wheel",
+ "result": {
+  "id": "heirloomkitchen:gouda",
+  "count": 4
+ },
+ "chops": 4
+}

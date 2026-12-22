@@ -1,0 +1,9 @@
+{
+ "type": "heirloomkitchen:chopping",
+ "ingredient": "heirloomkitchen:monterey_jack_wheel",
+ "result": {
+  "id": "heirloomkitchen:monterey_jack",
+  "count": 4
+ },
+ "chops": 4
+}

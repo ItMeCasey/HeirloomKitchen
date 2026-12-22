@@ -472,6 +472,22 @@
   "saffron_jar",
   "salt",
   "salt_jar",
-  "turmeric_jar"
+  "turmeric_jar",
+  "sliced_apple",
+  "sliced_beef",
+  "sliced_beetroot",
+  "sliced_bread",
+  "sliced_carrot",
+  "sliced_chicken",
+  "sliced_cod",
+  "sliced_mutton",
+  "sliced_pork_sausages",
+  "sliced_porkchop",
+  "sliced_potato",
+  "sliced_rabbit",
+  "sliced_rye_bread",
+  "sliced_salami",
+  "sliced_salmon",
+  "sliced_sourdough"
  ]
 }

@@ -1,0 +1,9 @@
+{
+ "type": "heirloomkitchen:chopping",
+ "ingredient": "heirloomkitchen:blue_cheese_wheel",
+ "result": {
+  "id": "heirloomkitchen:blue_cheese",
+  "count": 4
+ },
+ "chops": 4
+}
