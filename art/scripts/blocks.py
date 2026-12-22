@@ -17,7 +17,7 @@ FACES = {"north": (0, 1), "south": (0, 1), "east": (2, 1), "west": (2, 1), "up":
 MATERIALS = {
     "oak": ((168, 112, 64), "plank"), "oak_post": ((140, 90, 50), "post"), "dark": ((104, 66, 40), "plank"),
     "dark_post": ((82, 52, 32), "post"), "stave": ((150, 96, 52), "post"), "pale": ((196, 150, 96), "plank"),
-    "endgrain": ((188, 130, 74), "endgrain"), "board": ((150, 100, 58), "plank"),
+    "endgrain": ((188, 130, 74), "endgrain"), "board": ((150, 100, 58), "plank"), "shingle": ((122, 76, 44), "plank"),
     "iron": ((66, 68, 78), "metal"), "black": ((34, 34, 40), "metal"), "steel": ((164, 170, 182), "metal"),
     "brass": ((212, 164, 66), "metal"), "copper": ((196, 106, 62), "metal"), "copper_hi": ((226, 140, 88), "metal"),
     "brick": ((168, 78, 58), "brick"), "stone": ((132, 130, 128), "cobble"), "marble": ((196, 196, 200), "speckle"),
@@ -155,6 +155,8 @@ def bake(name, models):
                 x, y = spots[(e["material"], w, h)]
                 faces[f] = {"uv": [x * unit, y * unit, (x + w) * unit, (y + h) * unit], "texture": "#atlas"}
             element = {"from": [round(v, 3) for v in e["from"]], "to": [round(v, 3) for v in e["to"]], "faces": faces}
+            if "rotation" in e:
+                element["rotation"] = e["rotation"]
             if e["material"] in GLOWING:
                 element["light_emission"] = 15
             out.append(element)
@@ -168,7 +170,7 @@ def settle(elements):
     boxes = [{**e, "from": list(e["from"]), "to": list(e["to"])} for e in elements]
     for _ in range(40):
         moved = False
-        for a, b in itertools.combinations(boxes, 2):
+        for a, b in itertools.combinations([e for e in boxes if "rotation" not in e], 2):
             for axis in range(3):
                 for end, step in (("from", 0.02), ("to", -0.02)):
                     if abs(a[end][axis] - b[end][axis]) < 1e-6 and all(
@@ -289,10 +291,17 @@ def wood_smoker():
                                          box(2, 3, 2.5, 3.5, 13, 12.5, "dark"), box(12.5, 3, 2.5, 14, 13, 12.5, "dark")]
     e += [box(3.5, 3, 2.5, 12.5, 4, 12.5, "soot"), box(3.5, 12, 2.5, 12.5, 13, 12.5, "dark")]
     e += frame(2, 3, 14, 13, 1.6, 2.5, "oak", 1.2)
-    # shingled roof with a chimney
-    e += [box(0.5, 13, 0.5, 15.5, 14, 15.5, "board"), box(2, 14, 1, 14, 15, 15, "dark"), box(4, 15, 1.5, 12, 16, 14.5, "board"),
-          box(6, 16, 2, 10, 16.8, 14, "dark")]
-    e += [box(9.5, 16, 9, 12.5, 19, 12, "iron"), box(9, 19, 8.5, 13, 19.6, 12.5, "black")]
+    # pitched roof: two boards tipped 22.5 degrees, with the gable ends filled under them
+    for z0, z1 in ((2.1, 2.9), (12.8, 13.8)):
+        for k in range(6):
+            y = 13 + k * 0.5
+            half = min(6.4, (15.9 - y) / math.tan(math.radians(22.5)))
+            if half > 0.5:
+                e.append(box(8 - half, y, z0, 8 + half, y + 0.5, z1, "dark"))
+    for x0, x1, angle in ((-0.6, 8, 22.5), (8, 16.6, -22.5)):
+        e.append({**box(x0, 16, 1, x1, 17, 15, "shingle"), "rotation": {"origin": [8, 17, 8], "axis": "z", "angle": angle}})
+    e += [box(7.2, 16.6, 0.8, 8.8, 17.4, 15.2, "dark_post")]
+    e += [box(10.5, 14, 9, 13, 19.5, 11.5, "iron"), box(10, 19.5, 8.5, 13.5, 20.2, 12, "black")]
     e += [box(4, 10.6, 6.5, 12, 11, 7, "iron")]
     busy = [box(5, 6.5, 6, 6.6, 10.6, 7.5, "fish"), box(7.4, 5.8, 6, 9.2, 10.6, 8, "ham"), box(10, 6.8, 6, 11.4, 10.6, 7.5, "sausage"),
             box(4, 4, 4, 12, 4.8, 11, "coal"), box(5, 4.8, 8, 7, 5.6, 10, "ember"), box(9, 4.8, 5, 11, 5.4, 7, "ember")]
@@ -398,16 +407,110 @@ WHEELS = {
 }
 
 
-def wheel(name):
-    rind, inside = f"rind_{name}", f"inside_{name}"
-    board = disc(8, 8, 7.4, 0, 1.2, "board")
-    whole = disc(8, 8, 6, 1.2, 7, rind)
-    # cut: the front-right quarter is gone, its wedge lies beside the wheel
-    cut = [box(2, 1.2, 5.3, 8, 7, 10.7, rind), box(3.5, 1.24, 3.5, 8, 6.96, 12.5, rind), box(8, 1.22, 8, 14, 6.98, 10.7, rind),
-           box(8, 1.26, 10.7, 12.5, 6.94, 12.5, rind), box(5.3, 1.28, 2, 8, 6.92, 14, rind), box(8, 1.3, 12.5, 10.7, 6.9, 14, rind),
-           box(8, 1.5, 3, 8.2, 6.7, 8, inside), box(8.2, 1.5, 7.8, 13.6, 6.7, 8, inside),
-           box(10.5, 1.2, 2.5, 13, 5, 5.5, inside), box(13, 1.22, 2.5, 13.6, 4.98, 5.5, rind)]
+# Wheels are built from half-unit rows that trace a circle. Textures run across the rows (by position on top, by angle
+# round the side) and the lighting is painted in, so the steps do not read as strips.
+STEP = 0.5
+HEIGHT = 6
+
+
+def rows(cx, cz, r, inside=lambda x, z: True):
+    """Runs of cells along x, one per row, whose centers are in the circle and pass the test."""
+    for k in range(int(2 * r / STEP)):
+        z = cz - r + k * STEP
+        run = None
+        for i in range(int(2 * r / STEP) + 1):
+            x = cx - r + i * STEP
+            mx, mz = x + STEP / 2, z + STEP / 2
+            keep = (mx - cx) ** 2 + (mz - cz) ** 2 <= r * r + 0.3 and inside(mx, mz)
+            if keep and run is None:
+                run = x
+            elif not keep and run is not None:
+                yield round(run, 2), round(z, 2), round(x, 2), round(z + STEP, 2)
+                run = None
+
+
+def part(x0, z0, x1, z1, y0, y1, kind, center, cut=()):
+    return {"from": [x0, y0, z0], "to": [x1, y1, z1], "kind": kind, "center": center, "cut": set(cut)}
+
+
+def wheel():
+    """The board, the whole cheese, and the cheese with a wedge taken out and laid beside it."""
+    mid = (8, 8)
+    board = [part(*run, 0, 1.2, "board", mid) for run in rows(8, 8, 7.5)]
+    whole = [part(*run, 1.2, 1.2 + HEIGHT, "cheese", mid) for run in rows(8, 8, 6)]
+    cut = []
+    for x0, z0, x1, z1 in rows(8, 8, 6, lambda x, z: not (x > 8 and z < 8)):
+        cut.append(part(x0, z0, x1, z1, 1.2, 1.2 + HEIGHT, "cheese", mid,
+                        (["east"] if z1 <= 8 else []) + (["north"] if z0 == 8 and x1 > 8 else [])))
+    tip = (9, 7)
+
+    def in_wedge(x, z):
+        a = math.degrees(math.atan2(tip[1] - z, x - tip[0]))
+        return 18 <= a <= 72
+
+    for x0, z0, x1, z1 in rows(*tip, 5.5, in_wedge):
+        flat = [f for f, (px, pz) in (("west", (x0 - STEP / 2, z0 + STEP / 2)), ("east", (x1 + STEP / 2, z0 + STEP / 2)),
+                                     ("south", ((x0 + x1) / 2, z1 + STEP / 2)), ("north", ((x0 + x1) / 2, z0 - STEP / 2)))
+                if math.hypot(px - tip[0], pz - tip[1]) < 5]
+        cut.append(part(x0, z0, x1, z1, 1.2, 1.2 + HEIGHT, "cheese", tip, flat))
     return board, whole, cut
+
+
+def noisy(color, w, h, rng, level=lambda x, y: 1.0, grain=5):
+    image = Image.new("RGBA", (w, h))
+    for y in range(h):
+        for x in range(w):
+            k, n = level(x, y), rng.randint(-grain, grain)
+            image.putpixel((x, y), tuple(max(0, min(255, int(c * k + n))) for c in color) + (255,))
+    return image
+
+
+def bake_wheel(name, rind, inside, models):
+    rng = random.Random(name)
+    wood = MATERIALS["board"][0]
+    atlas = Image.new("RGBA", (64, 64))
+
+    def rim(x, y):
+        d = math.hypot(x - 15.5, y - 15.5)
+        return 0.84 if d > 10.5 else 1.08 if d > 9 else 1.0
+
+    atlas.paste(noisy(rind, 32, 32, rng, rim), (0, 0))
+    atlas.paste(noisy(wood, 32, 32, rng, lambda x, y: 0.72 if y % 6 == 0 else 1.0, 8), (32, 0))
+    # round the side: 64 columns of angle, lit from the front left
+    for row, color, high in ((32, rind, 12), (44, wood, 3)):
+        atlas.paste(noisy(color, 64, high, rng,
+                          lambda x, y: (0.76 + 0.2 * math.cos(x / 64 * math.tau - math.radians(235))) * (1.06 if y == 0 else 0.9 if y == high - 1 else 1.0),
+                          3), (0, row))
+    atlas.paste(noisy(inside, 24, 12, rng, lambda x, y: 0.94 if y in (0, 11) else 1.0), (0, 48))
+    atlas.paste(noisy(inside, 24, 12, rng, lambda x, y: 0.82 if y in (0, 11) else 0.86), (24, 48))
+    atlas.save(ART / f"textures/blocks/{name}.png")
+    unit = 16 / 64
+    texture = f"heirloomkitchen:block/{name}"
+
+    def uv(x0, y0, x1, y1):
+        return {"uv": [round(v * unit, 4) for v in (x0, y0, x1, y1)], "texture": "#atlas"}
+
+    for model, elements in models.items():
+        out = []
+        for e in elements:
+            (x0, y0, z0), (x1, y1, z1) = e["from"], e["to"]
+            board = e["kind"] == "board"
+            ox = 32 if board else 0
+            faces = {"up": uv(ox + 2 * x0, 2 * z0, ox + 2 * x1, 2 * z1), "down": uv(ox + 2 * x0, 2 * z0, ox + 2 * x1, 2 * z1)}
+            for f, (px, pz) in (("north", ((x0 + x1) / 2, z0)), ("south", ((x0 + x1) / 2, z1)),
+                                ("west", (x0, (z0 + z1) / 2)), ("east", (x1, (z0 + z1) / 2))):
+                if f in e["cut"]:
+                    along = x0 if f in ("north", "south") else z0
+                    ix = (0 if f in ("east", "west") else 24) + along % 8 * 2
+                    faces[f] = uv(ix, 48, min(ix + 2 * max(x1 - x0 if f in ("north", "south") else z1 - z0, 0.5), 48), 60)
+                    continue
+                angle = math.atan2(pz - e["center"][1], px - e["center"][0]) % math.tau
+                column = min(63, int(angle / math.tau * 64))
+                faces[f] = uv(column, 44 if board else 32, column + 1, 47 if board else 44)
+            out.append({"from": e["from"], "to": e["to"], "shade_direction_override": "up", "faces": faces})
+        (ART / f"models/blocks/{model}.json").write_text(json.dumps(
+            {"parent": "minecraft:block/block", "ambientocclusion": False, "textures": {"atlas": texture, "particle": texture},
+             "elements": out}, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
 STATIONS = (butcher_block, stove, oven, grill, kitchen_counter, cellar_barrel, wood_smoker, still, aging_rack, ice_box, feast_table,
@@ -425,11 +528,9 @@ def main():
         idle = parts[0] + parts[1] if len(parts) == 3 else parts[0]
         busy = parts[0] + parts[-1]
         bake(name, {f"{name}_idle": settle(idle), f"{name}_busy": settle(busy)})
+    board, whole, cut = wheel()
     for cheese, (rind, inside) in WHEELS.items():
-        MATERIALS[f"rind_{cheese}"] = (rind, "speckle")
-        MATERIALS[f"inside_{cheese}"] = (inside, "speckle")
-        board, whole, cut = wheel(cheese)
-        bake(f"{cheese}_wheel", {f"{cheese}_wheel_idle": settle(board + whole), f"{cheese}_wheel_busy": settle(board + cut)})
+        bake_wheel(f"{cheese}_wheel", rind, inside, {f"{cheese}_wheel_idle": board + whole, f"{cheese}_wheel_busy": board + cut})
 
 
 if __name__ == "__main__":
