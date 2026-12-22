@@ -92,7 +92,7 @@ public final class ChopTour {
                 commands("setblock " + (i - 2) + " " + y + " 2 heirloomkitchen:butcher_block[facing=north]");
             }
             // looking south and down at the four blocks
-            commands("tp @p 0.0 " + (y + 1.2) + " -0.2 0 40");
+            commands("setblock 0 " + y + " 0 minecraft:barrier", "tp @p 0.0 " + (y + 1) + " 0.6 0 46");
         });
         // left to right on screen is +x to -x: whole apple, apple after two chops, cheese wheel after one, cut salami
         then(30, () -> server(server -> {
@@ -116,7 +116,7 @@ public final class ChopTour {
                     commands("setblock " + x + " " + (y + 1) + " " + z + " heirloomkitchen:" + names[i] + "[facing=north,half=upper]");
                 }
             }
-            commands("fill -2 " + y + " 2 1 " + y + " 2 minecraft:air", "tp @p 0.0 " + (y + 2.2) + " -5.0 0 25");
+            commands("fill -2 " + y + " 2 1 " + y + " 2 minecraft:air", "tp @p 0.0 " + (y + 1) + " -1.0 0 14");
         });
         then(60, () -> shot("stations"));
         then(20, () -> {

@@ -23,7 +23,7 @@ import net.minecraft.world.phys.Vec3;
 /** Draws the food's icon lying on the block, parted where it has been chopped, and the knife coming down. */
 public final class ButcherRenderer implements BlockEntityRenderer<ButcherBlockEntity, ButcherRenderer.State> {
     private static final float TOP = 14.0F / 16.0F + 0.005F;
-    private static final float SIZE = 0.62F;
+    private static final float SIZE = 0.72F;
     private static final float STROKE_TICKS = 7.0F;
 
     public static final class State extends BlockEntityRenderState {
@@ -80,7 +80,7 @@ public final class ButcherRenderer implements BlockEntityRenderer<ButcherBlockEn
         }
         pose.pushPose();
         pose.translate(0.5F, TOP, 0.5F);
-        pose.rotateDegrees(Axis.YP, -state.facing.getOpposite().toYRot());
+        pose.rotateDegrees(Axis.YP, -state.facing.toYRot());
         // one strip per chop still to come, plus one; each chop so far has opened one gap
         int strips = state.needed + 1;
         TextureAtlasSprite sprite = state.sprite;
@@ -109,9 +109,9 @@ public final class ButcherRenderer implements BlockEntityRenderer<ButcherBlockEn
             float x = ((float) done / Math.max(strips, 4) - 0.4F) * SIZE;
             pose.pushPose();
             pose.translate(x, 0.45F - 0.3F * drop, 0.0F);
-            pose.rotateDegrees(Axis.YP, 90.0F);
+            pose.rotateDegrees(Axis.YP, 35.0F);
             pose.rotateDegrees(Axis.ZP, -45.0F);
-            pose.scale(0.55F, 0.55F, 0.55F);
+            pose.scale(0.75F, 0.75F, 0.75F);
             state.knife.submit(pose, collector, light, OverlayTexture.NO_OVERLAY, 0);
             pose.popPose();
         }
