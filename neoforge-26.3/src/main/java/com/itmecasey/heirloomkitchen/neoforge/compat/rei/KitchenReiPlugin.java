@@ -39,14 +39,6 @@ public class KitchenReiPlugin implements REIClientPlugin {
         return CategoryIdentifier.of(Pages.category(station));
     }
 
-    @Override
-    public void registerItemComparators(ItemComparatorRegistry registry) {
-        for (Meal.Vessel vessel : Meal.Vessel.values()) {
-            registry.register((context, stack) -> java.util.Objects.hashCode(stack.get(KitchenContent.MEAL.get())),
-                    BuiltInRegistries.ITEM.getValue(Pages.category(vessel.item)));
-        }
-    }
-
     private static ItemStack block(String station) {
         return new ItemStack(BuiltInRegistries.ITEM.getValue(Pages.category(Pages.block(station))));
     }
@@ -61,6 +53,11 @@ public class KitchenReiPlugin implements REIClientPlugin {
 
     @Override
     public void registerDisplays(DisplayRegistry registry) {
+        for (Meal.Vessel vessel : Meal.Vessel.values()) {
+            ItemComparatorRegistry.getInstance().register(
+                    (context, stack) -> java.util.Objects.hashCode(stack.get(KitchenContent.MEAL.get())),
+                    BuiltInRegistries.ITEM.getValue(Pages.category(vessel.item)));
+        }
         Pages.pages().forEach(page -> registry.add(new PageDisplay(page)));
         // looking up any composed meal shows what went into that one
         registry.registerDisplayGenerator(id("assembly"), new DynamicDisplayGenerator<PageDisplay>() {
