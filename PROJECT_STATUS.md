@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-22
-Summary: Every PLAN feature is built on NeoForge 26.3 and passes the headless self test; unplayed.
+Summary: Every PLAN feature is built on NeoForge 26.3 and passes the headless self test; played once, playthrough fixes in, awaiting a second look.
 Spend: none
 
 ## Artwork
@@ -21,7 +21,8 @@ Spend: none
 ## First iteration
 - [x] Feature code (w:5)
 - [x] Headless self test passes locally (w:2)
-- [ ] Casey has played it and approved it (w:1)
+- [x] Playthrough fixes: sliced food, recipes needing it, isometric block icons, food-only plates, counter tools (w:3)
+- [~] Casey has played it and approved it (w:1)
 
 ## Branding and listing
 - [ ] Icon picked, banners, description and listing (w:2)

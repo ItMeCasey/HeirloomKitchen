@@ -91,3 +91,22 @@ Detailed 32px textures on normal blocks; vanilla shapes for anything vanilla alr
 - [x] BEI, JEI, REI, EMI (whatever this Minecraft version and loader has), or "adds no items, blocks, fluids or recipes"
 - [x] SMWTI or Jade, or "adds no blocks or entities"
 - [x] ModJS global, then the KubeJS bridge and datapack JSON (no KubeJS build for 26.3: datapack JSON)
+
+## Playthrough changes (2026-12-22)
+
+Sliced food
+- One item, `heirloomkitchen:sliced_food`, for every food of every mod. Its `heirloomkitchen:source` component names the food. It is named "Sliced X", fills, spoils, buffs and keeps its grade as X does, and its icon is X's own icon cut into four strips when drawn (flat icons on the slant, blocks straight across).
+- Any food that is not a drink, a meal or served in a vessel can be sliced, plus what a recipe wants sliced that is not eaten raw (tag `sliceable`: mushrooms, chilies and the like). Cheese wheels keep their own chopping recipes and give cheese pieces. Strokes: `cooking.sliceChops`.
+- It is hidden from BEI's item list; each sliced food still has its chopping page there.
+- Recipes that say "sliced" in docs/RECIPES.md take only the sliced form (datapack ingredient `heirloomkitchen:sliced`, field `of`). 47 recipes: sandwiches, burgers, wraps, pizzas, salads, soups and stews, pies and a few more. Mixes made on the butcher block itself (salsa, sausages) still take whole food.
+- In meal data a sliced part is written `heirloomkitchen:sliced/<mod>/<food>`.
+
+Plates, bowls and cups
+- Only food goes on. Refused: empty vessels, composed meals, drinks (except the one drink of a cup), and every dish whose picture is a vessel with food in it (tag `meal/in_vessel`). That includes roast chicken, mashed potatoes, the salads, soups, stews and jams. A cup's picture shows its drink as color only.
+
+Counter tools
+- Mixing bowl, butter churn and cheese press are blocks that stand on the kitchen counter; the counter uses them as its tool and clicking them is clicking the counter. They break if the counter goes, and a recipe grid hands them back. One found in an old counter's tool slot is set on top.
+
+Icons
+- Cheese wheels and the three counter tools show their block model in the inventory. Young (unaged) wheels are items only and keep their flat picture.
+

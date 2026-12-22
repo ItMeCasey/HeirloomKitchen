@@ -1,0 +1,208 @@
+package com.itmecasey.heirloomkitchen.neoforge;
+
+import com.mojang.brigadier.StringReader;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.BiConsumer;
+import net.minecraft.commands.CommandBuildContext;
+import net.minecraft.commands.arguments.item.ItemArgument;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
+
+/** Dev only: sliced food, what goes on a plate, and the tools that stand on the counter. */
+final class SlicedSelfTest {
+    private static ServerLevel level;
+    private static BiConsumer<String, Boolean> check;
+
+    private SlicedSelfTest() {
+    }
+
+    static void run(ServerLevel at, BiConsumer<String, Boolean> report) {
+        level = at;
+        check = report;
+        recipesNeedSlices();
+        anyFood();
+        onlyFoodOnPlates();
+        counterTools();
+    }
+
+    private static ItemStack stack(String id) {
+        Identifier name = Identifier.parse(id.contains(":") ? id : "heirloomkitchen:" + id);
+        if (!BuiltInRegistries.ITEM.containsKey(name)) {
+            throw new IllegalStateException("no item " + name);
+        }
+        return new ItemStack(BuiltInRegistries.ITEM.getValue(name));
+    }
+
+    private static ItemStack sliced(String id) {
+        return Sliced.of(stack(id));
+    }
+
+    private static CraftingInput grid(ItemStack... stacks) {
+        List<ItemStack> slots = new ArrayList<>(List.of(stacks));
+        while (slots.size() < 9) {
+            slots.add(ItemStack.EMPTY);
+        }
+        return CraftingInput.of(3, 3, slots);
+    }
+
+    private static ItemStack craft(ItemStack... stacks) {
+        CraftingInput input = grid(stacks);
+        return level.getServer().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level)
+                .map(holder -> holder.value().assemble(input)).orElse(ItemStack.EMPTY);
+    }
+
+    @SuppressWarnings("deprecation")
+    private static void recipesNeedSlices() {
+        int ingredients = 0;
+        int recipes = 0;
+        List<String> wrong = new ArrayList<>();
+        for (RecipeHolder<?> holder : level.getServer().getRecipeManager().getRecipes()) {
+            List<Ingredient> parts = holder.value() instanceof CookingRecipe cooked
+                    ? cooked.ingredients().stream().map(CookingRecipe.Counted::ingredient).toList()
+                    : holder.value() instanceof KitchenShapeless shaped ? shaped.parts() : List.of();
+            boolean any = false;
+            for (Ingredient part : parts) {
+                SlicedIngredient slices = SlicedIngredient.inside(part);
+                if (slices == null) {
+                    continue;
+                }
+                any = true;
+                ingredients++;
+                slices.sources().forEach(source -> {
+                    ItemStack whole = new ItemStack(source);
+                    if (part.test(whole) || !part.test(Sliced.of(whole))) {
+                        wrong.add(holder.id().identifier() + " " + whole.getHoverName().getString());
+                    }
+                });
+            }
+            recipes += any ? 1 : 0;
+        }
+        check.accept(recipes + " recipes take " + ingredients + " sliced ingredients, never the whole food"
+                + (wrong.isEmpty() ? "" : ": " + wrong), recipes == 47 && wrong.isEmpty());
+        ItemStack whole = craft(stack("minecraft:bread"), stack("minecraft:cooked_cod"), stack("mayonnaise"));
+        ItemStack cut = craft(sliced("minecraft:bread"), sliced("minecraft:cooked_cod"), stack("mayonnaise"));
+        check.accept("whole bread and fish make no fish sandwich", whole.isEmpty()
+                || !whole.is(stack("fish_sandwich").getItem()));
+        check.accept("sliced bread and sliced fish do", cut.is(stack("fish_sandwich").getItem()));
+        check.accept("a whole cheese makes no cheese and crackers",
+                !craft(stack("cheddar"), stack("hardtack")).is(stack("cheese_and_crackers").getItem()));
+        check.accept("a slice of the wrong food makes none either",
+                !craft(sliced("gouda"), stack("hardtack")).is(stack("cheese_and_crackers").getItem()));
+    }
+
+    private static void anyFood() {
+        check.accept("any food can be sliced: a cookie, a steak, a croissant", Sliced.sliceable(stack("minecraft:cookie"))
+                && Sliced.sliceable(stack("minecraft:cooked_beef")) && Sliced.sliceable(stack("croissant")));
+        check.accept("mushrooms too, for the soups", Sliced.sliceable(stack("minecraft:brown_mushroom")));
+        check.accept("not drinks, soups, golden apples, plates, sticks or slices", !Sliced.sliceable(stack("minecraft:milk_bucket"))
+                && !Sliced.sliceable(stack("mushroom_soup")) && !Sliced.sliceable(stack("minecraft:mushroom_stew"))
+                && !Sliced.sliceable(stack("minecraft:golden_apple")) && !Sliced.sliceable(stack("plate"))
+                && !Sliced.sliceable(stack("minecraft:stick")) && !Sliced.sliceable(sliced("minecraft:apple")));
+        ItemStack apple = stack("minecraft:apple");
+        apple.set(KitchenContent.GRADE.get(), 4);
+        ItemStack slices = Sliced.of(apple);
+        check.accept("sliced food keeps its source and grade and is named for it: " + slices.getHoverName().getString(),
+                slices.getHoverName().getString().equals("Sliced Apple") && Grade.of(slices) == 4
+                        && Sliced.source(slices).toString().equals("minecraft:apple"));
+        ServerPlayer player = FakePlayerFactory.getMinecraft(level);
+        player.getFoodData().setFoodLevel(2);
+        sliced("minecraft:cooked_beef").finishUsingItem(level, player);
+        check.accept("eating sliced steak fills as steak does: " + player.getFoodData().getFoodLevel(),
+                player.getFoodData().getFoodLevel() == 10);
+        check.accept("sliced steak spoils as steak does", Spoilage.spoils(sliced("minecraft:cooked_beef"))
+                && !Spoilage.spoils(sliced("salami")));
+        try {
+            var argument = ItemArgument.item(CommandBuildContext.simple(level.registryAccess(), level.enabledFeatures()));
+            ItemStack given = argument.parse(new StringReader(
+                    "heirloomkitchen:sliced_food[heirloomkitchen:source='minecraft:apple']")).createItemStack(1);
+            check.accept("sliced food written for /give equals the chopped one",
+                    ItemStack.isSameItemSameComponents(given, sliced("minecraft:apple")));
+        } catch (com.mojang.brigadier.exceptions.CommandSyntaxException e) {
+            check.accept("sliced food written for /give parses: " + e.getMessage(), false);
+        }
+        BlockPos pos = new BlockPos(0, 206, 0);
+        level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+        level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(2)).forEach(ItemEntity::discard);
+        level.setBlockAndUpdate(pos, Content.block("butcher_block").defaultBlockState());
+        ButcherBlockEntity block = (ButcherBlockEntity) level.getBlockEntity(pos);
+        boolean laid = ButcherBlock.lay(level, pos, block, stack("minecraft:cooked_porkchop"), player);
+        for (int i = 0; i < 4; i++) {
+            ButcherBlock.chop(level, pos, block);
+        }
+        ItemStack out = block.take();
+        check.accept("the block slices a food with no chopping recipe", laid
+                && ItemStack.isSameItemSameComponents(out, sliced("minecraft:cooked_porkchop")));
+    }
+
+    private static void onlyFoodOnPlates() {
+        for (String vessel : List.of("plate", "empty_stew_bowl")) {
+            List<String> taken = new ArrayList<>();
+            for (String thing : List.of("plate", "empty_stew_bowl", "empty_mug", "mashed_potatoes", "garden_salad", "roast_chicken",
+                    "mushroom_soup", "strawberry_jam", "minecraft:mushroom_stew", "minecraft:milk_bucket", "minecraft:bowl")) {
+                ItemStack made = craft(stack(vessel), stack("minecraft:apple"), stack(thing));
+                if (made.has(KitchenContent.MEAL.get())) {
+                    taken.add(thing);
+                }
+            }
+            ItemStack meal = craft(stack("plate"), stack("minecraft:bread"));
+            if (craft(stack(vessel), stack("minecraft:apple"), meal).has(KitchenContent.MEAL.get())) {
+                taken.add("a composed plate");
+            }
+            check.accept("no vessels or dishes in vessels go on a " + vessel + (taken.isEmpty() ? "" : ": " + taken), taken.isEmpty());
+        }
+        check.accept("a cup takes no second drink", !craft(stack("empty_mug"), stack("minecraft:milk_bucket"),
+                stack("apple_juice_glass")).has(KitchenContent.MEAL.get()));
+        check.accept("a cup takes no bowl of salad", !craft(stack("empty_mug"), stack("minecraft:milk_bucket"),
+                stack("garden_salad")).has(KitchenContent.MEAL.get()));
+        ItemStack plate = craft(stack("plate"), sliced("minecraft:carrot"), stack("minecraft:cooked_beef"));
+        check.accept("sliced food goes on a plate: " + plate.getHoverName().getString(), plate.has(KitchenContent.MEAL.get())
+                && plate.getHoverName().getString().contains("Sliced Carrot")
+                && plate.get(KitchenContent.MEAL.get()).foods().stream().anyMatch(id -> id.getPath().equals("sliced/minecraft/carrot")));
+    }
+
+    private static void counterTools() {
+        BlockPos pos = new BlockPos(0, 202, 4);
+        level.setBlockAndUpdate(pos.above(), Blocks.AIR.defaultBlockState());
+        level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+        level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(3)).forEach(ItemEntity::discard);
+        level.setBlockAndUpdate(pos, Content.block("kitchen_counter").defaultBlockState());
+        KitchenBlockEntity counter = (KitchenBlockEntity) level.getBlockEntity(pos);
+        for (String tool : List.of("mixing_bowl", "butter_churn", "cheese_press")) {
+            Block block = Content.block(tool);
+            level.setBlockAndUpdate(pos.above(), block.defaultBlockState());
+            var shape = level.getBlockState(pos.above()).getShape(level, pos.above());
+            check.accept(tool + " stands on the counter, smaller than a block, and is its tool",
+                    level.getBlockState(pos.above()).canSurvive(level, pos.above()) && counter.tool().is(block.asItem())
+                            && shape.bounds().getXsize() < 1 && shape.bounds().minY == -1 / 16.0
+                            && !counter.canPlaceItem(KitchenBlockEntity.TOOL, stack(tool)));
+            check.accept(tool + " stays off the floor", !block.defaultBlockState().canSurvive(level, pos.above(3)));
+        }
+        level.setBlockAndUpdate(pos.above(), Blocks.AIR.defaultBlockState());
+        counter.setItem(KitchenBlockEntity.TOOL, stack("butter_churn"));
+        counter.serverTick(level);
+        check.accept("a churn left in the slot is set on the counter", level.getBlockState(pos.above())
+                .is(Content.block("butter_churn")) && counter.getItem(KitchenBlockEntity.TOOL).isEmpty());
+        level.destroyBlock(pos, true);
+        check.accept("breaking the counter drops what stood on it", level.getBlockState(pos.above()).isAir()
+                && level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(3)).stream()
+                        .anyMatch(item -> item.getItem().is(stack("butter_churn").getItem())));
+        level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(3)).forEach(ItemEntity::discard);
+        ItemStack kept = craft(stack("minecraft:wheat"), stack("minecraft:wheat"));
+        check.accept("a counter tool is handed back by a recipe grid",
+                stack("mixing_bowl").getCraftingRemainder() != null && kept.isEmpty());
+    }
+}

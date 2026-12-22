@@ -46,7 +46,7 @@ The `HeirloomKitchen` global:
 
 | Call | Gives |
 | --- | --- |
-| `buildMeal(vessel, ids)` | The composed stack, or null. `vessel` is `"plate"`, `"empty_stew_bowl"`, `"empty_mug"` or `"empty_glass"`; a cup's drink is picked out of `ids` |
+| `buildMeal(vessel, ids)` | The composed stack, or null. `vessel` is `"plate"`, `"empty_stew_bowl"`, `"empty_mug"` or `"empty_glass"`; a cup's drink is picked out of `ids`. A sliced part is written `heirloomkitchen:sliced/<mod>/<food>` |
 | `readMeal(stack)` | `vessel`, `drink`, `foods`, `parts` (main first), `name`, `stars`, `seasoned`; null when the stack is not a composed meal |
 | `foods()`, `food(id)` | Dish ids, and a dish's hunger, saturation, buff minutes and buffs |
 | `grade(stack)`, `isStale(level, stack)`, `buffs(level, stack)` | What a stack counts as |

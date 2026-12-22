@@ -3,7 +3,10 @@
  "station": "stove",
  "ingredients": [
   {
-   "ingredient": "#heirloomkitchen:ing/onion",
+   "ingredient": {
+    "neoforge:ingredient_type": "heirloomkitchen:sliced",
+    "of": "#heirloomkitchen:ing/onion"
+   },
    "count": 2
   },
   {

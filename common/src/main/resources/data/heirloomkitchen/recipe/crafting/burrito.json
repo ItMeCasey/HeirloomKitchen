@@ -6,7 +6,10 @@
   "#heirloomkitchen:ing/tortillas",
   "#heirloomkitchen:ing/rice",
   "#heirloomkitchen:ing/beans",
-  "#heirloomkitchen:ing/cooked_beef"
+  {
+   "neoforge:ingredient_type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/cooked_beef"
+  }
  ],
  "result": {
   "id": "heirloomkitchen:burrito",

@@ -6,6 +6,8 @@ import com.itmecasey.heirloomkitchen.neoforge.CookingRecipe;
 import com.itmecasey.heirloomkitchen.neoforge.KitchenContent;
 import com.itmecasey.heirloomkitchen.neoforge.KitchenShapeless;
 import com.itmecasey.heirloomkitchen.neoforge.Meal;
+import com.itmecasey.heirloomkitchen.neoforge.Sliced;
+import com.itmecasey.heirloomkitchen.neoforge.SlicedIngredient;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -13,6 +15,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Stream;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -161,14 +164,15 @@ public final class Pages {
             }
         }
         pages.addAll(meals());
+        pages.addAll(slicing(server, results, made));
         pages.sort(Comparator.<Page>comparingInt(page -> STATIONS.indexOf(page.station())).thenComparing(page -> page.id().toString()));
         return new Collected(pages, hidden);
     }
 
     /** A few example plates, bowls and cups, put together as the crafting grid would. */
     private static List<Page> meals() {
-        String[][] examples = {{"plate", "heirloomkitchen:roast_chicken", "heirloomkitchen:mashed_potatoes", "heirloomkitchen:garden_salad"},
-                {"plate", "minecraft:cooked_beef", "minecraft:baked_potato", "minecraft:carrot"},
+        String[][] examples = {{"plate", "heirloomkitchen:roast_duck", "minecraft:baked_potato", "heirloomkitchen:sourdough"},
+                {"plate", "minecraft:cooked_beef", "minecraft:baked_potato", "heirloomkitchen:sliced/minecraft/carrot"},
                 {"empty_stew_bowl", "minecraft:cooked_salmon", "minecraft:bread", "minecraft:beetroot", "minecraft:sweet_berries"},
                 {"empty_mug", "minecraft:milk_bucket", "minecraft:sweet_berries"},
                 {"empty_glass", "heirloomkitchen:apple_juice_glass", "minecraft:melon_slice", "minecraft:glow_berries"}};
@@ -177,7 +181,7 @@ public final class Pages {
             ItemStack vessel = new ItemStack(BuiltInRegistries.ITEM.getValue(category(examples[i][0])));
             List<ItemStack> foods = new ArrayList<>();
             for (int n = 1; n < examples[i].length; n++) {
-                foods.add(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(examples[i][n]))));
+                foods.add(Meal.stack(Identifier.parse(examples[i][n])));
             }
             pages.add(meal(Meal.compose(vessel, foods, false)));
         }
@@ -192,7 +196,7 @@ public final class Pages {
         }
         List<List<ItemStack>> inputs = new ArrayList<>();
         inputs.add(List.of(meal.emptied()));
-        meal.parts().forEach(part -> inputs.add(List.of(new ItemStack(Meal.item(part)))));
+        meal.parts().forEach(part -> inputs.add(List.of(Meal.stack(part))));
         if (stack.has(KitchenContent.SEASONED.get())) {
             inputs.add(BuiltInRegistries.ITEM.stream().map(ItemStack::new)
                     .filter(spice -> spice.is(CookingRecipe.SEASONINGS)).toList());
@@ -207,16 +211,45 @@ public final class Pages {
         return pages("assembly").stream().anyMatch(page -> meal != null && meal.equals(page.output().get(KitchenContent.MEAL.get())));
     }
 
+    /** The items an ingredient can come from: for sliced food, the foods that can be cut for it. */
+    @SuppressWarnings("deprecation")
+    private static Stream<Item> from(Ingredient ingredient) {
+        SlicedIngredient sliced = SlicedIngredient.inside(ingredient);
+        return (sliced == null ? ingredient.items() : sliced.sources()).map(holder -> holder.value());
+    }
+
     private static boolean possible(List<Ingredient> ingredients, Set<Item> results, Set<Item> made) {
-        return ingredients.stream().allMatch(ingredient -> ingredient.items()
-                .anyMatch(item -> !results.contains(item.value()) || made.contains(item.value())));
+        return ingredients.stream().allMatch(ingredient -> from(ingredient).anyMatch(item -> !results.contains(item) || made.contains(item)));
     }
 
     private static List<ItemStack> stacks(Ingredient ingredient, int count, Set<Item> results, Set<Item> made) {
+        boolean sliced = SlicedIngredient.inside(ingredient) != null;
         Map<Item, ItemStack> stacks = new LinkedHashMap<>();
-        ingredient.items().map(holder -> holder.value()).filter(item -> !results.contains(item) || made.contains(item))
-                .forEach(item -> stacks.put(item, new ItemStack(item, count)));
+        from(ingredient).filter(item -> !results.contains(item) || made.contains(item)).forEach(item -> {
+            ItemStack stack = sliced ? Sliced.of(new ItemStack(item)) : new ItemStack(item);
+            stack.setCount(count);
+            stacks.put(item, stack);
+        });
         return List.copyOf(stacks.values());
+    }
+
+    /** Every installed food the knife slices, one page each, so any sliced food can be looked up. */
+    private static List<Page> slicing(MinecraftServer server, Set<Item> results, Set<Item> made) {
+        List<Ingredient> own = server.getRecipeManager().getRecipes().stream().map(RecipeHolder::value)
+                .filter(recipe -> recipe instanceof ChoppingRecipe).map(recipe -> ((ChoppingRecipe) recipe).input()).toList();
+        ItemStack knife = new ItemStack(BuiltInRegistries.ITEM.getValue(category("knife")));
+        List<Page> pages = new ArrayList<>();
+        for (Item item : BuiltInRegistries.ITEM) {
+            ItemStack whole = new ItemStack(item);
+            if (results.contains(item) && !made.contains(item) || !Sliced.sliceable(whole)
+                    || own.stream().anyMatch(ingredient -> ingredient.test(whole))) {
+                continue;
+            }
+            Identifier id = BuiltInRegistries.ITEM.getKey(item);
+            pages.add(new Page(category("chopping/sliced/" + id.getNamespace() + "/" + id.getPath()), "chopping",
+                    List.of(List.of(whole)), knife, Sliced.of(whole), ""));
+        }
+        return pages;
     }
 
     private static String time(CookingRecipe recipe) {

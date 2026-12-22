@@ -1,6 +1,0 @@
-{
- "parent": "minecraft:item/generated",
- "textures": {
-  "layer0": "heirloomkitchen:item/blue_cheese_wheel"
- }
-}

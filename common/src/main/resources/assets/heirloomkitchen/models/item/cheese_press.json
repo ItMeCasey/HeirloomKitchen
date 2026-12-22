@@ -1,6 +1,22 @@
 {
- "parent": "minecraft:item/generated",
- "textures": {
-  "layer0": "heirloomkitchen:item/cheese_press"
+ "parent": "heirloomkitchen:block/cheese_press_idle",
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.78,
+    0.78,
+    0.78
+   ]
+  }
  }
 }

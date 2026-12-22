@@ -1,9 +1,0 @@
-{
- "type": "heirloomkitchen:chopping",
- "ingredient": "heirloomkitchen:salami",
- "result": {
-  "id": "heirloomkitchen:sliced_salami",
-  "count": 1
- },
- "chops": 4
-}

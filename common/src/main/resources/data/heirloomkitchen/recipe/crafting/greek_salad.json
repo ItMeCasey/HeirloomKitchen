@@ -3,10 +3,19 @@
  "easy": false,
  "category": "misc",
  "ingredients": [
-  "#heirloomkitchen:ing/cucumber",
-  "#heirloomkitchen:ing/tomato",
+  {
+   "neoforge:ingredient_type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/cucumber"
+  },
+  {
+   "neoforge:ingredient_type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/tomato"
+  },
   "#heirloomkitchen:ing/olive",
-  "#heirloomkitchen:ing/feta"
+  {
+   "neoforge:ingredient_type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/feta"
+  }
  ],
  "result": {
   "id": "heirloomkitchen:greek_salad",

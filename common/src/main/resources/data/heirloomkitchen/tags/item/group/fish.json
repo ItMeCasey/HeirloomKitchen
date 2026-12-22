@@ -23,8 +23,6 @@
    "id": "heirloompastures:raw_catfish",
    "required": false
   },
-  "heirloomkitchen:sliced_cod",
-  "heirloomkitchen:sliced_salmon",
   "minecraft:cooked_cod",
   "minecraft:cooked_salmon",
   {

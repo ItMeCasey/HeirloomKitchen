@@ -47,9 +47,9 @@ public record Meal(Identifier vessel, Optional<Identifier> drink, List<Identifie
     /** The ingredients, main one first: a cup's drink, then the most filling. */
     public List<Identifier> parts() {
         List<Identifier> parts = new ArrayList<>(foods);
-        parts.sort(Comparator.<Identifier>comparingDouble(part -> -values(item(part))[0])
+        parts.sort(Comparator.<Identifier>comparingDouble(part -> -values(stack(part))[0])
                 .thenComparingInt(part -> {
-                    Group group = group(item(part));
+                    Group group = group(stack(part));
                     return group == null ? Group.values().length : group.ordinal();
                 })
                 .thenComparing(Identifier::toString));
@@ -90,6 +90,9 @@ public record Meal(Identifier vessel, Optional<Identifier> drink, List<Identifie
     private static final TagKey<Item> FOODS = tagKey("meal/foods");
     private static final TagKey<Item> DRINKS = tagKey("meal/drinks");
     private static final TagKey<Item> EXCLUDED = tagKey("meal/excluded");
+    /** Dishes that are a bowl, plate, jar or pot with food in it. */
+    private static final TagKey<Item> IN_VESSEL = tagKey("meal/in_vessel");
+    private static final String SLICED_PREFIX = "sliced/";
 
     private static TagKey<Item> tagKey(String path) {
         return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(ModInfo.ID, path));
@@ -118,12 +121,43 @@ public record Meal(Identifier vessel, Optional<Identifier> drink, List<Identifie
         return BuiltInRegistries.ITEM.getValue(id);
     }
 
-    private static Foods.Food kitchenFood(Item item) {
+    /** An ingredient as a meal writes it down: an item id, or for sliced food {@code heirloomkitchen:sliced/<mod>/<food>}. */
+    public static Identifier idOf(ItemStack stack) {
+        Identifier source = Sliced.source(stack);
+        return source == null ? BuiltInRegistries.ITEM.getKey(stack.getItem())
+                : Identifier.fromNamespaceAndPath(ModInfo.ID, SLICED_PREFIX + source.getNamespace() + "/" + source.getPath());
+    }
+
+    /** One of the ingredient an id of {@link #idOf} stands for. */
+    public static ItemStack stack(Identifier id) {
+        if (id.getNamespace().equals(ModInfo.ID) && id.getPath().startsWith(SLICED_PREFIX)) {
+            String rest = id.getPath().substring(SLICED_PREFIX.length());
+            int cut = rest.indexOf('/');
+            if (cut > 0) {
+                return Sliced.of(new ItemStack(item(Identifier.fromNamespaceAndPath(rest.substring(0, cut), rest.substring(cut + 1)))));
+            }
+        }
+        return new ItemStack(item(id));
+    }
+
+    static Foods.Food kitchenFood(Item item) {
         Identifier id = BuiltInRegistries.ITEM.getKey(item);
         return id.getNamespace().equals(ModInfo.ID) ? Foods.all().get(id.getPath()) : null;
     }
 
-    private static boolean excluded(ItemStack stack) {
+    /** Whether a stack brings a vessel with it, so it cannot go on a plate or in a bowl or cup as a food. */
+    public static boolean inVessel(ItemStack stack) {
+        Foods.Food food = kitchenFood(stack.getItem());
+        return stack.is(IN_VESSEL) || food != null && food.container() != null || stack.has(DataComponents.USE_REMAINDER)
+                || stack.getItem().getCraftingRemainder(stack) != null;
+    }
+
+    /** Only food goes on a plate, in a bowl or in with a drink: nothing that is or comes in a vessel. */
+    public static boolean isPlateable(ItemStack stack) {
+        return isFood(stack) && !inVessel(stack);
+    }
+
+    static boolean excluded(ItemStack stack) {
         return stack.isEmpty() || stack.is(EXCLUDED) || stack.has(KitchenContent.MEAL.get()) || vessel(stack) != null;
     }
 
@@ -152,18 +186,22 @@ public record Meal(Identifier vessel, Optional<Identifier> drink, List<Identifie
         if (excluded(stack) || isDrink(stack) || stack.is(Items.POTION)) {
             return false;
         }
-        return stack.is(FOODS) || stack.has(DataComponents.FOOD) || kitchenFood(stack.getItem()) != null;
+        if (Sliced.source(stack) != null) {
+            return isFood(Sliced.whole(stack));
+        }
+        return !stack.is(Sliced.item()) && (stack.is(FOODS) || stack.has(DataComponents.FOOD) || kitchenFood(stack.getItem()) != null);
     }
 
-    public static Group group(Item item) {
-        ItemStack stack = new ItemStack(item);
+    public static Group group(ItemStack stack) {
+        stack = Sliced.whole(stack);
         for (Group group : Group.values()) {
             if (stack.is(group.tag)) {
                 return group;
             }
         }
         // a named dish counts as the group its own first buff stands for
-        Settings.FoodNumbers numbers = kitchenFood(item) == null ? null : Settings.FOODS.get(BuiltInRegistries.ITEM.getKey(item).getPath());
+        Settings.FoodNumbers numbers = kitchenFood(stack.getItem()) == null ? null
+                : Settings.FOODS.get(BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath());
         if (numbers != null) {
             String first = numbers.buffs().get().split(",")[0].split("@")[0].trim();
             for (Group group : Group.values()) {
@@ -175,22 +213,23 @@ public record Meal(Identifier vessel, Optional<Identifier> drink, List<Identifie
         return null;
     }
 
-    /** What one of an item fills: hunger and saturation, from our config or its food component. */
-    public static float[] values(Item item) {
-        if (kitchenFood(item) != null) {
-            Settings.FoodNumbers numbers = Settings.FOODS.get(BuiltInRegistries.ITEM.getKey(item).getPath());
+    /** What one of a stack fills: hunger and saturation, from our config or its food component. */
+    public static float[] values(ItemStack stack) {
+        stack = Sliced.whole(stack);
+        if (kitchenFood(stack.getItem()) != null) {
+            Settings.FoodNumbers numbers = Settings.FOODS.get(BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath());
             if (numbers != null) {
                 return new float[] {numbers.hunger().get(), numbers.saturation().get().floatValue()};
             }
         }
-        FoodProperties food = new ItemStack(item).get(DataComponents.FOOD);
+        FoodProperties food = stack.get(DataComponents.FOOD);
         return food == null ? new float[2] : new float[] {food.nutrition(), food.saturation()};
     }
 
     public int hunger() {
         float sum = 0;
         for (Identifier part : parts()) {
-            sum += values(item(part))[0];
+            sum += values(stack(part))[0];
         }
         return Math.min(Settings.mealHungerCap.get(), Math.round(sum * Settings.mealHunger.get().floatValue()));
     }
@@ -198,7 +237,7 @@ public record Meal(Identifier vessel, Optional<Identifier> drink, List<Identifie
     public float saturation() {
         float sum = 0;
         for (Identifier part : parts()) {
-            sum += values(item(part))[1];
+            sum += values(stack(part))[1];
         }
         return Math.min(Settings.mealHungerCap.get(), sum * Settings.mealSaturation.get().floatValue());
     }
@@ -206,7 +245,7 @@ public record Meal(Identifier vessel, Optional<Identifier> drink, List<Identifie
     /** The group that decides the buff: the main ingredient's, or the next one's that has a group. */
     public Group buffGroup() {
         for (Identifier part : parts()) {
-            Group group = group(item(part));
+            Group group = group(stack(part));
             if (group != null) {
                 return group;
             }
@@ -215,19 +254,15 @@ public record Meal(Identifier vessel, Optional<Identifier> drink, List<Identifie
     }
 
     public long groups() {
-        Set<Group> groups = parts().stream().map(part -> group(item(part))).filter(java.util.Objects::nonNull).collect(Collectors.toSet());
+        Set<Group> groups = parts().stream().map(part -> group(stack(part))).filter(java.util.Objects::nonNull).collect(Collectors.toSet());
         return groups.size();
-    }
-
-    private static int spoilOf(ItemStack stack) {
-        return stack.is(Spoilage.FRESH) ? FRESH : stack.is(Spoilage.PRODUCE) ? PRODUCE : stack.is(Spoilage.COOKED) ? COOKED : KEEPS;
     }
 
     /** As the ingredient that goes off soonest. */
     public int spoil() {
         int spoil = KEEPS;
         for (Identifier part : parts()) {
-            int own = spoilOf(new ItemStack(item(part)));
+            int own = Spoilage.kind(stack(part));
             if (own != KEEPS && staleDays(own) < staleDays(spoil)) {
                 spoil = own;
             }
@@ -237,7 +272,7 @@ public record Meal(Identifier vessel, Optional<Identifier> drink, List<Identifie
 
     public boolean alcohol() {
         return parts().stream().anyMatch(part -> {
-            Foods.Food food = kitchenFood(item(part));
+            Foods.Food food = kitchenFood(stack(part).getItem());
             return food != null && food.alcohol();
         });
     }
@@ -255,9 +290,9 @@ public record Meal(Identifier vessel, Optional<Identifier> drink, List<Identifie
     public static ItemStack compose(ItemStack vessel, List<ItemStack> foods, boolean seasoned) {
         Vessel kind = vessel(vessel);
         Optional<Identifier> drink = kind != Vessel.CUP ? Optional.empty()
-                : foods.stream().filter(Meal::isDrink).map(stack -> BuiltInRegistries.ITEM.getKey(stack.getItem()))
+                : foods.stream().filter(Meal::isDrink).map(Meal::idOf)
                         .min(Comparator.comparing(Identifier::toString));
-        List<Identifier> rest = new ArrayList<>(foods.stream().map(stack -> BuiltInRegistries.ITEM.getKey(stack.getItem())).toList());
+        List<Identifier> rest = new ArrayList<>(foods.stream().map(Meal::idOf).toList());
         drink.ifPresent(rest::remove);
         Long made = null;
         int stars = 0;
@@ -315,7 +350,7 @@ public record Meal(Identifier vessel, Optional<Identifier> drink, List<Identifie
     /** An ingredient as a dish names it: the milk, not the bucket it came in. */
     private static Component partName(Identifier part) {
         return PLAIN.contains(part.getPath()) ? Component.translatable("meal.heirloomkitchen.part." + part.getPath())
-                : new ItemStack(item(part)).getHoverName();
+                : stack(part).getHoverName();
     }
 
     /** "Roast Chicken with Mashed Potatoes and Salad Plate", or a count of the rest when that would run too long. */

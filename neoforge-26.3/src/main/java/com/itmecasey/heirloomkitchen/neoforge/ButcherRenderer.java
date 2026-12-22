@@ -40,6 +40,8 @@ public final class ButcherRenderer implements BlockEntityRenderer<ButcherBlockEn
     public static final class State extends BlockEntityRenderState {
         Direction facing = Direction.NORTH;
         TextureAtlasSprite sprite;
+        /** The food as a model, for foods that are blocks; null when its flat icon is drawn. */
+        ItemStackRenderState solid;
         int chops;
         int needed;
         float stroke = -1.0F;
@@ -71,8 +73,22 @@ public final class ButcherRenderer implements BlockEntityRenderer<ButcherBlockEn
         state.sprite = null;
         state.stroke = -1.0F;
         state.knife = null;
-        if (!block.food().isEmpty()) {
-            state.sprite = icon(block.food(), block.getLevel());
+        state.solid = null;
+        ItemStack food = block.food();
+        if (!food.isEmpty()) {
+            // sliced food lies there parted, drawn from the whole food's icon
+            boolean sliced = Sliced.source(food) != null;
+            if (sliced) {
+                state.needed = 4;
+                state.chops = 4;
+            }
+            ItemStack whole = Sliced.whole(food);
+            ItemStackRenderState look = new ItemStackRenderState();
+            items.updateForTopItem(look, food, ItemDisplayContext.NONE, block.getLevel(), null, 0);
+            if (look.usesBlockLight()) {
+                state.solid = look;
+            }
+            state.sprite = icon(whole, block.getLevel());
         }
         float age = block.getLevel().getGameTime() - block.lastChop() + partialTicks;
         if (block.lastChop() > 0 && age >= 0 && age < ARMS_TICKS) {
@@ -101,7 +117,14 @@ public final class ButcherRenderer implements BlockEntityRenderer<ButcherBlockEn
         TextureAtlasSprite sprite = state.sprite;
         int light = state.lightCoords;
         int cut = state.chops;
-        collector.submitCustomGeometry(pose, RenderTypes.entityCutout(sprite.atlasLocation()), (at, buffer) -> {
+        if (state.solid != null) {
+            pose.pushPose();
+            pose.translate(0.0F, 0.3F, 0.0F);
+            pose.scale(0.6F, 0.6F, 0.6F);
+            state.solid.submit(pose, collector, light, OverlayTexture.NO_OVERLAY, 0);
+            pose.popPose();
+        } else {
+            collector.submitCustomGeometry(pose, RenderTypes.entityCutout(sprite.atlasLocation()), (at, buffer) -> {
             float gap = 0.035F;
             for (int i = 0; i < strips; i++) {
                 float from = (float) i / strips;
@@ -116,7 +139,8 @@ public final class ButcherRenderer implements BlockEntityRenderer<ButcherBlockEn
                 vertex(buffer, at, x1, y, z, sprite.getU(to), sprite.getV(1.0F), light);
                 vertex(buffer, at, x1, y, -z, sprite.getU(to), sprite.getV(0.0F), light);
             }
-        });
+            });
+        }
         if (state.stroke >= 0 && state.knife != null) {
             knifeStroke(state, pose, collector, strips);
             if (state.skin != null) {

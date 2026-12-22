@@ -95,10 +95,14 @@ public final class KitchenBlocks {
         };
     }
 
-    /** Right click with something: work a whisk, set down a tool or a feast; otherwise it is as with an empty hand. */
-    private static InteractionResult use(ItemStack held, Level level, BlockPos pos, Player player) {
+    /** Right click with something: set a bowl, churn or press on top, work a whisk, set down a tool or a feast; otherwise it is as with an empty hand. */
+    static InteractionResult use(ItemStack held, Level level, BlockPos pos, Player player) {
         if (!(level.getBlockEntity(pos) instanceof KitchenBlockEntity block)) {
             return InteractionResult.TRY_WITH_EMPTY_HAND;
+        }
+        // placing the block is the item's own business
+        if (block.station() == Station.COUNTER && Block.byItem(held.getItem()) instanceof CounterToolBlock) {
+            return InteractionResult.PASS;
         }
         if (!player.isSecondaryUseActive()) {
             if (block.station() == Station.COUNTER && held.is(Content.item("whisk"))) {
@@ -112,7 +116,7 @@ public final class KitchenBlocks {
                 }
                 return InteractionResult.SUCCESS;
             }
-            if (block.station() == Station.COUNTER && held.is(KitchenBlockEntity.TOOLS) && block.getItem(KitchenBlockEntity.TOOL).isEmpty()) {
+            if (block.station() == Station.COUNTER && held.is(KitchenBlockEntity.TOOLS) && block.tool().isEmpty()) {
                 if (!level.isClientSide()) {
                     block.setItem(KitchenBlockEntity.TOOL, held.consumeAndReturn(1, player));
                     block.sync();
@@ -132,7 +136,7 @@ public final class KitchenBlocks {
     }
 
     /** Empty hand: eat from a set table, work a mortar, churn or press that is ready; sneak to open the menu instead. */
-    private static InteractionResult open(Level level, BlockPos pos, Player player) {
+    static InteractionResult open(Level level, BlockPos pos, Player player) {
         if (!(level.getBlockEntity(pos) instanceof KitchenBlockEntity block)) {
             return InteractionResult.PASS;
         }

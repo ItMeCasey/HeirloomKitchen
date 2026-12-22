@@ -3,8 +3,14 @@
  "easy": false,
  "category": "misc",
  "ingredients": [
-  "#heirloomkitchen:ing/bread",
-  "#heirloomkitchen:ing/cooked_any_fish",
+  {
+   "neoforge:ingredient_type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/bread"
+  },
+  {
+   "neoforge:ingredient_type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/cooked_any_fish"
+  },
   "#heirloomkitchen:ing/mayonnaise"
  ],
  "result": {

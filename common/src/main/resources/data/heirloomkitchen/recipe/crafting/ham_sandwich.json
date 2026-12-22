@@ -3,9 +3,18 @@
  "easy": false,
  "category": "misc",
  "ingredients": [
-  "#heirloomkitchen:ing/bread",
-  "#heirloomkitchen:ing/cooked_porkchop",
-  "#heirloomkitchen:ing/lettuce"
+  {
+   "neoforge:ingredient_type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/bread"
+  },
+  {
+   "neoforge:ingredient_type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/cooked_porkchop"
+  },
+  {
+   "neoforge:ingredient_type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/lettuce"
+  }
  ],
  "result": {
   "id": "heirloomkitchen:ham_sandwich",

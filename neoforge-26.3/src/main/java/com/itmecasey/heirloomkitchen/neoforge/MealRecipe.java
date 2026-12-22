@@ -56,7 +56,7 @@ public final class MealRecipe extends CustomRecipe {
             } else if (kind == Meal.Vessel.CUP && drinks == 0 && Meal.isDrink(stack)) {
                 drinks++;
                 foods.add(0, stack);
-            } else if (Meal.isFood(stack) || kind == Meal.Vessel.CUP && Meal.isDrink(stack)) {
+            } else if (Meal.isPlateable(stack)) {
                 foods.add(stack);
             } else {
                 return null;

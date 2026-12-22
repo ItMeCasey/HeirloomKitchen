@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "heirloomkitchen:item/manchego_wheel"
+  "model": "heirloomkitchen:block/manchego_wheel_idle"
  }
 }

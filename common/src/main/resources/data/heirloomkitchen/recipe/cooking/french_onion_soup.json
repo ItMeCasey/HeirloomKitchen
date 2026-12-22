@@ -7,11 +7,17 @@
    "count": 1
   },
   {
-   "ingredient": "#heirloomkitchen:ing/bread",
+   "ingredient": {
+    "neoforge:ingredient_type": "heirloomkitchen:sliced",
+    "of": "#heirloomkitchen:ing/bread"
+   },
    "count": 1
   },
   {
-   "ingredient": "#heirloomkitchen:ing/gruyere",
+   "ingredient": {
+    "neoforge:ingredient_type": "heirloomkitchen:sliced",
+    "of": "#heirloomkitchen:ing/gruyere"
+   },
    "count": 1
   }
  ],

@@ -1,17 +1,13 @@
 {
  "values": [
   "minecraft:porkchop",
-  "heirloomkitchen:sliced_porkchop",
   "minecraft:beef",
-  "heirloomkitchen:sliced_beef",
   "minecraft:chicken",
-  "heirloomkitchen:sliced_chicken",
   "minecraft:mutton",
   {
    "id": "heirloompastures:raw_goat",
    "required": false
   },
-  "heirloomkitchen:sliced_mutton",
   "minecraft:cooked_porkchop",
   "minecraft:cooked_chicken",
   "minecraft:cooked_beef",

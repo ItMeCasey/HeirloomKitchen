@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "heirloomkitchen:item/parmesan_wheel"
+  "model": "heirloomkitchen:block/parmesan_wheel_idle"
  }
 }

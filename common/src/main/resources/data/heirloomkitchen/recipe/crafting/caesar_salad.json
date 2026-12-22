@@ -3,10 +3,22 @@
  "easy": false,
  "category": "misc",
  "ingredients": [
-  "#heirloomkitchen:ing/lettuce",
-  "#heirloomkitchen:ing/parmesan",
-  "#heirloomkitchen:ing/cooked_chicken",
-  "#heirloomkitchen:ing/bread"
+  {
+   "neoforge:ingredient_type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/lettuce"
+  },
+  {
+   "neoforge:ingredient_type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/parmesan"
+  },
+  {
+   "neoforge:ingredient_type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/cooked_chicken"
+  },
+  {
+   "neoforge:ingredient_type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/bread"
+  }
  ],
  "result": {
   "id": "heirloomkitchen:caesar_salad",

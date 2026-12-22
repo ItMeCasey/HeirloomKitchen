@@ -32,10 +32,14 @@ public final class Spoilage {
     }
 
     /** A composed meal spoils as its ingredients do; everything else by its tag. */
-    private static int kind(ItemStack stack) {
+    static int kind(ItemStack stack) {
         Meal meal = stack.get(KitchenContent.MEAL.get());
         if (meal != null) {
             return meal.spoil();
+        }
+        // sliced food goes off as the whole one does
+        if (Sliced.source(stack) != null) {
+            stack = Sliced.whole(stack);
         }
         return stack.is(FRESH) ? Meal.FRESH : stack.is(PRODUCE) ? Meal.PRODUCE : stack.is(COOKED) ? Meal.COOKED : Meal.KEEPS;
     }

@@ -11,11 +11,17 @@
    "count": 1
   },
   {
-   "ingredient": "#heirloomkitchen:ing/mushroom",
+   "ingredient": {
+    "neoforge:ingredient_type": "heirloomkitchen:sliced",
+    "of": "#heirloomkitchen:ing/mushroom"
+   },
    "count": 1
   },
   {
-   "ingredient": "#heirloomkitchen:ing/provolone",
+   "ingredient": {
+    "neoforge:ingredient_type": "heirloomkitchen:sliced",
+    "of": "#heirloomkitchen:ing/provolone"
+   },
    "count": 1
   }
  ],

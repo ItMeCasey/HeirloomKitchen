@@ -31,6 +31,7 @@ public final class Settings {
     public static Supplier<Double> iceDays;
     public static Supplier<Integer> feastServings;
     public static Supplier<Double> seasonedBonus;
+    public static Supplier<Integer> sliceChops;
     private static final Supplier<Double>[] STARS = newStars();
     public static Supplier<Integer> plateFoods;
     public static Supplier<Integer> bowlFoods;
@@ -77,6 +78,7 @@ public final class Settings {
         easyRecipes = b.comment("Recipes made with a prep tool also craft in a crafting grid, keeping the tool").define("easyRecipes", false);
         fuelPerBatch = b.comment("Burn time one batch uses; coal burns 1600, so 200 gives eight batches").define("fuelPerBatch", 200, 1, 100000);
         iceDays = b.comment("Days one block of ice lasts in the ice box").define("iceDays", 1.0, 0.001, 1000.0);
+        sliceChops = b.comment("Knife strokes to slice a food on the butcher block").define("sliceChops", 4, 1, 16);
         seasonedBonus = b.comment("Buff length multiplier for a dish with an extra spice").define("seasonedBonus", 1.25, 1.0, 10.0);
         for (int star = 1; star <= 5; star++) {
             double[] defaults = {1.0, 1.1, 1.25, 1.4, 1.5};

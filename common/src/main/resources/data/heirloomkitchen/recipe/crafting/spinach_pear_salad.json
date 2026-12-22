@@ -4,7 +4,10 @@
  "category": "misc",
  "ingredients": [
   "#heirloomkitchen:ing/spinach",
-  "#heirloomkitchen:ing/pear",
+  {
+   "neoforge:ingredient_type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/pear"
+  },
   "#heirloomkitchen:ing/shelled_walnut",
   "#heirloomkitchen:ing/blue_cheese"
  ],

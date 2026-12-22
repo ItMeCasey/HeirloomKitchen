@@ -52,6 +52,7 @@ public final class KitchenSelfTest {
         craftingAndEasy();
         lootAndTrades();
         viewers();
+        SlicedSelfTest.run(level, check);
     }
 
     private static ItemStack stack(String id, int count) {
@@ -60,6 +61,13 @@ public final class KitchenSelfTest {
             throw new IllegalStateException("no item " + name);
         }
         return new ItemStack(BuiltInRegistries.ITEM.getValue(name), count);
+    }
+
+    /** So many slices of a food. */
+    static ItemStack cut(String id, int count) {
+        ItemStack sliced = Sliced.of(stack(id, 1));
+        sliced.setCount(count);
+        return sliced;
     }
 
     /** A fresh station on its own spot, with whatever an earlier run left there cleared away. */
@@ -115,7 +123,7 @@ public final class KitchenSelfTest {
         fill(stove, "cooking_pot", stack("minecraft:carrot", 1), stack("minecraft:potato", 1), stack("minecraft:beef", 1));
         stove.match();
         check.accept("stove finds no stew without onion and bowl", stove.recipe() == null);
-        fill(stove, "cooking_pot", stack("minecraft:brown_mushroom", 2), stack("cream_jug", 1), stack("empty_stew_bowl", 1));
+        fill(stove, "cooking_pot", cut("minecraft:brown_mushroom", 2), stack("cream_jug", 1), stack("empty_stew_bowl", 1));
         stove.match();
         check.accept("stove finds mushroom soup", stove.recipeId().endsWith("mushroom_soup"));
         tick(stove, 250);
@@ -131,7 +139,7 @@ public final class KitchenSelfTest {
         check.accept("a finished dish never burns", is(out(stove), "mushroom_soup") && out(stove).getCount() == 1);
 
         KitchenBlockEntity oven = place("oven");
-        fill(oven, null, stack("pie_dough", 1), stack("minecraft:apple", 2), stack("minecraft:sugar", 1), stack("salt", 1));
+        fill(oven, null, stack("pie_dough", 1), cut("minecraft:apple", 2), stack("minecraft:sugar", 1), stack("salt", 1));
         oven.setItem(KitchenBlockEntity.FUEL, stack("minecraft:coal", 1));
         tick(oven, 401);
         check.accept("oven bakes apple pie with an extra spice, seasoned", is(out(oven), "apple_pie")
@@ -180,6 +188,11 @@ public final class KitchenSelfTest {
         check.accept("counter makes pie dough", is(out(counter), "pie_dough"));
     }
 
+    /** Sets a bowl, churn or press on a counter. */
+    private static void stand(KitchenBlockEntity counter, String tool) {
+        level.setBlockAndUpdate(counter.getBlockPos().above(), Content.block(tool).defaultBlockState());
+    }
+
     private static void handWork() {
         KitchenBlockEntity counter = place("kitchen_counter");
         fill(counter, "mortar_and_pestle", stack("minecraft:wheat", 3));
@@ -191,14 +204,16 @@ public final class KitchenSelfTest {
         check.accept("four strokes of the mortar grind flour", is(out(counter), "flour_sack")
                 && is(counter.getItem(KitchenBlockEntity.TOOL), "mortar_and_pestle"));
         KitchenBlockEntity churn = place("kitchen_counter");
-        fill(churn, "butter_churn", stack("minecraft:milk_bucket", 1));
+        stand(churn, "butter_churn");
+        fill(churn, null, stack("minecraft:milk_bucket", 1));
         for (int i = 0; i < 8; i++) {
             churn.stroke(level);
         }
         check.accept("eight strokes of the churn work milk and return the bucket", !out(churn).isEmpty()
                 && churn.getItem(KitchenBlockEntity.LEFTOVER).is(Items.BUCKET));
         KitchenBlockEntity press = place("kitchen_counter");
-        fill(press, "cheese_press", stack("curds", 1), stack("salt", 1));
+        stand(press, "cheese_press");
+        fill(press, null, stack("curds", 1), stack("salt", 1));
         for (int i = 0; i < 5; i++) {
             press.stroke(level);
         }
@@ -355,7 +370,7 @@ public final class KitchenSelfTest {
     }
 
     private static void craftingAndEasy() {
-        ItemStack board = craft(stack("cheddar", 1), stack("hardtack", 1));
+        ItemStack board = craft(cut("cheddar", 1), stack("hardtack", 1));
         check.accept("cheese and crackers is made at a crafting table", is(board, "cheese_and_crackers"));
         check.accept("a knife is crafted", is(craft(ItemStack.EMPTY, stack("minecraft:iron_ingot", 1), ItemStack.EMPTY,
                 stack("minecraft:stick", 1)), "knife"));

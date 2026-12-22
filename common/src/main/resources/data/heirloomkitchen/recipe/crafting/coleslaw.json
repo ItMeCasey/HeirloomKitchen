@@ -3,8 +3,14 @@
  "easy": false,
  "category": "misc",
  "ingredients": [
-  "#heirloomkitchen:ing/cabbage",
-  "#heirloomkitchen:ing/carrot",
+  {
+   "neoforge:ingredient_type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/cabbage"
+  },
+  {
+   "neoforge:ingredient_type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/carrot"
+  },
   "#heirloomkitchen:ing/mayonnaise"
  ],
  "result": {

@@ -52,7 +52,11 @@ public final class ChopTour {
             if (mc.level != null && mc.player != null && mc.gui.screen() == null && mc.getSingleplayerServer() != null && ++idle > 60) {
                 y = mc.level.getHeight(Heightmap.Types.MOTION_BLOCKING, 0, 0);
                 planned = true;
-                plan();
+                if (System.getenv("HEIRLOOMKITCHEN_TOUR").equals("todos")) {
+                    TodoTour.plan(y);
+                } else {
+                    plan();
+                }
             }
         } else if (wait > 0) {
             wait--;
@@ -235,16 +239,16 @@ public final class ChopTour {
         });
     }
 
-    private static void then(int delay, Runnable action) {
+    static void then(int delay, Runnable action) {
         STEPS.add(new Step(delay, action));
     }
 
-    private static void server(Consumer<MinecraftServer> action) {
+    static void server(Consumer<MinecraftServer> action) {
         MinecraftServer server = Minecraft.getInstance().getSingleplayerServer();
         server.execute(() -> action.accept(server));
     }
 
-    private static void commands(String... lines) {
+    static void commands(String... lines) {
         server(server -> {
             for (String line : lines) {
                 server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), line);
@@ -252,7 +256,7 @@ public final class ChopTour {
         });
     }
 
-    private static void shot(String name) {
+    static void shot(String name) {
         Minecraft mc = Minecraft.getInstance();
         Screenshot.grab(mc.gameDirectory, name + ".png", mc.gameRenderer.mainRenderTarget(), 1,
                 message -> System.out.println("KITCHEN-TOUR saved " + name));

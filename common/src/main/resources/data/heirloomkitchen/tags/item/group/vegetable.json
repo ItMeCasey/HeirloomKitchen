@@ -5,11 +5,8 @@
    "id": "heirloomfields:purple_carrot",
    "required": false
   },
-  "heirloomkitchen:sliced_carrot",
   "minecraft:potato",
-  "heirloomkitchen:sliced_potato",
   "minecraft:beetroot",
-  "heirloomkitchen:sliced_beetroot",
   "minecraft:pumpkin",
   "minecraft:brown_mushroom",
   "minecraft:red_mushroom",

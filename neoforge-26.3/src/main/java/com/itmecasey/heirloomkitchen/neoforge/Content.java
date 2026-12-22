@@ -45,8 +45,8 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 
 /** Registers everything listed in {@code content.json}, which scripts/gen_assets.py writes from the art. Mechanics live with their blocks. */
 public final class Content {
-    private static final java.util.Set<String> TOOLS = java.util.Set.of("knife", "cheese_knife", "cooking_pot", "kettle", "mixing_bowl",
-            "whisk", "butter_churn", "cheese_press", "fermenting_crock", "mortar_and_pestle");
+    private static final java.util.Set<String> TOOLS = java.util.Set.of("knife", "cheese_knife", "cooking_pot", "kettle",
+            "whisk", "fermenting_crock", "mortar_and_pestle");
     public static final List<Supplier<Block>> BLOCKS = new ArrayList<>();
     public static final List<Supplier<Item>> ITEMS = new ArrayList<>();
 
@@ -66,7 +66,9 @@ public final class Content {
             if (id.equals("butcher_block")) {
                 ButcherContent.register(block);
             }
-            if (entry.get("item").getAsBoolean()) {
+            if (type.equals("countertool")) {
+                item(id, properties -> new KitchenItems.CounterTool(block.get(), properties.useBlockDescriptionPrefix().stacksTo(1)));
+            } else if (entry.get("item").getAsBoolean()) {
                 item(id, properties -> new BlockItem(block.get(), properties.useBlockDescriptionPrefix()));
             }
         }
@@ -75,6 +77,10 @@ public final class Content {
         content.getAsJsonArray("items").forEach(element -> names.add(element.getAsString()));
         names.sort(java.util.Comparator.comparing(name -> !name.startsWith("empty_")));
         names.forEach(Content::food);
+        // not in ITEMS: the blank one is not a food anyone picks from a list
+        BarelyCoreRegistrations.register(ModInfo.ID, Registries.ITEM, Sliced.ITEM, name -> new KitchenItems.SlicedFood(
+                new Item.Properties().setId(ResourceKey.create(Registries.ITEM, name))
+                        .component(DataComponents.CONSUMABLE, Consumables.DEFAULT_FOOD)));
         for (Meal.Vessel vessel : Meal.Vessel.values()) {
             BarelyCoreRegistrations.register(ModInfo.ID, Registries.ITEM, vessel.item, name -> {
                 Item.Properties properties = new Item.Properties().setId(ResourceKey.create(Registries.ITEM, name)).stacksTo(16)
@@ -143,6 +149,7 @@ public final class Content {
             case "staged" -> StagedBlock.of(stages, wood.noOcclusion());
             case "station" -> id.equals("butcher_block") ? new ButcherBlock(wood.noOcclusion())
                     : id.endsWith("_wheel") ? new KitchenBlocks.Wheel(wood.noOcclusion()) : new KitchenBlocks.Counter(wood.noOcclusion());
+            case "countertool" -> new CounterToolBlock(id, wood.noOcclusion());
             case "tall" -> new KitchenBlocks.Tall(wood.noOcclusion());
             case "crop" -> StagedBlock.of(stages, base.noCollision().instabreak().sound(SoundType.GRASS).noOcclusion());
             default -> throw new IllegalStateException("content.json has an unknown block type: " + type);

@@ -77,13 +77,6 @@
   {
    "id": "heirloompastures:buffalo_milk_bottle",
    "required": false
-  },
-  "heirloomkitchen:sliced_beef",
-  "heirloomkitchen:sliced_porkchop",
-  "heirloomkitchen:sliced_chicken",
-  "heirloomkitchen:sliced_mutton",
-  "heirloomkitchen:sliced_rabbit",
-  "heirloomkitchen:sliced_cod",
-  "heirloomkitchen:sliced_salmon"
+  }
  ]
 }

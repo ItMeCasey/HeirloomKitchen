@@ -1,9 +1,0 @@
-{
- "type": "heirloomkitchen:chopping",
- "ingredient": "minecraft:bread",
- "result": {
-  "id": "heirloomkitchen:sliced_bread",
-  "count": 1
- },
- "chops": 4
-}

@@ -1,9 +1,0 @@
-{
- "type": "heirloomkitchen:chopping",
- "ingredient": "minecraft:cod",
- "result": {
-  "id": "heirloomkitchen:sliced_cod",
-  "count": 1
- },
- "chops": 4
-}

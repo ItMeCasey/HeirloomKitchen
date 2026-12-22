@@ -1,6 +1,22 @@
 {
- "parent": "minecraft:item/generated",
- "textures": {
-  "layer0": "heirloomkitchen:item/mixing_bowl"
+ "parent": "heirloomkitchen:block/mixing_bowl_idle",
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    5.8,
+    0
+   ],
+   "scale": [
+    1.15,
+    1.15,
+    1.15
+   ]
+  }
  }
 }

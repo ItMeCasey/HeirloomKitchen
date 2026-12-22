@@ -29,6 +29,7 @@ MATERIALS = {
     "rind_red": ((170, 44, 40), "speckle"), "meat": ((150, 56, 44), "speckle"), "sausage": ((128, 52, 36), "speckle"),
     "ham": ((196, 110, 96), "speckle"), "bread": ((204, 142, 66), "speckle"), "crust": ((160, 98, 40), "speckle"),
     "fish": ((140, 154, 170), "speckle"), "apple": ((190, 40, 38), "speckle"), "green": ((92, 140, 56), "speckle"),
+    "stoneware": ((214, 200, 170), "speckle"), "stripe": ((74, 108, 158), "speckle"), "batter": ((246, 224, 160), "speckle"),
     "carrot": ((232, 130, 36), "speckle"), "salt": ((236, 240, 244), "speckle"), "milk": ((240, 244, 248), "speckle"),
     "spice_red": ((186, 44, 30), "speckle"), "spice_gold": ((222, 160, 36), "speckle"), "spice_brown": ((132, 84, 46), "speckle"),
 }
@@ -519,6 +520,52 @@ def bake_wheel(name, rind, inside, models):
              "elements": out}, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
+# ---- tools that stand on the kitchen counter, drawn from the counter's top (y 0) and lowered onto it
+
+def mixing_bowl():
+    e = disc(8, 8, 3.2, 0, 1, "stoneware")
+    # an open round wall in two courses, a blue stripe between them
+    for y0, y1, grow, material in ((1, 3, 0, "stoneware"), (3, 4, 0.5, "stripe"), (4, 5.4, 0.8, "stoneware")):
+        r = 3.6 + grow
+        e += [box(8 - r * 0.6, y0, 8 - r, 8 + r * 0.6, y1, 8 - r + 1.2, material),
+              box(8 - r * 0.6, y0, 8 + r - 1.2, 8 + r * 0.6, y1, 8 + r, material),
+              box(8 - r, y0, 8 - r * 0.6, 8 - r + 1.2, y1, 8 + r * 0.6, material),
+              box(8 + r - 1.2, y0, 8 - r * 0.6, 8 + r, y1, 8 + r * 0.6, material)]
+        for x in (8 - r * 0.6 - 0.6, 8 + r * 0.6 - 0.8):
+            for z in (8 - r * 0.6 - 0.6, 8 + r * 0.6 - 0.8):
+                e.append(box(x, y0 + 0.02, z, x + 1.4, y1 - 0.02, z + 1.4, material))
+    busy = disc(8, 8, 3.1, 1.02, 3.4, "batter")
+    return e, busy
+
+
+def butter_churn():
+    e = disc(8, 8, 4, 0, 3, "stave") + disc(8, 8, 3.5, 3, 7, "stave") + disc(8, 8, 3, 7, 10, "stave")
+    e += disc(8, 8, 4.2, 0.8, 1.6, "iron") + disc(8, 8, 3.7, 4.6, 5.4, "iron") + disc(8, 8, 3.2, 8.4, 9.2, "iron")
+    e += disc(8, 8, 2.6, 10, 10.8, "pale") + disc(8, 8, 1.2, 10.8, 11.5, "dark")
+    up = [box(7.4, 11.5, 7.4, 8.6, 15.2, 8.6, "pale"), box(6.2, 15.2, 7.2, 9.8, 16, 8.8, "oak")]
+    down = [box(7.4, 11.5, 7.4, 8.6, 12.4, 8.6, "pale"), box(6.2, 12.4, 7.2, 9.8, 13.2, 8.8, "oak")]
+    return e, up, down
+
+
+def cheese_press():
+    e = [box(2, 0, 3, 14, 1.5, 13, "oak"), box(3, 1.5, 7, 4.6, 12.5, 9, "dark_post"), box(11.4, 1.5, 7, 13, 12.5, 9, "dark_post"),
+         box(2.6, 12.5, 6.8, 13.4, 14, 9.2, "dark")]
+    e += disc(8, 8, 3.2, 1.5, 4.5, "cheese")
+    up = disc(8, 8, 3.5, 6.5, 7.5, "board") + [box(7.3, 7.5, 7.3, 8.7, 12.5, 8.7, "iron"), box(7.3, 14, 7.3, 8.7, 15.6, 8.7, "iron"),
+                                               box(4.5, 15.6, 7.6, 11.5, 16.4, 8.4, "iron")]
+    down = disc(8, 8, 3.5, 4.5, 5.5, "board") + [box(7.3, 5.5, 7.3, 8.7, 12.5, 8.7, "iron"), box(7.3, 14, 7.3, 8.7, 14.4, 8.7, "iron"),
+                                                 box(4.5, 14.4, 7.6, 11.5, 15.2, 8.4, "iron")]
+    return e, up, down
+
+
+COUNTER_TOOLS = (mixing_bowl, butter_churn, cheese_press)
+
+
+def lowered(elements):
+    return [{**e, "from": [e["from"][0], e["from"][1] - 1, e["from"][2]], "to": [e["to"][0], e["to"][1] - 1, e["to"][2]]}
+            for e in elements]
+
+
 STATIONS = (butcher_block, stove, oven, grill, kitchen_counter, cellar_barrel, wood_smoker, still, aging_rack, ice_box, feast_table,
             larder, spice_rack)
 
@@ -534,6 +581,11 @@ def main():
         idle = parts[0] + parts[1] if len(parts) == 3 else parts[0]
         busy = parts[0] + parts[-1]
         bake(name, {f"{name}_idle": settle(idle), f"{name}_busy": settle(busy)})
+    for build in COUNTER_TOOLS:
+        name, parts = build.__name__, build()
+        idle = parts[0] + parts[1] if len(parts) == 3 else parts[0]
+        busy = parts[0] + parts[-1]
+        bake(name, {f"{name}_idle": settle(lowered(idle)), f"{name}_busy": settle(lowered(busy))})
     board, whole, cut = wheel()
     for cheese, (rind, inside) in WHEELS.items():
         bake_wheel(f"{cheese}_wheel", rind, inside, {f"{cheese}_wheel_idle": board + whole, f"{cheese}_wheel_busy": board + cut})

@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "heirloomkitchen:item/provolone_wheel"
+  "model": "heirloomkitchen:block/provolone_wheel_idle"
  }
 }

@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "heirloomkitchen:item/swiss_wheel"
+  "model": "heirloomkitchen:block/swiss_wheel_idle"
  }
 }

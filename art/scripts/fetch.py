@@ -22,7 +22,7 @@ BATCHES = {
         spinach_pear_salad greek_salad quinoa_salad cucumber_salad ham_sandwich beef_burger chicken_sandwich grilled_cheese
         pulled_pork_bun fish_sandwich mushroom_burger vegetable_wrap taco burrito tomato_spaghetti pesto_pasta fettuccine lasagna ramen
         soba_noodles egg_fried_rice mushroom_risotto rice_and_beans sushi_rolls paella curry_rice stuffed_peppers dumplings omelette
-        fried_eggs shakshuka mashed_potatoes roast_chicken roast_turkey glazed_ham roast_duck roast_lamb_rack sliced_brisket
+        fried_eggs shakshuka mashed_potatoes roast_chicken roast_turkey glazed_ham roast_duck roast_lamb_rack
         venison_roast stuffed_goose grilled_trout fried_catfish crayfish_boil buttered_snails kebab barbecue_ribs harvest_feast
         roast_vegetables"""),
     "larder": ("03f0710c-8f45-4237-93c8-105314c8c055", """cheddar goat_cheese sheep_cheese buffalo_mozzarella blue_cheese brie yogurt

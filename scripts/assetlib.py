@@ -99,6 +99,19 @@ class Mod:
                               for face, y in turns for i, model in enumerate(models)})
         self.block(ident, "station", sprite=sprite, model=models[0])
 
+    def counter_tool(self, ident, models):
+        """A tool that stands on the counter: two looks, facing the player, shown larger than life in a slot."""
+        turns = (("north", 0), ("east", 90), ("south", 180), ("west", 270))
+        self.variants(ident, {f"facing={face},stage={i}": {"model": model, **({"y": y} if y else {})}
+                              for face, y in turns for i, model in enumerate(models)})
+        # the bowl is low and small, so it is drawn larger and moved up to the middle of the slot
+        lift, size = (5.8, 1.15) if ident == "mixing_bowl" else (0, 0.78)
+        display = {"gui": {"rotation": [30, 225, 0], "translation": [0, lift, 0], "scale": [size, size, size]}}
+        self.write(f"models/item/{ident}.json", {"parent": models[0], "display": display})
+        self.blocks.append({"id": ident, "type": "countertool", "item": True})
+        self.title("block", ident)
+        self.item_model(ident, f"{self.id}:item/{ident}")
+
     def tall(self, ident, models):
         """Two blocks high and facing the player. The lower half draws the whole model; the upper half draws nothing."""
         turns = (("north", 0), ("east", 90), ("south", 180), ("west", 270))

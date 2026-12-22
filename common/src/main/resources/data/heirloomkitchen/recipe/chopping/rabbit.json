@@ -1,9 +1,0 @@
-{
- "type": "heirloomkitchen:chopping",
- "ingredient": "minecraft:rabbit",
- "result": {
-  "id": "heirloomkitchen:sliced_rabbit",
-  "count": 1
- },
- "chops": 4
-}

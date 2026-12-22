@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "heirloomkitchen:item/gouda_wheel"
+  "model": "heirloomkitchen:block/gouda_wheel_idle"
  }
 }

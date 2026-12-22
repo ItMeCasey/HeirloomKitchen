@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "heirloomkitchen:item/edam_wheel"
+  "model": "heirloomkitchen:block/edam_wheel_idle"
  }
 }

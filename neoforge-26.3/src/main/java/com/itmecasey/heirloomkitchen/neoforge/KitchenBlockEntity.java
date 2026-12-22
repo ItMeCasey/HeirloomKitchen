@@ -31,6 +31,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.component.CookingFuel;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -58,6 +59,7 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
     private final Station station;
     private NonNullList<ItemStack> items;
     private boolean dirty = true;
+    private Item matchedTool;
     private RecipeHolder<CookingRecipe> recipe;
     private String recipeId = "";
     private long progress;
@@ -135,7 +137,16 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
         for (int i = 0; i < INPUTS; i++) {
             inputs.add(items.get(INPUT + i));
         }
-        return new CookingRecipe.Input(inputs, items.get(TOOL));
+        return new CookingRecipe.Input(inputs, tool());
+    }
+
+    /** The tool in use: the bowl, churn or press standing on this counter, otherwise what is in the tool slot. */
+    public ItemStack tool() {
+        if (station == Station.COUNTER && level != null
+                && level.getBlockState(worldPosition.above()).getBlock() instanceof CounterToolBlock standing) {
+            return new ItemStack(standing);
+        }
+        return items.get(TOOL);
     }
 
     /** Finds what the slots make now: the recipe using the most, preferring one that uses the tool. */
@@ -144,6 +155,7 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
             return;
         }
         dirty = false;
+        matchedTool = tool().getItem();
         RecipeHolder<CookingRecipe> best = null;
         CookingRecipe.Input input = input();
         if (station.recipes && input.inputs().stream().anyMatch(stack -> !stack.isEmpty())) {
@@ -173,9 +185,14 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
         super.setChanged();
     }
 
+    /** The slots changed, or a tool was set on or taken off the counter. */
+    private boolean stale() {
+        return dirty || station == Station.COUNTER && tool().getItem() != matchedTool;
+    }
+
     /** Whether a hand-worked batch is waiting. */
     public boolean readyByHand() {
-        if (dirty) {
+        if (stale()) {
             match();
         }
         return recipe != null && recipe.value().handsOn() && fits(recipe.value().result());
@@ -194,6 +211,10 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
         server.playSound(null, worldPosition, sound, SoundSource.BLOCKS, 0.6F, 1.0F + server.getRandom().nextFloat() * 0.3F);
         server.sendParticles(ParticleTypes.POOF, worldPosition.getX() + 0.5, worldPosition.getY() + 1.05, worldPosition.getZ() + 0.5,
                 2, 0.15, 0.02, 0.15, 0.005);
+        BlockState standing = server.getBlockState(worldPosition.above());
+        if (standing.getBlock() instanceof CounterToolBlock tool) {
+            tool.work(server, worldPosition.above(), standing);
+        }
         if (strokes >= Settings.strokes(time)) {
             craft(server);
         }
@@ -267,12 +288,20 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
         if (now % STORAGE_INTERVAL == 0) {
             keep(server, now);
         }
+        // a bowl, churn or press left in the tool slot by an earlier build is set on the counter
+        if (station == Station.COUNTER && Block.byItem(items.get(TOOL).getItem()) instanceof CounterToolBlock standing
+                && server.getBlockState(worldPosition.above()).isAir()) {
+            server.setBlockAndUpdate(worldPosition.above(), standing.defaultBlockState()
+                    .setValue(StationBlock.FACING, getBlockState().getValue(StationBlock.FACING)));
+            items.set(TOOL, ItemStack.EMPTY);
+            sync();
+        }
         boolean busy = false;
         if (station == Station.ICE_BOX) {
             busy = chill(elapsed);
         }
         if (station.recipes) {
-            if (dirty) {
+            if (stale()) {
                 match();
             }
             if (recipe != null && !recipe.value().handsOn() && fits(recipe.value().result()) && powered(server)
@@ -439,7 +468,7 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
     /** What may go into a slot. */
     public static boolean accepts(Station station, int slot, ItemStack stack) {
         if (slot == TOOL) {
-            return station.recipes && stack.is(TOOLS);
+            return station.recipes && stack.is(TOOLS) && !(Block.byItem(stack.getItem()) instanceof CounterToolBlock);
         }
         if (slot < FUEL) {
             return station.recipes;

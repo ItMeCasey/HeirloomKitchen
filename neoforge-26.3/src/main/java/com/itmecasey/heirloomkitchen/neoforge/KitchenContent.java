@@ -9,6 +9,11 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.Identifier;
+// core-bypass: Barely Core has no custom ingredient types
+import net.neoforged.neoforge.common.crafting.IngredientType;
+// core-bypass: Barely Core has no custom ingredient types
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -26,6 +31,9 @@ public final class KitchenContent {
     public static Supplier<RecipeSerializer<CookingRecipe>> COOKING_SERIALIZER;
     public static Supplier<RecipeSerializer<ShapelessRecipe>> SHAPELESS_SERIALIZER;
     public static Supplier<DataComponentType<Meal>> MEAL;
+    /** The food a piece of sliced food was cut from. */
+    public static Supplier<DataComponentType<Identifier>> SOURCE;
+    public static Supplier<IngredientType<SlicedIngredient>> SLICED;
     public static Supplier<RecipeSerializer<MealRecipe>> MEAL_SERIALIZER;
     public static Supplier<BlockEntityType<KitchenBlockEntity>> STATION;
     public static BarelyCoreMenu<KitchenMenu, KitchenMenu.Open> MENU;
@@ -42,6 +50,11 @@ public final class KitchenContent {
                 name -> DataComponentType.<Long>builder().persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG).build());
         MEAL = BarelyCoreRegistrations.register(ModInfo.ID, Registries.DATA_COMPONENT_TYPE, "meal",
                 name -> DataComponentType.<Meal>builder().persistent(Meal.CODEC).networkSynchronized(Meal.STREAM_CODEC.cast()).build());
+        SOURCE = BarelyCoreRegistrations.register(ModInfo.ID, Registries.DATA_COMPONENT_TYPE, "source",
+                name -> DataComponentType.<Identifier>builder().persistent(Identifier.CODEC)
+                        .networkSynchronized(Identifier.STREAM_CODEC.cast()).build());
+        SLICED = BarelyCoreRegistrations.register(ModInfo.ID, NeoForgeRegistries.Keys.INGREDIENT_TYPES, "sliced",
+                name -> new IngredientType<>(SlicedIngredient.CODEC, SlicedIngredient.STREAM_CODEC));
         MEAL_SERIALIZER = BarelyCoreRegistrations.register(ModInfo.ID, Registries.RECIPE_SERIALIZER, "meal", name -> MealRecipe.serializer());
         COOKING = BarelyCoreRegistrations.register(ModInfo.ID, Registries.RECIPE_TYPE, "cooking",
                 name -> new RecipeType<CookingRecipe>() {

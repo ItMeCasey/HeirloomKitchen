@@ -3,7 +3,10 @@
  "station": "grill",
  "ingredients": [
   {
-   "ingredient": "#heirloomkitchen:ing/bread",
+   "ingredient": {
+    "neoforge:ingredient_type": "heirloomkitchen:sliced",
+    "of": "#heirloomkitchen:ing/bread"
+   },
    "count": 1
   },
   {
@@ -11,7 +14,10 @@
    "count": 1
   },
   {
-   "ingredient": "#heirloomkitchen:ing/cheddar",
+   "ingredient": {
+    "neoforge:ingredient_type": "heirloomkitchen:sliced",
+    "of": "#heirloomkitchen:ing/cheddar"
+   },
    "count": 1
   }
  ],

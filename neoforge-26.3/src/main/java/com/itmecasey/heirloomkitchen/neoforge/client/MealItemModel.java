@@ -52,11 +52,10 @@ public final class MealItemModel implements ItemModel {
                     List.of(new Spot(5.5F, 10.5F, 7.5F), new Spot(10.5F, 10.5F, 7)),
                     List.of(new Spot(8, 9.5F, 7), new Spot(4.75F, 11, 6), new Spot(11.25F, 11, 6)),
                     List.of(new Spot(6, 9.5F, 6.5F), new Spot(10, 9.5F, 6), new Spot(4, 12, 5.5F), new Spot(12, 12, 5.5F))),
-            // a cup shows its drink low on the side and the additions above the rim
+            // a cup's drink is its color, not the bucket or glass it came in; only the additions show, above the rim
             Meal.Vessel.CUP, List.of(
-                    List.of(new Spot(4, 4, 7)),
-                    List.of(new Spot(4, 4, 7), new Spot(11, 12, 7)),
-                    List.of(new Spot(4, 4, 7), new Spot(11.5F, 12, 6.5F), new Spot(4.5F, 12.5F, 6.5F))));
+                    List.of(new Spot(9.5F, 12, 7)),
+                    List.of(new Spot(11, 12, 6.5F), new Spot(5, 12.5F, 6.5F))));
 
     private static final Map<Identifier, Integer> COLORS = new ConcurrentHashMap<>();
 
@@ -111,6 +110,9 @@ public final class MealItemModel implements ItemModel {
             liquid(output, meal, resolver, context, level, owner, seed, vessel);
         }
         List<Identifier> parts = meal.parts();
+        if (meal.drink().isPresent()) {
+            parts = parts.subList(1, parts.size());
+        }
         if (parts.isEmpty()) {
             return;
         }
@@ -120,7 +122,7 @@ public final class MealItemModel implements ItemModel {
         for (int i = parts.size() - 1; i >= 0; i--) {
             Spot spot = spots.get(Math.min(i, spots.size() - 1));
             float shift = i < spots.size() ? 0 : (i - spots.size() + 1) * 2.0F;
-            ItemStack part = new ItemStack(Meal.item(parts.get(i)));
+            ItemStack part = Meal.stack(parts.get(i));
             int from = output.activeLayerCount;
             resolver.appendItemLayers(output, part, ItemDisplayContext.GUI, level, owner, seed);
             for (int n = from; n < output.activeLayerCount; n++) {
@@ -205,7 +207,7 @@ public final class MealItemModel implements ItemModel {
         }
         int color = 0xB08050;
         ItemStackRenderState scratch = new ItemStackRenderState();
-        resolver.appendItemLayers(scratch, new ItemStack(Meal.item(item)), ItemDisplayContext.GUI, level, owner, seed);
+        resolver.appendItemLayers(scratch, Meal.stack(item), ItemDisplayContext.GUI, level, owner, seed);
         var particle = scratch.isEmpty() ? null : scratch.layers[0].particleMaterial;
         if (particle != null) {
             Identifier sprite = particle.sprite().contents().name();

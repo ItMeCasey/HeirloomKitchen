@@ -118,7 +118,8 @@ public final class Scripts {
             ItemStack empty = stack(vessel.contains(":") ? vessel : "heirloomkitchen:" + vessel);
             List<ItemStack> parts = foods.stream().map(Api::stack).toList();
             if (Meal.vessel(empty) == null || parts.isEmpty()
-                    || !parts.stream().allMatch(part -> Meal.isFood(part) || Meal.isDrink(part))) {
+                    || !parts.stream().allMatch(part -> Meal.isPlateable(part)
+                            || Meal.vessel(empty) == Meal.Vessel.CUP && Meal.isDrink(part))) {
                 return null;
             }
             return Meal.compose(empty, parts, false);
@@ -126,7 +127,7 @@ public final class Scripts {
 
         private static ItemStack stack(String id) {
             Identifier name = Identifier.tryParse(id);
-            return name == null ? ItemStack.EMPTY : new ItemStack(Meal.item(name));
+            return name == null ? ItemStack.EMPTY : Meal.stack(name);
         }
 
         /** What a composed meal holds, or null: vessel, drink, foods, parts (main first), name, stars, seasoned. */

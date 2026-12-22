@@ -65,7 +65,7 @@ public final class ButcherBlock extends StationBlock implements EntityBlock {
         List<ItemStack> with = block.all();
         with.add(held);
         boolean first = with.size() == 1;
-        boolean alone = first && recipe(server, held).isPresent();
+        boolean alone = first && cut(server, held).isPresent();
         if (!alone && (block.chops() > 0 || mixes(server).noneMatch(made -> covers(made, with)))) {
             return false;
         }
@@ -75,7 +75,7 @@ public final class ButcherBlock extends StationBlock implements EntityBlock {
         ItemStack one = held.consumeAndReturn(1, player);
         List<ItemStack> now = new ArrayList<>(with.subList(0, with.size() - 1));
         now.add(one);
-        int needed = mix(server, now).isPresent() ? 4 : first && alone ? recipe(server, one).get().value().chops() : 0;
+        int needed = mix(server, now).isPresent() ? Settings.sliceChops.get() : first && alone ? cut(server, one).orElseThrow().chops() : 0;
         if (first) {
             block.place(one, needed);
         } else {
@@ -124,22 +124,33 @@ public final class ButcherBlock extends StationBlock implements EntityBlock {
         return InteractionResult.SUCCESS;
     }
 
-    private static Optional<RecipeHolder<ChoppingRecipe>> recipe(ServerLevel level, ItemStack food) {
-        return level.recipeAccess().getRecipeFor(ButcherContent.TYPE.get(), new SingleRecipeInput(food), level);
+    /** What the knife makes of one food, and in how many strokes. */
+    private record Cut(ItemStack result, int chops) {
+    }
+
+    /** A chopping recipe's result if there is one for the food, otherwise any food comes off the block sliced. */
+    private static Optional<Cut> cut(ServerLevel level, ItemStack food) {
+        Optional<RecipeHolder<ChoppingRecipe>> recipe = level.recipeAccess()
+                .getRecipeFor(ButcherContent.TYPE.get(), new SingleRecipeInput(food), level);
+        if (recipe.isPresent()) {
+            ChoppingRecipe made = recipe.get().value();
+            return Optional.of(new Cut(made.assemble(new SingleRecipeInput(food)), made.chops()));
+        }
+        return Sliced.sliceable(food) ? Optional.of(new Cut(Sliced.of(food), Settings.sliceChops.get())) : Optional.empty();
     }
 
     /** One knife stroke: sound, crumbs, and the cut result on the last one. */
     static void chop(ServerLevel level, BlockPos pos, ButcherBlockEntity block) {
         ItemStack food = block.food();
         Optional<CookingRecipe> mixed = mix(level, block.all());
-        Optional<RecipeHolder<ChoppingRecipe>> recipe = block.extras().isEmpty() ? recipe(level, food) : Optional.empty();
-        if (mixed.isEmpty() && recipe.isEmpty()) {
+        Optional<Cut> cut = block.extras().isEmpty() ? cut(level, food) : Optional.empty();
+        if (mixed.isEmpty() && cut.isEmpty()) {
             return; // the recipe was removed by a reload; the food stays until picked up
         }
         level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, ItemStackTemplate.fromNonEmptyStack(food)),
                 pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 8, 0.18, 0.05, 0.18, 0.04);
         level.playSound(null, pos, SoundEvents.PUMPKIN_CARVE, SoundSource.BLOCKS, 0.7F, 1.4F);
         level.playSound(null, pos, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 1.0F, 0.8F);
-        block.chop(mixed.isPresent() ? mixed.get().result().create() : recipe.get().value().assemble(new SingleRecipeInput(food)));
+        block.chop(mixed.isPresent() ? mixed.get().result().create() : cut.orElseThrow().result());
     }
 }

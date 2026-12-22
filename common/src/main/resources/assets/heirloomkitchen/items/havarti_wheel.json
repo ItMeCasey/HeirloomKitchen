@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "heirloomkitchen:item/havarti_wheel"
+  "model": "heirloomkitchen:block/havarti_wheel_idle"
  }
 }

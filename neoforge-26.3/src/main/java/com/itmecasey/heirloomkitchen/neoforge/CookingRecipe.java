@@ -100,6 +100,11 @@ public record CookingRecipe(String station, List<Counted> ingredients, Optional<
         return ingredients.stream().mapToInt(Counted::count).sum();
     }
 
+    private static long choices(Counted counted) {
+        SlicedIngredient sliced = SlicedIngredient.inside(counted.ingredient());
+        return (sliced == null ? counted.ingredient() : sliced.of()).items().count();
+    }
+
     /** What to take from the slots, or null if they do not make this dish. */
     public Plan plan(Input input) {
         if (tool.isPresent() && !input.tool().is(tool.get())) {
@@ -109,7 +114,7 @@ public record CookingRecipe(String station, List<Counted> ingredients, Optional<
         int[] take = new int[slots.size()];
         // the pickiest ingredient first, so a broad one does not use up its item
         List<Counted> ordered = ingredients.stream()
-                .sorted(Comparator.comparingLong((Counted counted) -> counted.ingredient().items().count())).toList();
+                .sorted(Comparator.comparingLong(CookingRecipe::choices)).toList();
         for (Counted counted : ordered) {
             int need = counted.count();
             for (int slot = 0; slot < slots.size() && need > 0; slot++) {

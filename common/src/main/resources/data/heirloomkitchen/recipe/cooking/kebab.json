@@ -3,15 +3,24 @@
  "station": "grill",
  "ingredients": [
   {
-   "ingredient": "#heirloomkitchen:ing/mutton",
+   "ingredient": {
+    "neoforge:ingredient_type": "heirloomkitchen:sliced",
+    "of": "#heirloomkitchen:ing/mutton"
+   },
    "count": 1
   },
   {
-   "ingredient": "#heirloomkitchen:ing/onion",
+   "ingredient": {
+    "neoforge:ingredient_type": "heirloomkitchen:sliced",
+    "of": "#heirloomkitchen:ing/onion"
+   },
    "count": 1
   },
   {
-   "ingredient": "#heirloomkitchen:ing/pepper",
+   "ingredient": {
+    "neoforge:ingredient_type": "heirloomkitchen:sliced",
+    "of": "#heirloomkitchen:ing/pepper"
+   },
    "count": 1
   }
  ],

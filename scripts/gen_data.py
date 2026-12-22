@@ -41,17 +41,17 @@ INGREDIENTS = {
     "goat milk bottle": p("goat_milk_bottle"), "sheep milk bottle": p("sheep_milk_bottle"), "buffalo milk bottle": p("buffalo_milk_bottle"),
     "water": mc("water_bucket"), "sugar": mc("sugar"), "egg": ["#minecraft:eggs"] + p("duck_egg", "goose_egg", "turkey_egg", "quail_egg", "blue_egg", "brown_egg", "speckled_egg"),
     "honey": mc("honey_bottle") + p("buckwheat_honey", "clover_honey", "lavender_honey", "orchard_honey", "wildflower_honey"),
-    "bread": mc("bread") + k("sourdough", "rye_bread", "oat_bread", "sliced_bread", "sliced_sourdough", "sliced_rye_bread"),
-    "wheat": mc("wheat"), "apple": mc("apple") + o("green_apple", "yellow_apple", "russet_apple", "crab_apple") + k("sliced_apple"),
-    "carrot": mc("carrot") + f("purple_carrot") + k("sliced_carrot"), "potato": mc("potato") + k("sliced_potato"),
-    "beetroot": mc("beetroot") + k("sliced_beetroot"), "pumpkin": mc("pumpkin"), "cocoa": mc("cocoa_beans"),
+    "bread": mc("bread") + k("sourdough", "rye_bread", "oat_bread"),
+    "wheat": mc("wheat"), "apple": mc("apple") + o("green_apple", "yellow_apple", "russet_apple", "crab_apple"),
+    "carrot": mc("carrot") + f("purple_carrot"), "potato": mc("potato"),
+    "beetroot": mc("beetroot"), "pumpkin": mc("pumpkin"), "cocoa": mc("cocoa_beans"),
     "sweet berries": mc("sweet_berries"), "kelp": mc("kelp", "dried_kelp"),
     "mushroom": mc("brown_mushroom", "red_mushroom") + f("white_button", "golden_oyster", "lions_mane", "shiitake") + c("mushrooms"),
-    "porkchop": mc("porkchop") + k("sliced_porkchop"), "beef": mc("beef") + k("sliced_beef"),
-    "chicken": mc("chicken") + k("sliced_chicken"), "mutton": mc("mutton") + p("raw_goat") + k("sliced_mutton"),
+    "porkchop": mc("porkchop"), "beef": mc("beef"),
+    "chicken": mc("chicken"), "mutton": mc("mutton") + p("raw_goat"),
     "cooked porkchop": mc("cooked_porkchop"), "cooked chicken": mc("cooked_chicken"), "cooked beef": mc("cooked_beef"),
-    "salmon": mc("salmon") + k("sliced_salmon"), "cod": mc("cod") + k("sliced_cod"),
-    "any fish": mc("cod", "salmon", "tropical_fish") + p("raw_trout", "raw_carp", "raw_perch", "raw_tilapia", "raw_catfish") + k("sliced_cod", "sliced_salmon"),
+    "salmon": mc("salmon"), "cod": mc("cod"),
+    "any fish": mc("cod", "salmon", "tropical_fish") + p("raw_trout", "raw_carp", "raw_perch", "raw_tilapia", "raw_catfish"),
     "cooked any fish": mc("cooked_cod", "cooked_salmon"),
     "salt": k("salt", "salt_jar") + c("dusts/salt"), "salt block": p("salt_block"),
     "cloves": k("cloves", "ground_cloves", "clove_jar"), "ground nutmeg": k("nutmeg", "ground_nutmeg", "nutmeg_jar"),
@@ -134,6 +134,18 @@ KEEPS = set(SWEETS) | set(ALCOHOL) | set("""salt flour_sack dried_noodles hardta
         mustard salami prosciutto pork_sausages smoked_bacon salted_pork black_pudding beef_jerky venison_jerky smoked_fish pemmican cheese_and_crackers
         almond_biscotti feta""".split())
 
+# dishes whose picture is a plate, bowl, jar, pot or other vessel with the food in it: they cannot go on a plate
+IN_VESSEL = """apple_butter apricot_jam barbecue_ribs bean_chili beef_stew blueberry_jam bone_broth burrito buttered_snails caesar_salad
+    cake_batter cheese_and_crackers cheese_board cheese_fondue cheese_sauce chicken_noodle_soup chili_sauce chocolate_ice_cream coleslaw
+    corn_chowder cottage_cheese crayfish_boil cream_jug cucumber_salad curry_rice dried_fruit_pouch dumplings egg_fried_rice fettuccine
+    fish_sandwich french_onion_soup fried_catfish fried_cheese_sticks fried_eggs fruit_salad garden_salad glazed_ham greek_salad
+    grilled_cheese grilled_trout ham_sandwich honey_fruit_yogurt hummus kebab kimchi lamb_stew lasagna leek_potato_soup loaded_nachos
+    macaroni_and_cheese macaroni_gratin mango_sorbet maple_butter mascarpone mashed_potatoes mayonnaise mushroom_risotto mushroom_soup
+    mustard omelette onion_soup orange_marmalade paella pancakes pesto pesto_pasta pickled_beets pickled_cucumbers pickled_onions
+    pulled_pork_bun quinoa_salad ramen rice_and_beans ricotta roast_chicken roast_lamb_rack roast_turkey roast_vegetables salsa
+    sauerkraut seafood_gumbo shakshuka soba_noodles spinach_pear_salad strawberry_jam stuffed_goose stuffed_peppers sushi_rolls
+    tomato_sauce tomato_soup tomato_spaghetti trail_mix vanilla_ice_cream venison_roast venison_stew yogurt""".split()
+
 # tier: hunger, saturation
 TIERS = {"snack": (3, 2), "simple": (5, 6), "meal": (8, 10), "hearty": (10, 13), "feast": (14, 18), "drink": (2, 2)}
 # containers that come back after eating or drinking
@@ -185,6 +197,7 @@ class Data:
         self.m = m
         self.root = ROOT / "common/src/main/resources/data"
         self.used_tags = set()
+        self.sliced = set()
         self.foods = {}
 
     def recipe(self, path, value):
@@ -200,6 +213,11 @@ class Data:
         write(self.root / namespace / "tags" / registry / f"{path}.json", {"values": entries})
 
     def ing(self, name):
+        """The ingredient a RECIPES.md word stands for. "sliced x" takes x only off the butcher block, never whole."""
+        if name.startswith("sliced "):
+            whole = self.ing(name[len("sliced "):])
+            self.sliced.add(name[len("sliced "):])
+            return {"neoforge:ingredient_type": f"{ID}:sliced", "of": whole}
         assert name in INGREDIENTS, f"no items for ingredient '{name}'"
         for value in INGREDIENTS[name]:
             if value.startswith(f"{ID}:"):
@@ -360,13 +378,6 @@ def dishes(data, rows):
                              "buffs": ",".join(f"{effect}@{level}" for effect, level in buffs),
                              "alcohol": ident in ALCOHOL, "spoil": spoil, **({"container": container} if container else {})}
 
-    # cut cheeses and butcher block slices that can be eaten as they are
-    for ident in ("sliced_apple", "sliced_carrot", "sliced_potato", "sliced_beetroot", "sliced_bread", "sliced_salami",
-                  "sliced_pork_sausages", "sliced_sourdough", "sliced_rye_bread", "sliced_brisket"):
-        keeps = ident in ("sliced_salami", "sliced_pork_sausages")
-        data.foods[ident] = {"drink": False, "tier": "snack", "hunger": 3, "saturation": 2, "minutes": 0, "buffs": "",
-                             "alcohol": False, "spoil": "none" if keeps else "cooked" if "bread" in ident or "dough" in ident or "brisket" in ident else "produce"}
-
 
 def pantry(data):
     """Grinding, jars, containers, tools, blocks and the ways to get spices."""
@@ -436,7 +447,7 @@ def pantry(data):
     data.tag("spoils/fresh", mc("beef", "porkchop", "chicken", "mutton", "rabbit", "cod", "salmon", "tropical_fish", "pufferfish", "milk_bucket")
              + p("raw_buffalo", "raw_carp", "raw_catfish", "raw_crayfish", "raw_duck", "raw_goat", "raw_goose", "raw_perch", "raw_quail",
                  "raw_tilapia", "raw_trout", "raw_turkey", "raw_venison", "cow_milk_bottle", "goat_milk_bottle", "sheep_milk_bottle", "buffalo_milk_bottle")
-             + k("sliced_beef", "sliced_porkchop", "sliced_chicken", "sliced_mutton", "sliced_rabbit", "sliced_cod", "sliced_salmon"))
+             )
     produce = mc("apple", "melon_slice", "sweet_berries", "glow_berries", "carrot", "potato", "beetroot", "pumpkin", "brown_mushroom", "red_mushroom")
     for key in ("tomato onion garlic cabbage lettuce spinach cucumber radish turnip leek celery corn peas beans pepper chili strawberry "
                 "blueberry raspberry grape mint basil rosemary sage thyme").split():
@@ -446,6 +457,11 @@ def pantry(data):
     data.tag("spoils/cooked", mc("bread", "cooked_beef", "cooked_porkchop", "cooked_chicken", "cooked_mutton", "cooked_rabbit", "cooked_cod",
                                  "cooked_salmon", "baked_potato", "mushroom_stew", "rabbit_stew", "beetroot_soup", "pumpkin_pie")
              + k(*sorted(i for i, food in data.foods.items() if food["spoil"] == "cooked")))
+
+
+def viewer_lists(data):
+    """Sliced food is one item drawn from whatever it was cut from, so BEI's list has no entry of its own for it."""
+    write(data.root / ID / "bei_hidden/sliced.json", {"items": [f"{ID}:sliced_food"]})
 
 
 def meals(data):
@@ -477,6 +493,10 @@ def meals(data):
     data.tag("meal/foods", c("foods"))
     data.tag("meal/excluded", mc("golden_apple", "enchanted_golden_apple", "chorus_fruit", "suspicious_stew", "rotten_flesh",
              "spider_eye", "poisonous_potato", "pufferfish", "ominous_bottle") + k("harvest_feast"))
+    # anything a recipe wants sliced that is not eaten as it is
+    cut = [v for name in sorted(data.sliced) for v in INGREDIENTS[name] if not v.endswith(("_powder", "_jar"))]
+    data.tag("sliceable", list(dict.fromkeys(cut + mc("brown_mushroom", "red_mushroom", "pumpkin") + c("mushrooms"))))
+    data.tag("meal/in_vessel", k(*IN_VESSEL) + mc("mushroom_stew", "rabbit_stew", "beetroot_soup", "suspicious_stew") + c("foods/soup"))
     data.recipe("gear/meal", {"type": f"{ID}:meal"})
 
 
@@ -555,6 +575,7 @@ def run(m):
     dishes(data, rows)
     pantry(data)
     meals(data)
+    viewer_lists(data)
     for name in sorted(data.used_tags):
         data.tag(tag_name(name), INGREDIENTS[name])
     loot(data)

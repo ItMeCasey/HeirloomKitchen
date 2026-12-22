@@ -51,14 +51,14 @@ public final class MealSelfTest {
 
     public static void run(ServerLevel level, BiConsumer<String, Boolean> check) {
         long now = level.getGameTime();
-        ItemStack plate = craft(level, "plate", "roast_chicken", "mashed_potatoes", "garden_salad");
+        ItemStack plate = craft(level, "plate", "roast_duck", "minecraft:baked_potato", "sourdough");
         Meal meal = plate.get(KitchenContent.MEAL.get());
         check.accept("a plate of three dishes composes", is(plate, "meal_plate") && meal != null && meal.parts().size() == 3 && meal.drink().isEmpty());
         String name = plate.getHoverName().getString();
-        check.accept("the plate is named main first: " + name, name.startsWith("Roast Chicken") && name.endsWith("Plate"));
+        check.accept("the plate is named main first: " + name, name.startsWith("Roast Duck") && name.endsWith("Plate"));
         int hunger = 0;
-        for (String part : List.of("roast_chicken", "mashed_potatoes", "garden_salad")) {
-            hunger += Settings.FOODS.get(part).hunger().get();
+        for (String part : List.of("roast_duck", "minecraft:baked_potato", "sourdough")) {
+            hunger += (int) Meal.values(stack(part))[0];
         }
         check.accept("the plate's food adds up: " + meal.hunger() + " of " + hunger,
                 meal.hunger() == Math.min(20, hunger) && meal.saturation() > 0);

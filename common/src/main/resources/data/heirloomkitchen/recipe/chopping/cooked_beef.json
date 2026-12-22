@@ -1,9 +1,0 @@
-{
- "type": "heirloomkitchen:chopping",
- "ingredient": "minecraft:cooked_beef",
- "result": {
-  "id": "heirloomkitchen:sliced_brisket",
-  "count": 1
- },
- "chops": 4
-}

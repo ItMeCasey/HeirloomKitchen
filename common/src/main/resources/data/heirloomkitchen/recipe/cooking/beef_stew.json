@@ -3,19 +3,31 @@
  "station": "stove",
  "ingredients": [
   {
-   "ingredient": "#heirloomkitchen:ing/beef",
+   "ingredient": {
+    "neoforge:ingredient_type": "heirloomkitchen:sliced",
+    "of": "#heirloomkitchen:ing/beef"
+   },
    "count": 1
   },
   {
-   "ingredient": "#heirloomkitchen:ing/potato",
+   "ingredient": {
+    "neoforge:ingredient_type": "heirloomkitchen:sliced",
+    "of": "#heirloomkitchen:ing/potato"
+   },
    "count": 1
   },
   {
-   "ingredient": "#heirloomkitchen:ing/carrot",
+   "ingredient": {
+    "neoforge:ingredient_type": "heirloomkitchen:sliced",
+    "of": "#heirloomkitchen:ing/carrot"
+   },
    "count": 1
   },
   {
-   "ingredient": "#heirloomkitchen:ing/onion",
+   "ingredient": {
+    "neoforge:ingredient_type": "heirloomkitchen:sliced",
+    "of": "#heirloomkitchen:ing/onion"
+   },
    "count": 1
   },
   {

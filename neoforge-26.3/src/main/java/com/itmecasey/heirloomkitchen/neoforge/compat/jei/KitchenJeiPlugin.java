@@ -4,6 +4,7 @@ import com.itmecasey.barelycore.api.compat.BarelyCoreMods;
 import com.itmecasey.heirloomkitchen.ModInfo;
 import com.itmecasey.heirloomkitchen.neoforge.KitchenContent;
 import com.itmecasey.heirloomkitchen.neoforge.Meal;
+import com.itmecasey.heirloomkitchen.neoforge.Sliced;
 import com.itmecasey.heirloomkitchen.neoforge.compat.Pages;
 import java.util.HashMap;
 import java.util.List;
@@ -71,6 +72,8 @@ public class KitchenJeiPlugin implements IModPlugin {
     @Override
     public void registerItemSubtypes(ISubtypeRegistration registration) {
         ISubtypeInterpreter<ItemStack> contents = (stack, context) -> stack.get(KitchenContent.MEAL.get());
+        ISubtypeInterpreter<ItemStack> source = (stack, context) -> Sliced.source(stack);
+        registration.registerSubtypeInterpreter(Sliced.item(), source);
         for (Meal.Vessel vessel : Meal.Vessel.values()) {
             registration.registerSubtypeInterpreter(BuiltInRegistries.ITEM.getValue(Pages.category(vessel.item)), contents);
         }

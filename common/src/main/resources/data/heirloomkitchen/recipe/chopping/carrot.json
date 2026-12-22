@@ -1,9 +1,0 @@
-{
- "type": "heirloomkitchen:chopping",
- "ingredient": "minecraft:carrot",
- "result": {
-  "id": "heirloomkitchen:sliced_carrot",
-  "count": 1
- },
- "chops": 4
-}

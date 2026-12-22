@@ -21,7 +21,6 @@ public final class ButcherSelfTest {
             return;
         }
         ButcherBlockEntity block = (ButcherBlockEntity) level.getBlockEntity(pos);
-        chop(level, pos, block, new ItemStack(Items.APPLE), "sliced_apple", 1, check);
         chop(level, pos, block, new ItemStack(Content.item("cheddar_wheel")), "cheddar", 4, check);
         check.accept("a stick has no chopping recipe", level.recipeAccess()
                 .getRecipeFor(ButcherContent.TYPE.get(), new SingleRecipeInput(new ItemStack(Items.STICK)), level).isEmpty());

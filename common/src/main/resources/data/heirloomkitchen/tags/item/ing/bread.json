@@ -3,9 +3,6 @@
   "minecraft:bread",
   "heirloomkitchen:sourdough",
   "heirloomkitchen:rye_bread",
-  "heirloomkitchen:oat_bread",
-  "heirloomkitchen:sliced_bread",
-  "heirloomkitchen:sliced_sourdough",
-  "heirloomkitchen:sliced_rye_bread"
+  "heirloomkitchen:oat_bread"
  ]
 }

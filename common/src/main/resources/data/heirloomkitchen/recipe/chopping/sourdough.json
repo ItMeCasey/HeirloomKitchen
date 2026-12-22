@@ -1,9 +1,0 @@
-{
- "type": "heirloomkitchen:chopping",
- "ingredient": "heirloomkitchen:sourdough",
- "result": {
-  "id": "heirloomkitchen:sliced_sourdough",
-  "count": 1
- },
- "chops": 4
-}

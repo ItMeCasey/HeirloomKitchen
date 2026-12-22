@@ -1,5 +1,6 @@
 package com.itmecasey.heirloomkitchen.neoforge.client;
 
+import com.itmecasey.heirloomkitchen.neoforge.CounterToolBlock;
 import com.itmecasey.heirloomkitchen.neoforge.KitchenBlockEntity;
 import com.itmecasey.heirloomkitchen.neoforge.Station;
 import com.itmecasey.heirloomkitchen.neoforge.StationBlock;
@@ -25,7 +26,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 
-/** The tool standing on the kitchen counter and working, and the jars on the spice rack. */
+/** The tool lying on the kitchen counter and working, the whisk in the mixing bowl, and the jars on the spice rack. */
 public final class StationRenderer implements BlockEntityRenderer<KitchenBlockEntity, StationRenderer.State> {
     private static final float STROKE_TICKS = 12.0F;
 
@@ -57,12 +58,15 @@ public final class StationRenderer implements BlockEntityRenderer<KitchenBlockEn
         state.facing = block.getBlockState().hasProperty(StationBlock.FACING)
                 ? block.getBlockState().getValue(StationBlock.FACING) : Direction.NORTH;
         state.tool = null;
+        state.toolName = "";
         state.stroke = -1.0F;
         state.jars.clear();
         if (state.station == Station.COUNTER) {
-            ItemStack tool = block.getItem(KitchenBlockEntity.TOOL);
+            ItemStack tool = block.tool();
             if (!tool.isEmpty()) {
-                state.tool = icon(tool, block);
+                // a bowl, churn or press is a block of its own
+                state.tool = net.minecraft.world.level.block.Block.byItem(tool.getItem()) instanceof CounterToolBlock
+                        ? null : icon(tool, block);
                 state.toolName = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(tool.getItem()).getPath();
             }
             float age = block.getLevel().getGameTime() - block.lastStroke() + partialTicks;
@@ -79,23 +83,22 @@ public final class StationRenderer implements BlockEntityRenderer<KitchenBlockEn
 
     @Override
     public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
-        if (state.tool == null && state.jars.isEmpty()) {
+        boolean whisking = state.toolName.equals("mixing_bowl") && state.stroke >= 0;
+        if (state.tool == null && state.jars.isEmpty() && !whisking) {
             return;
         }
         pose.pushPose();
         pose.translate(0.5F, 0.0F, 0.5F);
         pose.rotateDegrees(Axis.YP, -state.facing.toYRot());
         if (state.tool != null) {
-            boolean whisking = state.toolName.equals("mixing_bowl") && state.stroke >= 0;
-            // the tool stands on the counter top; a stroke presses it down, the bowl sways under the whisk
-            float dip = state.stroke >= 0 && !whisking ? (float) Math.sin(state.stroke * Math.PI) * 0.12F : 0.0F;
-            float x = whisking ? (float) Math.sin(state.stroke * Math.PI * 4) * 0.03F : 0.0F;
-            standing(state, pose, collector, state.tool, x, 0.94F - dip, 0.0F, 0.6F);
-            if (whisking) {
-                double turn = state.stroke * Math.PI * 4;
-                TextureAtlasSprite whisk = icon(new ItemStack(com.itmecasey.heirloomkitchen.neoforge.Content.item("whisk")), null);
-                standing(state, pose, collector, whisk, (float) Math.cos(turn) * 0.12F, 1.22F, (float) Math.sin(turn) * 0.12F + 0.02F, 0.5F);
-            }
+            // the tool stands on the counter top; a stroke presses it down
+            float dip = state.stroke >= 0 ? (float) Math.sin(state.stroke * Math.PI) * 0.12F : 0.0F;
+            standing(state, pose, collector, state.tool, 0.0F, 0.94F - dip, 0.0F, 0.6F);
+        }
+        if (whisking) {
+            double turn = state.stroke * Math.PI * 4;
+            TextureAtlasSprite whisk = icon(new ItemStack(com.itmecasey.heirloomkitchen.neoforge.Content.item("whisk")), null);
+            standing(state, pose, collector, whisk, (float) Math.cos(turn) * 0.1F, 1.08F, (float) Math.sin(turn) * 0.1F, 0.5F);
         }
         // three shelves of three jars on the front of the rack
         for (int i = 0; i < state.jars.size(); i++) {

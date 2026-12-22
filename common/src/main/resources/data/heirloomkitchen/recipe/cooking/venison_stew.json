@@ -3,11 +3,17 @@
  "station": "stove",
  "ingredients": [
   {
-   "ingredient": "#heirloomkitchen:ing/raw_venison",
+   "ingredient": {
+    "neoforge:ingredient_type": "heirloomkitchen:sliced",
+    "of": "#heirloomkitchen:ing/raw_venison"
+   },
    "count": 1
   },
   {
-   "ingredient": "#heirloomkitchen:ing/mushroom",
+   "ingredient": {
+    "neoforge:ingredient_type": "heirloomkitchen:sliced",
+    "of": "#heirloomkitchen:ing/mushroom"
+   },
    "count": 1
   },
   {
