@@ -15,11 +15,14 @@ TALL = ("larder", "wood_smoker", "ice_box", "aging_rack")
 WHEELS = [png.stem for png in sorted((ART / "items/wheels").glob("*.png"))]
 for ident in BLOCKS + WHEELS:
     models = []
-    for n in (f"{ident}_idle", f"{ident}_busy"):
+    # a cheese wheel has a model for every quarter taken
+    for n in (f"{ident}_idle", f"{ident}_busy") + ((f"{ident}_cut2", f"{ident}_cut3") if ident in WHEELS else ()):
         m.write(f"models/block/{n}.json", json.loads((ART / f"models/blocks/{n}.json").read_text(encoding="utf-8")))
         models.append(f"{m.id}:block/{n}")
     m.texture(f"textures/blocks/{ident}.png", f"block/{ident}")
-    if ident in TALL:
+    if ident in WHEELS:
+        m.wheel(ident, models)
+    elif ident in TALL:
         m.tall(ident, models)
     else:
         m.facing(ident, models)

@@ -57,8 +57,11 @@ def paint(material, w, h, rng):
         d.line([x0, y0, x1, y1], fill=shade(base, a) + (255,))
 
     if pattern == "glass":
-        d.rectangle([0, 0, w - 1, h - 1], fill=base + (60,), outline=base + (210,))
-        d.line([w // 4, h - 2, w // 4, 1], fill=(255, 255, 255, 140))
+        # mostly clear, so that what is inside shows: two edges and a glint
+        d.rectangle([0, 0, w - 1, h - 1], fill=base + (36,))
+        d.line([0, 0, 0, h - 1], fill=base + (170,))
+        d.line([w - 1, 0, w - 1, h - 1], fill=base + (170,))
+        d.point((w // 4, h // 2), fill=(255, 255, 255, 150))
         return image
     if pattern == "plank":
         for y in range(0, h, 7):
@@ -99,8 +102,8 @@ def paint(material, w, h, rng):
     elif pattern == "mesh":
         for y in range(h):
             for x in range(w):
-                if (x + y) % 4 == 0 or (x - y) % 4 == 0:
-                    image.putpixel((x, y), (150, 144, 138, 255))
+                wire = (x + y) % 6 == 0 or (x - y) % 6 == 0
+                image.putpixel((x, y), (150, 144, 138, 255) if wire else (0, 0, 0, 0))
     elif pattern == "fire":
         for y in range(h):
             for x in range(w):
@@ -245,8 +248,7 @@ def oven():
           box(4.3, 10.2, 0.4, 5.6, 11.5, 1, "stone"), box(10.4, 10.2, 0.4, 11.7, 11.5, 1, "stone")]
     e += disc(11, 11, 1.6, 15, 19, "stone")
     busy = [box(4.5, 5, 9, 11.5, 6, 11.4, "coal"), box(5, 6, 10, 7, 8.5, 11, "flame"), box(7, 6, 10.2, 9, 9.5, 11.2, "ember"),
-            box(9, 6, 10, 11, 8, 11, "flame"), box(5.5, 5, 0, 10.5, 5.5, 7, "pale"), box(6, 5.5, 2, 10, 7.5, 6, "bread"),
-            box(6.8, 7.5, 2.5, 9.2, 8, 5.5, "crust")]
+            box(9, 6, 10, 11, 8, 11, "flame")]
     return e, busy
 
 
@@ -256,9 +258,7 @@ def grill():
     e += [box(0.5, 10, 0.5, 3.5, 11, 15.5, "marble"), box(12.5, 10, 0.5, 15.5, 11, 15.5, "marble"), box(3.5, 10, 13, 12.5, 11, 15.5, "marble")]
     e += [box(x, 9, 1, x + 0.6, 9.6, 13, "iron") for x in (3.4, 5.2, 7, 8.8, 10.6, 12)]
     e += [box(3, 8.6, 1.4, 13, 9, 2, "black"), box(3, 8.6, 11.8, 13, 9, 12.4, "black"), box(4, 7.5, 0.2, 12, 8.3, 1, "black")]
-    busy = [box(3.5, 4, 3.5, 12.5, 5, 12.5, "ember"), box(5, 5, 6, 7, 6.5, 8, "flame"),
-            box(3.8, 9.6, 3, 5.4, 11, 11, "sausage"), box(6.2, 9.6, 3, 7.8, 11, 11, "sausage"),
-            box(8.6, 9.6, 4, 12, 10.8, 10, "meat"), box(9.2, 10.8, 5, 11.4, 11, 9, "sausage")]
+    busy = [box(3.5, 4, 3.5, 12.5, 5, 12.5, "ember"), box(5, 5, 6, 7, 6.5, 8, "flame")]
     return e, busy
 
 
@@ -269,8 +269,8 @@ def kitchen_counter():
         e += frame(x0, 2, x1, 8.6, 0.4, 1, "oak", 0.8) + [box(x0 + 0.8, 2.8, 0.7, x1 - 0.8, 7.8, 1, "oak_post"),
                                                           box(knob, 5.5, 0.1, knob + 0.8, 7, 0.7, "brass")]
     e += [box(15.5, 3, 3, 15.8, 11, 14, "oak"), box(0.2, 3, 3, 0.5, 11, 14, "oak")]
-    busy = [box(3, 15, 4, 10, 15.6, 11, "pale"), box(4.5, 15.6, 5.5, 8.5, 17, 9.5, "cream"), box(11, 15, 9, 14, 17, 12, "linen")]
-    return e, busy
+    # what lies on the counter is drawn by the game
+    return e, []
 
 
 def cellar_barrel():
@@ -308,9 +308,7 @@ def wood_smoker():
     e += [box(7.2, 28.6, 0.8, 8.8, 29.4, 15.2, "dark_post")]
     e += [box(10.5, 26, 9, 13, 31, 11.5, "iron"), box(10, 31, 8.5, 13.5, 31.8, 12, "black")]
     e += [box(3.5, 21.6, 6.5, 12.5, 22.2, 7.1, "iron"), box(3.5, 9, 2.5, 12.5, 9.6, 12.5, "iron")]
-    busy = [box(4.4, 15, 6, 6.2, 21.6, 7.8, "fish"), box(7, 13.5, 6, 9.4, 21.6, 8.4, "ham"), box(10.2, 15.5, 6, 11.8, 21.6, 7.6, "sausage"),
-            box(4, 4, 4, 12, 5, 11, "coal"), box(5, 5, 6, 7, 6.4, 8, "ember"), box(9, 5, 4, 11, 6, 6, "flame"),
-            box(5, 9.6, 5, 11, 11, 9, "meat")]
+    busy = [box(4, 4, 4, 12, 5, 11, "coal"), box(5, 5, 6, 7, 6.4, 8, "ember"), box(9, 5, 4, 11, 6, 6, "flame")]
     return e, busy
 
 
@@ -322,7 +320,7 @@ def still():
     e += disc(13, 8, 2.8, 0, 9, "stave") + disc(13, 8, 3, 1.5, 2.3, "iron") + disc(13, 8, 3, 6.5, 7.3, "iron")
     e += [box(11.6, 9, 6.6, 14.4, 9.6, 9.4, "copper"), box(12.6, 3.5, 3.5, 13.4, 4.3, 5.3, "brass")]
     e += [box(11.5, 0, 1, 14.5, 0.4, 4, "glass"), box(11.5, 0.4, 1, 14.5, 2.6, 4, "glass"), box(12.4, 2.6, 1.9, 13.6, 3.4, 3.1, "glass")]
-    busy = [box(12, 0.6, 1.5, 14, 2.2, 3.5, "spice_gold"), box(12.8, 2.8, 2.6, 13.2, 3.8, 3.4, "spice_gold"),
+    busy = [box(12.8, 2.8, 2.6, 13.2, 3.8, 3.4, "spice_gold"),
             box(2.5, 0.4, 1.6, 8.5, 1.8, 2, "ember")]
     return e, busy
 
@@ -332,13 +330,8 @@ def aging_rack():
     for y in (1, 7, 13, 19, 25):
         e += [box(0.4, y, 0.6, 15.6, y + 0.8, 15.4, "oak")]
     e += [box(1.6, 30.5, 0.2, 14.4, 31.5, 1.2, "dark"), box(1.6, 30.5, 14.8, 14.4, 31.5, 15.8, "dark")]
-    busy = []
-    for x, y, mat in ((4.2, 1.8, "cheese"), (11.8, 1.8, "rind_red"), (4.2, 7.8, "cream"), (11.8, 7.8, "cheese"),
-                      (4.2, 13.8, "cheese_in"), (11.8, 13.8, "crust"), (8, 25.8, "cheese")):
-        busy += disc(x, 4.6 if y < 25 else 8, 3.4, y, y + 3.4, mat)
-    # sausages hung from the top shelf
-    busy += [box(x, 19.8, 3, x + 1.6, 25, 4.6, "sausage") for x in (2.6, 5.8, 9, 12.2)]
-    return e, busy
+    # what ages on the shelves is drawn by the game
+    return e, []
 
 
 def ice_box():
@@ -359,10 +352,6 @@ def feast_table():
     e += [box(4.5, 13, -0.2, 11.5, 13.2, 16.2, "cloth"), box(4.5, 9, -0.4, 11.5, 13.2, -0.2, "cloth"),
           box(4.5, 9, 16.2, 11.5, 13.2, 16.4, "cloth")]
     busy = disc(8, 8, 3.2, 13.2, 13.7, "steel")
-    busy += [box(6, 13.7, 6.2, 10, 16, 9.8, "crust"), box(5.2, 13.7, 6.4, 6, 14.8, 7.4, "bread"), box(5.2, 13.7, 8.6, 6, 14.8, 9.6, "bread")]
-    for x, z in ((2.5, 3.5), (13.5, 12.5)):
-        busy += disc(x, z, 2, 13, 13.4, "milk") + [box(x - 1, 13.4, z - 1, x + 1, 14.4, z + 1, "green")]
-    busy += disc(13, 3.5, 2.2, 13, 14.6, "bread")
     busy += [box(2, 13, 12, 3, 15.5, 13, "brass"), box(2.2, 15.5, 12.2, 2.8, 16.6, 12.8, "flame")]
     return e, busy
 
@@ -439,26 +428,38 @@ def part(x0, z0, x1, z1, y0, y1, kind, center, cut=()):
 
 
 def wheel():
-    """The board, the whole cheese, and the cheese with a wedge taken out and laid beside it."""
+    """The board, the whole cheese, and the cheese with one, two and three quarters taken; a wedge lies where they were."""
     mid = (8, 8)
     board = [part(*run, 0, 1.2, "board", mid) for run in rows(8, 8, 7.5)]
     whole = [part(*run, 1.2, 1.2 + HEIGHT, "cheese", mid) for run in rows(8, 8, 6)]
-    cut = []
-    for x0, z0, x1, z1 in rows(8, 8, 6, lambda x, z: not (x > 8 and z < 8)):
-        cut.append(part(x0, z0, x1, z1, 1.2, 1.2 + HEIGHT, "cheese", mid,
-                        (["east"] if z1 <= 8 else []) + (["north"] if z0 == 8 and x1 > 8 else [])))
     tip = (9, 7)
 
     def in_wedge(x, z):
         a = math.degrees(math.atan2(tip[1] - z, x - tip[0]))
         return 18 <= a <= 72
 
+    wedge = []
     for x0, z0, x1, z1 in rows(*tip, 5.5, in_wedge):
         flat = [f for f, (px, pz) in (("west", (x0 - STEP / 2, z0 + STEP / 2)), ("east", (x1 + STEP / 2, z0 + STEP / 2)),
                                      ("south", ((x0 + x1) / 2, z1 + STEP / 2)), ("north", ((x0 + x1) / 2, z0 - STEP / 2)))
                 if math.hypot(px - tip[0], pz - tip[1]) < 5]
-        cut.append(part(x0, z0, x1, z1, 1.2, 1.2 + HEIGHT, "cheese", tip, flat))
-    return board, whole, cut
+        wedge.append(part(x0, z0, x1, z1, 1.2, 1.2 + HEIGHT, "cheese", tip, flat))
+    # quarters go north east, south east, then south west
+    quarters = (lambda x, z: x > 8 and z < 8, lambda x, z: x > 8 and z > 8, lambda x, z: x < 8 and z > 8)
+    cuts = []
+    for taken in range(1, 4):
+        def gone(x, z):
+            return (x - 8) ** 2 + (z - 8) ** 2 <= 36.3 and any(q(x, z) for q in quarters[:taken])
+
+        left = []
+        for x0, z0, x1, z1 in rows(8, 8, 6, lambda x, z: not any(q(x, z) for q in quarters[:taken])):
+            across = [x0 + STEP / 2 + i * STEP for i in range(int(round((x1 - x0) / STEP)))]
+            flat = [f for f, points in (("west", [(x0 - STEP / 2, z0 + STEP / 2)]), ("east", [(x1 + STEP / 2, z0 + STEP / 2)]),
+                                        ("south", [(x, z1 + STEP / 2) for x in across]), ("north", [(x, z0 - STEP / 2) for x in across]))
+                    if any(gone(*p) for p in points)]
+            left.append(part(x0, z0, x1, z1, 1.2, 1.2 + HEIGHT, "cheese", mid, flat))
+        cuts.append(left + wedge)
+    return board, whole, cuts
 
 
 def noisy(color, w, h, rng, level=lambda x, y: 1.0, grain=5):
@@ -580,7 +581,6 @@ def butter_churn():
 def cheese_press():
     e = [box(2, 0, 3, 14, 1.5, 13, "oak"), box(3, 1.5, 7, 4.6, 12.5, 9, "dark_post"), box(11.4, 1.5, 7, 13, 12.5, 9, "dark_post"),
          box(2.6, 12.5, 6.8, 13.4, 14, 9.2, "dark")]
-    e += disc(8, 8, 3.2, 1.5, 4.5, "cheese")
     up = disc(8, 8, 3.5, 6.5, 7.5, "board") + [box(7.3, 7.5, 7.3, 8.7, 12.5, 8.7, "iron"), box(7.3, 14, 7.3, 8.7, 15.6, 8.7, "iron"),
                                                box(4.5, 15.6, 7.6, 11.5, 16.4, 8.4, "iron")]
     down = disc(8, 8, 3.5, 4.5, 5.5, "board") + [box(7.3, 5.5, 7.3, 8.7, 12.5, 8.7, "iron"), box(7.3, 14, 7.3, 8.7, 14.4, 8.7, "iron"),
@@ -635,9 +635,10 @@ def main():
         idle = parts[0] + parts[1] if len(parts) == 3 else parts[0]
         busy = parts[0] + parts[-1]
         bake(name, {f"{name}_idle": settle(lowered(idle)), f"{name}_busy": settle(lowered(busy))})
-    board, whole, cut = wheel()
+    board, whole, cuts = wheel()
     for cheese, (rind, inside) in WHEELS.items():
-        bake_wheel(f"{cheese}_wheel", rind, inside, {f"{cheese}_wheel_idle": board + whole, f"{cheese}_wheel_busy": board + cut})
+        looks = {"idle": whole, "busy": cuts[0], "cut2": cuts[1], "cut3": cuts[2]}
+        bake_wheel(f"{cheese}_wheel", rind, inside, {f"{cheese}_wheel_{look}": board + rest for look, rest in looks.items()})
 
 
 if __name__ == "__main__":

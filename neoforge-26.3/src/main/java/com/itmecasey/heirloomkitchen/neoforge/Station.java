@@ -32,6 +32,11 @@ public enum Station {
         this.storage = storage;
     }
 
+    /** Whether what it holds can be seen from outside; the barrel and the ice box are shut. */
+    public boolean open() {
+        return this != BARREL && this != ICE_BOX;
+    }
+
     /** The name recipes call this station by. */
     public String id() {
         return switch (this) {

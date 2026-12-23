@@ -53,12 +53,15 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
     public static final TagKey<Item> ICE = tag("ice");
     public static final TagKey<Item> JARS = tag("spice_jars");
     private static final int STORAGE_INTERVAL = 100;
+    /** Ticks between looks for a change in what is drawn. */
+    private static final int SHOW_INTERVAL = 4;
     /** Most lots that wait behind the result slot. */
     public static final int QUEUE = 8;
 
     private final Station station;
     private NonNullList<ItemStack> items;
     private boolean dirty = true;
+    private int lastShown;
     private Item matchedTool;
     private RecipeHolder<CookingRecipe> recipe;
     private String recipeId = "";
@@ -227,6 +230,21 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
         return queue.stream().map(ItemStack::copy).toList();
     }
 
+    /** How many lots wait behind the result slot. */
+    public int waiting() {
+        return queue.size();
+    }
+
+    /** A waiting lot, the next one first; for drawing, so it is the lot itself and is only to be looked at. */
+    public ItemStack waiting(int index) {
+        return queue.get(index);
+    }
+
+    /** The feast set on this table, or an empty stack. */
+    public ItemStack served() {
+        return served.isEmpty() && servings > 0 ? new ItemStack(Content.item("harvest_feast")) : served;
+    }
+
     /** The lot a new batch could join: the last one waiting, or the result slot when none is. */
     private ItemStack newest() {
         return queue.isEmpty() ? items.get(OUTPUT) : queue.get(queue.size() - 1);
@@ -369,6 +387,29 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
             busy = servings > 0;
         }
         busy(server, busy);
+        // hoppers, menus, batches and spoilage all change what is drawn; one look covers them
+        if (now % SHOW_INTERVAL == 0) {
+            int look = shown();
+            if (look != lastShown) {
+                lastShown = look;
+                sync();
+            }
+        }
+    }
+
+    /** A number that changes with what a client draws here; a closed station's never does. */
+    private int shown() {
+        if (!station.open()) {
+            return 0;
+        }
+        int look = servings;
+        for (ItemStack stack : items) {
+            look = 31 * look + (stack.isEmpty() ? 0 : 31 * ItemStack.hashItemAndComponents(stack) + stack.getCount());
+        }
+        for (ItemStack stack : queue) {
+            look = 31 * look + 31 * ItemStack.hashItemAndComponents(stack) + stack.getCount();
+        }
+        return look;
     }
 
     /** Burns fuel only when there is something to cook. */
@@ -633,7 +674,7 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
-    /** Clients draw the counter's tool and the rack's jars. */
+    /** Clients draw what an open station holds. */
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         return saveCustomOnly(registries);
@@ -641,7 +682,7 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
 
     /** Keeps watching clients up to date when what they draw changes. */
     void sync() {
-        if (level != null && !level.isClientSide() && (station == Station.COUNTER || station == Station.SPICE_RACK)) {
+        if (level != null && !level.isClientSide() && station.open()) {
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
         }
     }

@@ -21,14 +21,26 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-/** The tool lying on the kitchen counter and working, the whisk in the mixing bowl, and the jars on the spice rack. */
+/**
+ * What an open station holds, drawn as the items themselves (places in {@link StationLayout}), and the tool working on the
+ * kitchen counter, the whisk in the mixing bowl and the jars on the spice rack.
+ */
 public final class StationRenderer implements BlockEntityRenderer<KitchenBlockEntity, StationRenderer.State> {
     private static final float STROKE_TICKS = 12.0F;
+    /** The most items drawn for one station, piles included. */
+    private static final int LIMIT = 48;
+
+    /** One item to draw, placed in the block's own space after it has been turned to face the player. */
+    private record Shown(ItemStackRenderState look, float x, float y, float z, float scale, boolean flat) {
+    }
 
     public static final class State extends BlockEntityRenderState {
         Station station;
@@ -36,7 +48,10 @@ public final class StationRenderer implements BlockEntityRenderer<KitchenBlockEn
         TextureAtlasSprite tool;
         String toolName = "";
         float stroke = -1.0F;
+        float toolBack;
         final List<TextureAtlasSprite> jars = new ArrayList<>();
+        final List<Shown> contents = new ArrayList<>();
+        int contentLight;
     }
 
     private final ItemModelResolver items;
@@ -60,14 +75,24 @@ public final class StationRenderer implements BlockEntityRenderer<KitchenBlockEn
         state.tool = null;
         state.toolName = "";
         state.stroke = -1.0F;
+        state.toolBack = 0.0F;
         state.jars.clear();
+        state.contents.clear();
+        contents(block, state);
         if (state.station == Station.COUNTER) {
-            ItemStack tool = block.tool();
+            ItemStack tool = block.getItem(KitchenBlockEntity.TOOL);
             if (!tool.isEmpty()) {
-                // a bowl, churn or press is a block of its own
-                state.tool = net.minecraft.world.level.block.Block.byItem(tool.getItem()) instanceof CounterToolBlock
-                        ? null : icon(tool, block);
+                state.tool = icon(tool, block);
                 state.toolName = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(tool.getItem()).getPath();
+                // further back when food lies in front of it
+                for (int i = 0; i < KitchenBlockEntity.INPUTS; i++) {
+                    if (!block.getItem(KitchenBlockEntity.INPUT + i).isEmpty()) {
+                        state.toolBack = -0.3F;
+                    }
+                }
+            } else {
+                // a bowl, churn or press is a block of its own
+                state.toolName = standingTool(block);
             }
             float age = block.getLevel().getGameTime() - block.lastStroke() + partialTicks;
             if (block.lastStroke() > 0 && age >= 0 && age < STROKE_TICKS) {
@@ -81,19 +106,70 @@ public final class StationRenderer implements BlockEntityRenderer<KitchenBlockEn
         }
     }
 
+    /** The name of the bowl, churn, press or mortar standing on this counter, or nothing. */
+    static String standingTool(KitchenBlockEntity block) {
+        var above = block.getLevel().getBlockState(block.getBlockPos().above()).getBlock();
+        return above instanceof CounterToolBlock ? net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(above).getPath() : "";
+    }
+
+    private void contents(KitchenBlockEntity block, State state) {
+        Direction facing = state.facing;
+        // lit from where it is looked at: above an open top, in front of an open front
+        BlockPos from = switch (state.station) {
+            case OVEN, SMOKER, STILL, RACK, LARDER -> block.getBlockPos().relative(facing);
+            default -> block.getBlockPos().above();
+        };
+        state.contentLight = LightCoordsUtil.getLightCoords(block.getLevel(), from);
+        int[] placed = {0};
+        StationLayout.lay(block, (stack, x, y, z, size, standing, piled) -> {
+            if (stack.isEmpty() || state.contents.size() >= LIMIT) {
+                return;
+            }
+            ItemStackRenderState look = new ItemStackRenderState();
+            items.updateForTopItem(look, stack, ItemDisplayContext.FIXED, block.getLevel(), null, 0);
+            // a flat icon is a pixel thick; a block, such as a cheese wheel, is drawn as itself
+            boolean solid = look.usesBlockLight();
+            float scale = size / (solid ? 8.0F : 16.0F);
+            boolean flat = !solid && !standing;
+            float lift = flat ? scale / 32.0F : (float) -look.getModelBoundingBox().minY * scale;
+            float thick = size / 256.0F;
+            // a hair apart from place to place, so that two that meet never share a plane
+            float hair = 0.0006F * placed[0]++;
+            int copies = !piled ? 1 : stack.getCount() >= 8 ? 3 : stack.getCount() > 1 ? 2 : 1;
+            for (int i = 0; i < copies && state.contents.size() < LIMIT; i++) {
+                float aside = i * size / 160.0F;
+                float up = y / 16.0F + lift + (flat ? i * (thick + 0.001F) + hair : solid ? i * scale / 4.0F : 0.0F);
+                float back = standing && !solid ? i * (thick + 0.001F) + hair : aside;
+                // the block is turned by its facing, which puts the model's north-west at +x, +z
+                state.contents.add(new Shown(look, (8.0F - x) / 16.0F - aside, up, (8.0F - z) / 16.0F - back, scale, flat));
+            }
+        });
+    }
+
     @Override
     public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
         boolean whisking = state.toolName.equals("mixing_bowl") && state.stroke >= 0;
-        if (state.tool == null && state.jars.isEmpty() && !whisking) {
+        if (state.tool == null && state.jars.isEmpty() && state.contents.isEmpty() && !whisking) {
             return;
         }
         pose.pushPose();
         pose.translate(0.5F, 0.0F, 0.5F);
         pose.rotateDegrees(Axis.YP, -state.facing.toYRot());
+        for (Shown shown : state.contents) {
+            pose.pushPose();
+            pose.translate(shown.x(), shown.y(), shown.z());
+            if (shown.flat()) {
+                pose.rotateDegrees(Axis.XP, -90.0F);
+            }
+            pose.scale(shown.scale(), shown.scale(), shown.scale());
+            shown.look().submit(pose, collector, state.contentLight, OverlayTexture.NO_OVERLAY, 0);
+            pose.popPose();
+        }
         if (state.tool != null) {
             // the tool stands on the counter top; a stroke presses it down
             float dip = state.stroke >= 0 ? (float) Math.sin(state.stroke * Math.PI) * 0.12F : 0.0F;
-            standing(state, pose, collector, state.tool, 0.0F, 0.94F - dip, 0.0F, 0.6F, state.toolName.equals("whisk"));
+            standing(state, pose, collector, state.tool, 0.0F, 0.94F - dip, state.toolBack, state.toolBack < 0 ? 0.45F : 0.6F,
+                    state.toolName.equals("whisk"));
         }
         if (whisking) {
             double turn = state.stroke * Math.PI * 4;
@@ -109,6 +185,13 @@ public final class StationRenderer implements BlockEntityRenderer<KitchenBlockEn
             }
         }
         pose.popPose();
+    }
+
+    /** The two-block stations draw into their upper half. */
+    @Override
+    public AABB getRenderBoundingBox(KitchenBlockEntity block) {
+        BlockPos pos = block.getBlockPos();
+        return new AABB(pos.getX(), pos.getY(), pos.getZ(), pos.getX() + 1, pos.getY() + 2, pos.getZ() + 1);
     }
 
     private static void standing(State state, PoseStack pose, SubmitNodeCollector collector, TextureAtlasSprite sprite, float x,

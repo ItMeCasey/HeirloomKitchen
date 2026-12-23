@@ -27,7 +27,9 @@ Spend: none
 - [x] Play-test fixes of 2026-12-22 in code, checked in a hidden client: no z-fighting, wheel crack overlay, slicing only what recipes take, chopping with the player's own arm, knife and whisk held by the handle, mixing bowl recipes (w:3)
 - [x] Second round of fixes, checked in a hidden client: spice rack and counter tool pictures no longer flicker, the knife is edge down when held, outlines and collision are one box per block (w:2)
 - [ ] Casey has looked at those fixes in game (w:1)
-- [ ] Cheese wheels with two or three quarters cut look different from one cut (w:1)
+- [x] Open stations show the items they hold (counter and its tools, butcher block, stove, oven, grill, smoker, still jar, aging rack, larder, feast table, spice rack), checked empty, part full and full in a hidden client; the barrel and ice box are shut (w:3)
+- [ ] Casey has looked at the shown contents in game (w:1)
+- [x] Cheese wheels look different with one, two and three quarters cut (w:1)
 - [x] Sounds: our own events playing Minecraft's sounds, pitched, for hand tools, cutting and working stations (w:2)
 
 ## Branding and listing

@@ -1,33 +1,63 @@
 {
  "variants": {
-  "facing=north,stage=0": {
+  "facing=north,slices=0": {
    "model": "heirloomkitchen:block/camembert_wheel_idle"
   },
-  "facing=north,stage=1": {
+  "facing=north,slices=1": {
    "model": "heirloomkitchen:block/camembert_wheel_busy"
   },
-  "facing=east,stage=0": {
+  "facing=north,slices=2": {
+   "model": "heirloomkitchen:block/camembert_wheel_cut2"
+  },
+  "facing=north,slices=3": {
+   "model": "heirloomkitchen:block/camembert_wheel_cut3"
+  },
+  "facing=east,slices=0": {
    "model": "heirloomkitchen:block/camembert_wheel_idle",
    "y": 90
   },
-  "facing=east,stage=1": {
+  "facing=east,slices=1": {
    "model": "heirloomkitchen:block/camembert_wheel_busy",
    "y": 90
   },
-  "facing=south,stage=0": {
+  "facing=east,slices=2": {
+   "model": "heirloomkitchen:block/camembert_wheel_cut2",
+   "y": 90
+  },
+  "facing=east,slices=3": {
+   "model": "heirloomkitchen:block/camembert_wheel_cut3",
+   "y": 90
+  },
+  "facing=south,slices=0": {
    "model": "heirloomkitchen:block/camembert_wheel_idle",
    "y": 180
   },
-  "facing=south,stage=1": {
+  "facing=south,slices=1": {
    "model": "heirloomkitchen:block/camembert_wheel_busy",
    "y": 180
   },
-  "facing=west,stage=0": {
+  "facing=south,slices=2": {
+   "model": "heirloomkitchen:block/camembert_wheel_cut2",
+   "y": 180
+  },
+  "facing=south,slices=3": {
+   "model": "heirloomkitchen:block/camembert_wheel_cut3",
+   "y": 180
+  },
+  "facing=west,slices=0": {
    "model": "heirloomkitchen:block/camembert_wheel_idle",
    "y": 270
   },
-  "facing=west,stage=1": {
+  "facing=west,slices=1": {
    "model": "heirloomkitchen:block/camembert_wheel_busy",
+   "y": 270
+  },
+  "facing=west,slices=2": {
+   "model": "heirloomkitchen:block/camembert_wheel_cut2",
+   "y": 270
+  },
+  "facing=west,slices=3": {
+   "model": "heirloomkitchen:block/camembert_wheel_cut3",
    "y": 270
   }
  }

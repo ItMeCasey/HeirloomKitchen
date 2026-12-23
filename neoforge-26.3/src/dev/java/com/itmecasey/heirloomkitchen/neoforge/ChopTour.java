@@ -52,7 +52,9 @@ public final class ChopTour {
             if (mc.level != null && mc.player != null && mc.gui.screen() == null && mc.getSingleplayerServer() != null && ++idle > 60) {
                 y = mc.level.getHeight(Heightmap.Types.MOTION_BLOCKING, 0, 0);
                 planned = true;
-                if (System.getenv("HEIRLOOMKITCHEN_TOUR").equals("todos")) {
+                if (System.getenv("HEIRLOOMKITCHEN_TOUR").equals("holds")) {
+                    HoldTour.plan(y);
+                } else if (System.getenv("HEIRLOOMKITCHEN_TOUR").equals("todos")) {
                     TodoTour.plan(y);
                 } else if (System.getenv("HEIRLOOMKITCHEN_TOUR").equals("fixes")) {
                     FixTour.plan(y);

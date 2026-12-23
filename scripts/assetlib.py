@@ -101,6 +101,13 @@ class Mod:
                               for face, y in turns for i, model in enumerate(models)})
         self.block(ident, "station", sprite=sprite, model=models[0])
 
+    def wheel(self, ident, models):
+        """A cheese wheel: a model for each count of quarters taken, turned to face the player who set it down."""
+        turns = (("north", 0), ("east", 90), ("south", 180), ("west", 270))
+        self.variants(ident, {f"facing={face},slices={i}": {"model": model, **({"y": y} if y else {})}
+                              for face, y in turns for i, model in enumerate(models)})
+        self.block(ident, "station", model=models[0])
+
     def counter_tool(self, ident, models):
         """A tool that stands on the counter: two looks, facing the player, shown larger than life in a slot."""
         turns = (("north", 0), ("east", 90), ("south", 180), ("west", 270))
