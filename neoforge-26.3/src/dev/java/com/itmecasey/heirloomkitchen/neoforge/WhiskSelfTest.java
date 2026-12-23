@@ -67,7 +67,8 @@ public final class WhiskSelfTest {
                 .filter(holder -> holder.value() instanceof KitchenShapeless shaped && shaped.easy()
                         && shaped.parts().stream().anyMatch(part -> part.test(new ItemStack(Content.item("mixing_bowl")))))
                 .map(holder -> (KitchenShapeless) holder.value()).toList();
-        check.accept(easy.size() + " easy grid recipes keep both the bowl and the whisk", easy.size() == 17
+        long waiting = KitchenSelfTest.waiting.stream().filter(recipe -> recipe.get("ingredients").toString().contains("heirloomkitchen:mixing_bowl\"")).count();
+        check.accept(easy.size() + " easy grid recipes keep both the bowl and the whisk, " + waiting + " wait for other mods", easy.size() + waiting == 17
                 && easy.stream().allMatch(shaped -> shaped.parts().stream().anyMatch(part -> part.test(new ItemStack(Content.item("whisk"))))));
     }
 }

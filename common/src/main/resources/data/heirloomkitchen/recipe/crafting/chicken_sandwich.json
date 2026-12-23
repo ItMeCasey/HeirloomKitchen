@@ -1,4 +1,27 @@
 {
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/bread"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/cooked_chicken"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/lettuce"
+   }
+  }
+ ],
  "type": "heirloomkitchen:shapeless",
  "easy": false,
  "category": "misc",

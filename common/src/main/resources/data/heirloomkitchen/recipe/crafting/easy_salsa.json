@@ -1,4 +1,41 @@
 {
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/chili"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/lime"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/onion"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/tomato"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:knives"
+   }
+  }
+ ],
  "type": "heirloomkitchen:shapeless",
  "easy": true,
  "category": "misc",

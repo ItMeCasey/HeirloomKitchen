@@ -1,4 +1,20 @@
 {
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/dried_herbs"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/goat_cheese"
+   }
+  }
+ ],
  "type": "heirloomkitchen:shapeless",
  "easy": true,
  "category": "misc",

@@ -1,4 +1,27 @@
 {
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/any_nut"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/chocolate_bar"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/raisins"
+   }
+  }
+ ],
  "type": "heirloomkitchen:shapeless",
  "easy": false,
  "category": "misc",

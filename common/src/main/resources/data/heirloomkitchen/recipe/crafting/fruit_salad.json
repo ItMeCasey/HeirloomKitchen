@@ -1,4 +1,13 @@
 {
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/any_fruit"
+   }
+  }
+ ],
  "type": "heirloomkitchen:shapeless",
  "easy": false,
  "category": "misc",

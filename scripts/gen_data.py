@@ -198,10 +198,18 @@ class Data:
         self.m = m
         self.root = ROOT / "common/src/main/resources/data"
         self.used_tags = set()
+        self.gated = set()
         self.sliced = set()
         self.foods = {}
 
     def recipe(self, path, value):
+        if value["type"] == f"{ID}:shapeless":
+            # an ingredient only another mod supplies: without it the recipe is not loaded
+            tags = sorted({t for i in value["ingredients"] for t in tags_in(i)})
+            if tags:
+                self.gated.add(value["result"]["id"])
+                value = {"neoforge:conditions": [{"type": "neoforge:not", "value": {"type": "neoforge:tag_empty", "tag": t}}
+                                                 for t in tags], **value}
         write(self.root / ID / "recipe" / f"{path}.json", value)
 
     def tag(self, path, values, namespace=ID, registry="item"):
@@ -255,6 +263,13 @@ class Data:
     def shapeless(self, path, ingredients, result, count=1):
         self.recipe(f"gear/{path}", {"type": f"{ID}:shapeless", "category": "misc", "ingredients": ingredients,
                                      "result": {"id": f"{ID}:{result}", "count": count}})
+
+
+def tags_in(ingredient):
+    """The item tags an ingredient needs, through the sliced ingredient."""
+    if isinstance(ingredient, dict):
+        return tags_in(ingredient["of"]) if "of" in ingredient else []
+    return [ingredient[1:]] if ingredient.startswith("#") else []
 
 
 def young_sprites(m, ident, source):
@@ -614,4 +629,6 @@ def run(m):
     recipes = data.root / ID / "recipe"
     # the self test checks that every one of these loads
     m.write("recipes.json", sorted(f"{ID}:{path.relative_to(recipes).with_suffix('').as_posix()}" for path in recipes.rglob("*.json")))
+    # results of recipes with conditions, so that one whose recipe is not loaded is still known to need another mod
+    m.write("gated.json", sorted(data.gated))
     print(f"{len(rows)} dishes read, {len(data.foods)} foods, {len(data.used_tags)} ingredient tags")

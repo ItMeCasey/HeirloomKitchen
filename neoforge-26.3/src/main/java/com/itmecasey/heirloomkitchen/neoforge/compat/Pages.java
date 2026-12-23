@@ -1,5 +1,8 @@
 package com.itmecasey.heirloomkitchen.neoforge.compat;
 
+import java.nio.charset.StandardCharsets;
+import java.io.InputStreamReader;
+import com.google.gson.JsonParser;
 import com.itmecasey.heirloomkitchen.ModInfo;
 import com.itmecasey.heirloomkitchen.neoforge.ChoppingRecipe;
 import com.itmecasey.heirloomkitchen.neoforge.CookingRecipe;
@@ -122,6 +125,8 @@ public final class Pages {
         }
         Set<Item> results = new HashSet<>();
         sources.forEach(source -> results.add(source.result().item().value()));
+        // a recipe its conditions kept out still says the kitchen makes that item, so it is hidden unless another one can
+        gated().forEach(results::add);
         // everything the kitchen does not make is taken as obtainable; what it makes has to be reachable from that
         Set<Item> made = new HashSet<>();
         // cloves, nutmeg and cumin come from the world and from traders
@@ -172,6 +177,13 @@ public final class Pages {
         pages.addAll(slicing(server, results, made));
         pages.sort(Comparator.<Page>comparingInt(page -> STATIONS.indexOf(page.station())).thenComparing(page -> page.id().toString()));
         return new Collected(pages, hidden);
+    }
+
+    /** The results of the recipes that carry load conditions. */
+    private static List<Item> gated() {
+        var stream = Pages.class.getResourceAsStream("/assets/" + ModInfo.ID + "/gated.json");
+        return JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonArray().asList().stream()
+                .map(id -> BuiltInRegistries.ITEM.getValue(Identifier.parse(id.getAsString()))).toList();
     }
 
     /** A few example plates, bowls and cups, put together as the crafting grid would. */

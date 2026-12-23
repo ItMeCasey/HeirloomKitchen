@@ -1,5 +1,7 @@
 package com.itmecasey.heirloomkitchen.neoforge;
 
+import net.minecraft.tags.TagKey;
+import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.itmecasey.heirloomkitchen.neoforge.compat.Pages;
 import java.io.InputStreamReader;
@@ -117,8 +119,28 @@ public final class KitchenSelfTest {
                 .asList().stream().map(element -> element.getAsString()).toList();
         var loaded = level.getServer().getRecipeManager().getRecipes().stream()
                 .map(holder -> holder.id().identifier().toString()).collect(Collectors.toSet());
-        var missing = wanted.stream().filter(id -> !loaded.contains(id)).toList();
-        check.accept(wanted.size() + " datapack recipes load" + (missing.isEmpty() ? "" : ", missing " + missing), missing.isEmpty());
+        var missing = wanted.stream().filter(id -> !loaded.contains(id) && !leftOut(json(id))).toList();
+        check.accept(wanted.size() + " datapack recipes load or wait for another mod" + (missing.isEmpty() ? "" : ", missing " + missing),
+                missing.isEmpty());
+        waiting = wanted.stream().filter(id -> !loaded.contains(id)).map(KitchenSelfTest::json).toList();
+    }
+
+    /** The shipped recipes whose conditions kept them from loading. */
+    static List<JsonObject> waiting = List.of();
+
+    private static JsonObject json(String id) {
+        String[] name = id.split(":");
+        var stream = KitchenSelfTest.class.getResourceAsStream("/data/" + name[0] + "/recipe/" + name[1] + ".json");
+        return JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();
+    }
+
+    /** Whether one of the tags a recipe's conditions ask for has nothing in it. */
+    private static boolean leftOut(JsonObject recipe) {
+        var conditions = recipe.getAsJsonArray("neoforge:conditions");
+        return conditions != null && conditions.asList().stream().anyMatch(condition -> {
+            String tag = condition.getAsJsonObject().getAsJsonObject("value").get("tag").getAsString();
+            return !BuiltInRegistries.ITEM.getTagOrEmpty(TagKey.create(Registries.ITEM, Identifier.parse(tag))).iterator().hasNext();
+        });
     }
 
     private static void timedStations() {

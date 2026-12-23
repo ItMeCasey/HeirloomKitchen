@@ -1,4 +1,20 @@
 {
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/curds"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/rennet"
+   }
+  }
+ ],
  "type": "heirloomkitchen:shapeless",
  "easy": true,
  "category": "misc",

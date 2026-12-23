@@ -96,8 +96,9 @@ final class SlicedSelfTest {
             }
             recipes += any ? 1 : 0;
         }
-        check.accept(recipes + " recipes take " + ingredients + " sliced ingredients, never the whole food"
-                + (wrong.isEmpty() ? "" : ": " + wrong), recipes == 50 && wrong.isEmpty());
+        long waiting = KitchenSelfTest.waiting.stream().filter(recipe -> recipe.toString().contains("heirloomkitchen:sliced\"")).count();
+        check.accept(recipes + " recipes take " + ingredients + " sliced ingredients, never the whole food, " + waiting + " wait for other mods"
+                + (wrong.isEmpty() ? "" : ": " + wrong), recipes + waiting == 50 && wrong.isEmpty());
         ItemStack whole = craft(stack("minecraft:bread"), stack("minecraft:cooked_cod"), stack("mayonnaise"));
         ItemStack cut = craft(sliced("minecraft:bread"), sliced("minecraft:cooked_cod"), stack("mayonnaise"));
         check.accept("whole bread and fish make no fish sandwich", whole.isEmpty()
