@@ -78,6 +78,11 @@ dependencies {
     implementation "com.itmecasey:barelycore:${minecraft_version}-neoforge-${barelycore_version}"
     if (devMods.contains('smwti')) localRuntime 'com.itmecasey:smwti:26.3-neoforge-2026.11.7'
     if (devMods.contains('jade')) localRuntime 'curse.maven:jade-324717:9042207'
+    if (devMods.contains('rei')) {
+        localRuntime 'curse.maven:roughly-enough-items-310111:9090699'
+        localRuntime 'curse.maven:architectury-api-419699:9111315'
+        localRuntime 'me.shedaniel.cloth:cloth-config-neoforge:26.3.159'
+    }
     // optional recipe viewers: compiled against, loaded by the viewer when it is installed
     compileOnly 'com.itmecasey:bei-api:26.3-neoforge-2026.11.7'
     compileOnly 'curse.maven:jei-238222:9453343'

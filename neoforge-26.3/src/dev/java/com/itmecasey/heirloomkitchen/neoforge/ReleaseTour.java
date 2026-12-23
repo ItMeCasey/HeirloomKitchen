@@ -199,6 +199,14 @@ public final class ReleaseTour {
             } else {
                 bei("showRecipes", new Class<?>[] {ItemStack.class, boolean.class}, stack(recipesOf), false);
             }
+        } else if (BarelyCoreMods.isLoaded("roughlyenoughitems")) {
+            var search = me.shedaniel.rei.api.client.view.ViewSearchBuilder.builder();
+            if (station != null) {
+                search.addCategory(me.shedaniel.rei.api.common.category.CategoryIdentifier.of(Pages.category(station)));
+            } else {
+                search.addRecipesFor(me.shedaniel.rei.api.common.util.EntryStacks.of(stack(recipesOf)));
+            }
+            search.open();
         } else if (station != null) {
             KitchenJeiPlugin.show(station);
         } else {
@@ -228,7 +236,7 @@ public final class ReleaseTour {
 
     static void viewers(int floor) {
         y = floor;
-        String viewer = BarelyCoreMods.isLoaded("bei") ? "bei" : "jei";
+        String viewer = BarelyCoreMods.isLoaded("bei") ? "bei" : BarelyCoreMods.isLoaded("roughlyenoughitems") ? "rei" : "jei";
         start(1280, 720);
         then(5, () -> easy(false));
         making(viewer + "_easy_off");
