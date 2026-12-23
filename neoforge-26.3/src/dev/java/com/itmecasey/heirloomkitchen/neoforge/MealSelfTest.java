@@ -148,6 +148,6 @@ public final class MealSelfTest {
         var api = new com.itmecasey.heirloomkitchen.neoforge.script.Scripts.Api("server");
         ItemStack built = api.buildMeal("plate", List.of("minecraft:carrot", "minecraft:baked_potato", "minecraft:cooked_beef"));
         check.accept("a script builds and reads the same plate", built != null && ItemStack.isSameItemSameComponents(built, one)
-                && api.readMeal(built).get("vessel").equals("heirloomkitchen:plate"));
+                && api.readMeal(built).vessel.equals("heirloomkitchen:plate"));
     }
 }

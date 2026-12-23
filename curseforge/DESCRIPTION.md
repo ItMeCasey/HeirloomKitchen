@@ -11,15 +11,16 @@ Chop, stir, bake, smoke, ferment and age your way through about 250 dishes and d
 - **About 250 dishes and drinks** with food buffs, about 80 of them from vanilla ingredients alone.
 - **Your own plates, bowls and cups,** built in the crafting grid from any mod's food, with a matching name, icon and buff.
 - **Cheese wheels** that age on a rack and can be placed and cut.
-- **Harvest feast:** a roast turkey dinner to set on the feast table and share; the turkey comes from Heirloom Pastures.
+- **Harvest feast:** a roast turkey dinner to set on the feast table and share, made with harvests from Heirloom Orchards, Fields and Pastures.
 
 ![Features](https://raw.githubusercontent.com/ItMeCasey/HeirloomKitchen/main/branding/banners/h_features.png)
 
-- **Hands-on prep:** chop on the butcher block, and stir, grind, churn and press with tools that stand on the kitchen counter.
+- **Hands-on prep:** chop on the butcher block, whisk doughs, batters and smoothies in the mixing bowl, and grind, churn and press with tools that stand on the kitchen counter.
 - **Stations:** stove, oven, grill, wood smoker, still, cellar barrel and aging rack cook on a timer and never ruin food.
 - **Sliced food:** slice the foods that sandwiches, pizzas, salads and pies call for, including other mods' foods that fit a recipe.
+- **Storage:** a larder, an ice box, a spice rack, and shelves on the aging rack. Open stations and shelves show the food in them.
 - **Buffs and grades:** one meal and one drink at a time, and better ingredients make a buff last longer. Several alcoholic drinks in a short time wobble the screen.
-- **Spoilage:** fresh food and cooked dishes go stale. A larder and an ice box slow it down.
+- **Spoilage:** fresh food and cooked dishes go stale. A larder, a cellar barrel and an ice box with ice in it slow it down.
 
 ![Settings](https://raw.githubusercontent.com/ItMeCasey/HeirloomKitchen/main/branding/banners/h_settings.png)
 

@@ -70,10 +70,13 @@ configurations {
 }
 
 dependencies {
-    // -PdevMods=jei puts the viewer in the dev runs
-    if ((project.findProperty('devMods') ?: '').toString().contains('jei')) localRuntime 'curse.maven:jei-238222:9453343'
+    // -PdevMods=jei,bei,modjs,smwti puts those mods in the dev runs
+    def devMods = (project.findProperty('devMods') ?: '').toString().split(',').toList()
+    if (devMods.contains('jei')) localRuntime 'curse.maven:jei-238222:9453343'
+    if (devMods.contains('bei')) localRuntime 'com.itmecasey:bei:26.3-neoforge-2026.12.9'
+    if (devMods.contains('modjs')) localRuntime 'com.itmecasey:modjs:26.3-neoforge-2026.12.18'
     implementation "com.itmecasey:barelycore:${minecraft_version}-neoforge-${barelycore_version}"
-    if ((project.findProperty('devMods') ?: '').toString().contains('smwti')) localRuntime 'com.itmecasey:smwti:26.3-neoforge-2026.11.7'
+    if (devMods.contains('smwti')) localRuntime 'com.itmecasey:smwti:26.3-neoforge-2026.11.7'
     // optional recipe viewers: compiled against, loaded by the viewer when it is installed
     compileOnly 'com.itmecasey:bei-api:26.3-neoforge-2026.11.7'
     compileOnly 'curse.maven:jei-238222:9453343'

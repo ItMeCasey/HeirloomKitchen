@@ -31,23 +31,103 @@ public final class Scripts {
     private static final Map<String, Map<String, List<Consumer<Object>>>> LISTENERS = new ConcurrentHashMap<>();
     static final List<String> EVENTS = List.of("dishEaten", "dishCooked");
 
+    // Everything handed to scripts has public fields, which a script reads as event.item or meal.foods; a record's
+    // accessors or a map's entries would not read that way.
+
     /** A dish eaten or drunk. */
-    public record Eaten(ServerPlayer player, String item, ItemStack stack) {
+    public static final class Eaten {
+        public final ServerPlayer player;
+        public final String item;
+        public final ItemStack stack;
+
+        Eaten(ServerPlayer player, ItemStack stack) {
+            this.player = player;
+            this.item = id(stack);
+            this.stack = stack.copy();
+        }
     }
 
     /** A batch a station finished. */
-    public record Cooked(ServerLevel level, BlockPos pos, String item, ItemStack stack) {
+    public static final class Cooked {
+        public final ServerLevel level;
+        public final BlockPos pos;
+        public final String item;
+        public final ItemStack stack;
+
+        Cooked(ServerLevel level, BlockPos pos, ItemStack stack) {
+            this.level = level;
+            this.pos = pos;
+            this.item = id(stack);
+            this.stack = stack.copy();
+        }
+    }
+
+    /** A dish's current numbers. */
+    public static final class Food {
+        public final int hunger;
+        public final double saturation;
+        public final double buffMinutes;
+        public final String buffs;
+
+        Food(Settings.FoodNumbers numbers) {
+            this.hunger = numbers.hunger().get();
+            this.saturation = numbers.saturation().get();
+            this.buffMinutes = numbers.minutes().get();
+            this.buffs = numbers.buffs().get();
+        }
+    }
+
+    /** What a composed meal holds; {@code drink} is empty for a plate or bowl. */
+    public static final class MealView {
+        public final String vessel;
+        public final String drink;
+        public final List<String> foods;
+        public final List<String> parts;
+        public final String name;
+        public final int stars;
+        public final boolean seasoned;
+
+        MealView(Meal meal, ItemStack stack) {
+            this.vessel = meal.vessel().toString();
+            this.drink = meal.drink().map(Identifier::toString).orElse("");
+            this.foods = meal.foods().stream().map(Identifier::toString).toList();
+            this.parts = meal.parts().stream().map(Identifier::toString).toList();
+            this.name = meal.name().getString();
+            this.stars = Grade.of(stack);
+            this.seasoned = stack.has(KitchenContent.SEASONED.get());
+        }
+    }
+
+    /** A station's contents, as copies. */
+    public static final class StationView {
+        public final String station;
+        public final String recipe;
+        public final int servings;
+        public final List<ItemStack> items;
+        public final List<ItemStack> queue;
+
+        StationView(KitchenBlockEntity block) {
+            this.station = block.station().id();
+            this.recipe = block.recipeId();
+            this.servings = block.servings();
+            List<ItemStack> items = new ArrayList<>();
+            for (int i = 0; i < block.getContainerSize(); i++) {
+                items.add(block.getItem(i).copy());
+            }
+            this.items = items;
+            this.queue = block.queued();
+        }
     }
 
     private Scripts() {
     }
 
     public static void eaten(ServerPlayer player, ItemStack stack) {
-        fire("dishEaten", new Eaten(player, id(stack), stack));
+        fire("dishEaten", new Eaten(player, stack));
     }
 
     public static void cooked(ServerLevel level, BlockPos pos, ItemStack stack) {
-        fire("dishCooked", new Cooked(level, pos, id(stack), stack));
+        fire("dishCooked", new Cooked(level, pos, stack));
     }
 
     private static String id(ItemStack stack) {
@@ -92,39 +172,60 @@ public final class Scripts {
             return Settings.FOODS.keySet().stream().sorted().map(path -> ModInfo.ID + ":" + path).toList();
         }
 
-        /** A dish's current numbers, or null: hunger, saturation, buffMinutes, buffs. */
-        public Map<String, Object> food(String id) {
+        /** A dish's current numbers, or null. */
+        public Food food(String id) {
             Identifier name = Identifier.tryParse(id.contains(":") ? id : ModInfo.ID + ":" + id);
             Settings.FoodNumbers numbers = name != null && name.getNamespace().equals(ModInfo.ID) ? Settings.FOODS.get(name.getPath()) : null;
-            return numbers == null ? null : Map.of("hunger", numbers.hunger().get(), "saturation", numbers.saturation().get(),
-                    "buffMinutes", numbers.minutes().get(), "buffs", numbers.buffs().get());
+            return numbers == null ? null : new Food(numbers);
         }
 
-        public int grade(ItemStack stack) {
-            return Grade.of(stack);
+        // a stack here is the game's own, as events give it, or an id or Item.of(...)
+        public int grade(Object stack) {
+            return Grade.of(stackOf(stack));
         }
 
-        public boolean isStale(Level level, ItemStack stack) {
-            return Spoilage.stale(stack, level.getGameTime());
+        public boolean isStale(Level level, Object stack) {
+            return Spoilage.stale(stackOf(stack), level.getGameTime());
         }
 
-        public List<String> buffs(Level level, ItemStack stack) {
-            return Buffs.of(stack, level.getGameTime()).stream().map(buff -> buff.effect().toString()).toList();
+        public List<String> buffs(Level level, Object stack) {
+            return Buffs.of(stackOf(stack), level.getGameTime()).stream().map(buff -> buff.effect().toString()).toList();
         }
 
         /**
          * A composed plate, bowl or cup: {@code vessel} is plate, empty_stew_bowl, empty_mug or empty_glass, and the list is
-         * one id for each food; a cup's drink is picked out of them. Null when the vessel or a food is not one.
+         * one id for each food; a cup's drink is picked out of them. Null when the vessel or a food is not one, or a cup has
+         * no drink or two.
          */
-        public ItemStack buildMeal(String vessel, List<String> foods) {
+        public ItemStack buildMeal(String vessel, List<?> foods) {
             ItemStack empty = stack(vessel.contains(":") ? vessel : "heirloomkitchen:" + vessel);
-            List<ItemStack> parts = foods.stream().map(Api::stack).toList();
+            List<ItemStack> parts = foods.stream().map(Api::stackOf).toList();
+            boolean cup = Meal.vessel(empty) == Meal.Vessel.CUP;
             if (Meal.vessel(empty) == null || parts.isEmpty()
-                    || !parts.stream().allMatch(part -> Meal.isPlateable(part)
-                            || Meal.vessel(empty) == Meal.Vessel.CUP && Meal.isDrink(part))) {
+                    || !parts.stream().allMatch(part -> Meal.isPlateable(part) || cup && Meal.isDrink(part))
+                    || cup && parts.stream().filter(Meal::isDrink).count() != 1) {
                 return null;
             }
             return Meal.compose(empty, parts, false);
+        }
+
+        private static ItemStack stackOf(Object value) {
+            if (value instanceof ItemStack stack) {
+                return stack;
+            }
+            if (value == null) {
+                return ItemStack.EMPTY;
+            }
+            if (!(value instanceof CharSequence)) {
+                try {
+                    // ModJS's Item.of(...) names an item and a count
+                    return stack(String.valueOf(value.getClass().getMethod("id").invoke(value)));
+                } catch (ReflectiveOperationException e) {
+                    return ItemStack.EMPTY;
+                }
+            }
+            // text joined in a script is not a String
+            return stack(value.toString());
         }
 
         private static ItemStack stack(String id) {
@@ -132,29 +233,16 @@ public final class Scripts {
             return name == null ? ItemStack.EMPTY : Meal.stack(name);
         }
 
-        /** What a composed meal holds, or null: vessel, drink, foods, parts (main first), name, stars, seasoned. */
-        public Map<String, Object> readMeal(ItemStack stack) {
+        /** What a composed meal holds, or null. */
+        public MealView readMeal(Object value) {
+            ItemStack stack = stackOf(value);
             Meal meal = stack.get(KitchenContent.MEAL.get());
-            if (meal == null) {
-                return null;
-            }
-            return Map.of("vessel", meal.vessel().toString(), "drink", meal.drink().map(Identifier::toString).orElse(""),
-                    "foods", meal.foods().stream().map(Identifier::toString).toList(),
-                    "parts", meal.parts().stream().map(Identifier::toString).toList(), "name", meal.name().getString(),
-                    "stars", Grade.of(stack), "seasoned", stack.has(KitchenContent.SEASONED.get()));
+            return meal == null ? null : new MealView(meal, stack);
         }
 
-        /** A station's contents, or null: station, recipe, servings, items, queue (lots behind the result, next first). */
-        public Map<String, Object> stationAt(Level level, int x, int y, int z) {
-            if (!(level.getBlockEntity(new BlockPos(x, y, z)) instanceof KitchenBlockEntity block)) {
-                return null;
-            }
-            List<ItemStack> items = new ArrayList<>();
-            for (int i = 0; i < block.getContainerSize(); i++) {
-                items.add(block.getItem(i).copy());
-            }
-            return Map.of("station", block.station().id(), "recipe", block.recipeId(), "servings", block.servings(), "items", items,
-                    "queue", block.queued());
+        /** The station there, or null. */
+        public StationView stationAt(Level level, int x, int y, int z) {
+            return level.getBlockEntity(new BlockPos(x, y, z)) instanceof KitchenBlockEntity block ? new StationView(block) : null;
         }
     }
 }

@@ -16,6 +16,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.ShapelessRecipe;
+import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import net.minecraft.world.level.Level;
 
 /**
@@ -66,9 +67,28 @@ public final class KitchenShapeless extends ShapelessRecipe {
         return KitchenContent.SHAPELESS_SERIALIZER.get();
     }
 
+    /** Whether the grid takes this recipe now: an easy one only with the option on. */
+    public boolean active() {
+        if (!easy) {
+            return true;
+        }
+        try {
+            return Settings.easyRecipes.get();
+        } catch (IllegalStateException e) {
+            // recipes are read once before the server's config file is
+            return false;
+        }
+    }
+
     @Override
     public boolean matches(CraftingInput input, Level level) {
-        return (!easy || Settings.easyRecipes.get()) && super.matches(input, level);
+        return active() && super.matches(input, level);
+    }
+
+    /** What the recipe book and recipe viewers list; nothing while the grid would not take it. */
+    @Override
+    public List<RecipeDisplay> display() {
+        return active() ? super.display() : List.of();
     }
 
     @Override

@@ -54,6 +54,10 @@ public final class ChopTour {
                 planned = true;
                 if (System.getenv("HEIRLOOMKITCHEN_TOUR").equals("holds")) {
                     HoldTour.plan(y);
+                } else if (System.getenv("HEIRLOOMKITCHEN_TOUR").equals("gallery")) {
+                    ReleaseTour.gallery(y);
+                } else if (System.getenv("HEIRLOOMKITCHEN_TOUR").equals("viewers")) {
+                    ReleaseTour.viewers(y);
                 } else if (System.getenv("HEIRLOOMKITCHEN_TOUR").equals("todos")) {
                     TodoTour.plan(y);
                 } else if (System.getenv("HEIRLOOMKITCHEN_TOUR").equals("fixes")) {

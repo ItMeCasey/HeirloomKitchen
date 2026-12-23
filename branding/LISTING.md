@@ -42,4 +42,5 @@
 13. `gallery/tools.png`: Kitchen tools
 14. `gallery/counter_screen.png`: Kitchen Counter
 15. `gallery/larder_screen.png`: Larder
-16. `gallery/wallpaper.png`: Heirloom Kitchen wallpaper
+16. `gallery/rack_screen.png`: Aging Rack
+17. `gallery/wallpaper.png`: Heirloom Kitchen wallpaper

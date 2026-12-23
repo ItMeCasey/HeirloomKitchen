@@ -18,7 +18,7 @@ Cooking stations and about 250 dishes and drinks with food bonuses.
 - Mixing bowl: right-click with the whisk to stir, with an animation. It makes doughs, batters, pasta, cheese sauce, butters, dressed salads, smoothies, eggnog and other mixed things (the `mixing bowl` rows of docs/RECIPES.md), and has its own recipe viewer category.
 - Larder block: stores food and slows spoilage.
 - Cheese: about 30 kinds; aged cheeses come as wheels that can be placed and cut.
-- Spices: salt, nutmeg, cloves, paprika and cumin join the ones Fields and Orchards grow, with spice jars. Sources not decided for salt, nutmeg, cloves and cumin; paprika is ground from peppers.
+- Spices: salt, nutmeg, cloves, paprika and cumin join the ones Fields and Orchards grow, with spice jars. Paprika is ground from peppers.
 - Spice rack block: stores and shows jars. Mortar and pestle: tool item for grinding.
 - Works on its own (no other Heirloom mod required): spices are optional in most recipes and add an extra bonus; the wandering trader and the butcher villager sell only what no Heirloom mod grows (salt, cloves, nutmeg and cumin); the wandering trader charges a high price; recipe viewers hide dishes nobody could make with what is installed.
 - Station play (decided 2026-12-22): cooking and aging stations open a menu screen with slots, including one for the tool. Stove, oven, grill, smoker and still burn any furnace fuel. Food cooks or ages on a timer and is never ruined. Only prep tools (knife, whisk, mortar, churn, press) are hands-on, in the world.
@@ -32,7 +32,7 @@ Works alone on vanilla ingredients. Food spoils, with a config option to turn sp
 
 ## Build choices (26.3, made while building)
 - Every dish is read from docs/RECIPES.md by scripts/gen_data.py; recipes are datapack JSON (`heirloomkitchen:cooking`, `heirloomkitchen:chopping`, `heirloomkitchen:shapeless`). Food values and buffs per dish are config values (defaults in `foods.json`).
-- Hand work happens at the kitchen counter: with the tool in its slot, right click with an empty hand (mortar, churn, press) or with a whisk (mixing bowl); sneak right click opens the menu. Holding a tool and clicking the counter sets it in the empty tool slot.
+- Hand work happens at the kitchen counter: with the tool standing on it, right click with an empty hand (mortar, churn, press) or with a whisk (mixing bowl); sneak right click opens the menu. Holding a tool and clicking the counter sets it there.
 - Pot, kettle and crock are tool slot items on timed stations (stove and cellar barrel). Stove "pan" dishes need no tool.
 - The butcher block takes several ingredients one by one for salsa and sausages.
 - Soups and stews need a stew bowl and give it back.

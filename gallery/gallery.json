@@ -5,13 +5,13 @@
     {
       "file": "kitchen.png",
       "title": "A working kitchen",
-      "description": "Stations for cooking, baking, smoking, distilling and aging, and tools that stand on the counter.",
+      "description": "Stove, oven, wood smoker and butcher block, with a mortar and a mixing bowl on the kitchen counters.",
       "uploaded": null
     },
     {
       "file": "counter.png",
       "title": "On the counter",
-      "description": "Tools stand on the kitchen counter, beside the spice rack and the stove.",
+      "description": "The mortar and the mixing bowl at work on the kitchen counter, beside the spice rack and the stove.",
       "uploaded": null
     },
     {
@@ -35,7 +35,7 @@
     {
       "file": "storage.png",
       "title": "Aging and storage",
-      "description": "The cellar barrel, spice rack and feast table.",
+      "description": "The aging rack, larder, wood smoker, spice rack, cellar barrel and feast table.",
       "uploaded": null
     },
     {
@@ -83,13 +83,19 @@
     {
       "file": "counter_screen.png",
       "title": "Kitchen Counter",
-      "description": "The counter's own slots for a tool and ingredients.",
+      "description": "The counter's own slots for a tool, ingredients and the finished batch.",
       "uploaded": null
     },
     {
       "file": "larder_screen.png",
       "title": "Larder",
       "description": "Storage that slows spoilage.",
+      "uploaded": null
+    },
+    {
+      "file": "rack_screen.png",
+      "title": "Aging Rack",
+      "description": "Slots for what is aging, and eighteen more for storage on the shelves.",
       "uploaded": null
     },
     {

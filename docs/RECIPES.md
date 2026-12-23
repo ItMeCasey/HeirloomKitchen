@@ -4,8 +4,8 @@
 - Plates, bowls, cups, glasses and bottles come back after eating or drinking.
 - One meal buff and one drink buff at a time; a new one replaces the old. The shared harvest feast is the exception.
 - Several alcoholic drinks in a short time give a brief screen wobble.
-- Length follows effort: 1-2 ingredients 3 min, 3-4 ingredients 5 min, 5 or more 10 min.
-- The wandering trader and the butcher villager sell only salt, cloves, nutmeg and cumin. "Needs" names the other Heirloom mods a dish requires; without them, recipe viewers hide it.
+- Length follows effort: 1-2 ingredients 3 min, 3-4 ingredients 5 min, 5 or more 10 min. Roasts and the harvest feast are 10 min.
+- The wandering trader and the butcher villager sell only salt, cloves, nutmeg and cumin. "Needs" names the other Heirloom mods a dish and the dishes in it require; without them, recipe viewers hide it.
 
 
 ## Cheese and dairy
@@ -25,7 +25,7 @@
 | feta | cellar barrel | sheep milk bottle, rennet, salt | Pastures | Absorption (5 min) |
 | buffalo mozzarella | counter | buffalo milk bottle, rennet, salt | Pastures | Absorption (5 min) |
 | goat cheese | counter (press) | goat milk bottle, rennet | Pastures | Absorption (3 min) |
-| herbed goat cheese | mixing bowl | goat cheese, dried herbs | Fields | Absorption (3 min) |
+| herbed goat cheese | mixing bowl | goat cheese, dried herbs | Fields, Pastures | Absorption (3 min) |
 | cheddar | press, then rack | curds, salt | - | Absorption II (3 min) |
 | gouda | press, then rack | curds, salt, cheese wax | - | Absorption II (5 min) |
 | edam | press, then rack | curds, cheese wax | - | Absorption II (3 min) |
@@ -187,7 +187,7 @@
 | venison jerky | smoker | raw venison, salt | Pastures | Strength, Speed (3 min) |
 | smoked fish | smoker | any fish, salt | - | Water Breathing (3 min) |
 | pemmican | rack | beef jerky, tallow, sweet berries | Pastures | Strength, slower hunger (5 min) |
-| travel ration | crafting table | hardtack, beef jerky, dried fruit pouch | - | slower hunger II, Speed (5 min) |
+| travel ration | crafting table | hardtack, beef jerky, dried fruit pouch | Fields, Orchards | slower hunger II, Speed (5 min) |
 
 ## Breakfast and light plates
 
@@ -201,7 +201,7 @@
 | cheese and crackers | crafting table | sliced cheddar, hardtack | - | Absorption (3 min) |
 | cheese board | crafting table | sliced brie, sliced gouda, grape, shelled walnut | Fields, Orchards | Absorption II, Luck (5 min) |
 | fried cheese sticks | stove (pan) | string cheese, flour sack, egg | - | Absorption (5 min) |
-| cheese fondue | stove (pot) | gruyere, swiss, white wine, bread | - | Absorption II, no freezing (5 min) |
+| cheese fondue | stove (pot) | gruyere, swiss, white wine, bread | Fields | Absorption II, no freezing (5 min) |
 | buttered snails | stove (pan) | snail, butter, garlic | Fields, Pastures | Resistance, Luck (5 min) |
 
 ## Sandwiches and handheld
@@ -210,22 +210,22 @@
 |---|---|---|---|---|
 | ham sandwich | crafting table | sliced bread, sliced cooked porkchop, sliced lettuce | Fields | Strength, slower hunger (5 min) |
 | chicken sandwich | crafting table | sliced bread, sliced cooked chicken, sliced lettuce | Fields | Strength, slower hunger (5 min) |
-| fish sandwich | crafting table | sliced bread, sliced cooked any fish, mayonnaise | - | Water Breathing, slower hunger (5 min) |
+| fish sandwich | crafting table | sliced bread, sliced cooked any fish, mayonnaise | Orchards | Water Breathing, slower hunger (5 min) |
 | grilled cheese | stove (pan) | sliced bread, sliced cheddar, butter | - | Absorption, slower hunger (5 min) |
 | beef burger | grill | sliced bread, beef, sliced lettuce, sliced tomato | Fields | Strength II (5 min) |
 | cheeseburger | grill | sliced bread, beef, sliced cheddar | - | Strength II, Absorption (5 min) |
 | mushroom burger | grill | sliced bread, sliced mushroom, sliced lettuce | Fields | Resistance, slower hunger (5 min) |
 | pulled pork bun | smoker | bread, porkchop, apple cider | Orchards | Strength II (5 min) |
-| vegetable wrap | crafting table | tortillas, sliced lettuce, sliced cucumber, hummus | Fields | Resistance II (5 min) |
-| taco | crafting table | tortillas, sliced cooked beef, salsa | - | Strength, Fire Resistance (5 min) |
+| vegetable wrap | crafting table | tortillas, sliced lettuce, sliced cucumber, hummus | Fields, Orchards | Resistance II (5 min) |
+| taco | crafting table | tortillas, sliced cooked beef, salsa | Fields, Orchards | Strength, Fire Resistance (5 min) |
 | burrito | crafting table | tortillas, rice, beans, sliced cooked beef | Fields | Strength, slower hunger II (5 min) |
-| cheese quesadilla | stove (pan) | tortillas, sliced monterey jack | - | Absorption, slower hunger (3 min) |
-| loaded nachos | oven | tortillas, sliced colby, salsa, beans | Fields | Absorption II, Fire Resistance (5 min) |
+| cheese quesadilla | stove (pan) | tortillas, sliced monterey jack | Fields | Absorption, slower hunger (3 min) |
+| loaded nachos | oven | tortillas, sliced colby, salsa, beans | Fields, Orchards | Absorption II, Fire Resistance (5 min) |
 | kebab | grill | sliced mutton, sliced onion, sliced pepper | Fields | Strength, Resistance (5 min) |
-| margherita pizza | oven | bread dough, tomato sauce, sliced buffalo mozzarella, basil | Fields | Absorption II, Resistance (5 min) |
-| mushroom pizza | oven | bread dough, tomato sauce, sliced mushroom, sliced provolone | - | Absorption, Resistance (5 min) |
-| cheese pizza slice | crafting table | margherita pizza | - | Absorption (3 min) |
-| calzone | oven | bread dough, tomato sauce, ricotta, sliced salami | - | Strength, Absorption (5 min) |
+| margherita pizza | oven | bread dough, tomato sauce, sliced buffalo mozzarella, basil | Fields, Pastures | Absorption II, Resistance (5 min) |
+| mushroom pizza | oven | bread dough, tomato sauce, sliced mushroom, sliced provolone | Fields | Absorption, Resistance (5 min) |
+| cheese pizza slice | crafting table | margherita pizza | Fields, Pastures | Absorption (3 min) |
+| calzone | oven | bread dough, tomato sauce, ricotta, sliced salami | Fields, Orchards | Strength, Absorption (5 min) |
 
 ## Soups and stews
 
@@ -234,7 +234,7 @@
 | mushroom soup | stove (pot) | 2 sliced mushroom, cream jug | - | Resistance, Night Vision (5 min) |
 | tomato soup | stove (pot) | 2 sliced tomato, basil | Fields | Resistance, no freezing (5 min) |
 | onion soup | stove (pot) | 2 sliced onion, butter | Fields | Resistance, no freezing (5 min) |
-| french onion soup | oven | onion soup, sliced bread, sliced gruyere | - | Resistance, no freezing (5 min) |
+| french onion soup | oven | onion soup, sliced bread, sliced gruyere | Fields | Resistance, no freezing (5 min) |
 | leek potato soup | stove (pot) | sliced leek, sliced potato, milk | Fields | Resistance II, no freezing (5 min) |
 | corn chowder | stove (pot) | corn, sliced potato, cream jug | Fields | slower hunger II, no freezing (5 min) |
 | bone broth | stove (pot) | marrow bones, sliced onion, sliced celery | Fields, Pastures | Regeneration, no freezing (5 min) |
@@ -244,7 +244,7 @@
 | venison stew | stove (pot) | sliced raw venison, sliced mushroom, sweet berries | Pastures | Strength II, Speed (5 min) |
 | seafood gumbo | stove (pot) | raw crayfish, sliced cod, sliced celery, white rice | Fields, Pastures | Water Breathing II, no freezing (5 min) |
 | bean chili | stove (pot) | beans, sliced tomato, sliced chili, cumin jar | Fields | Resistance, Fire Resistance (5 min) |
-| ramen | stove (pot) | bone broth, dried noodles, egg, sliced porkchop | - | Strength, slower hunger II (5 min) |
+| ramen | stove (pot) | bone broth, dried noodles, egg, sliced porkchop | Fields, Pastures | Strength, slower hunger II (5 min) |
 
 ## Salads
 
@@ -252,9 +252,9 @@
 |---|---|---|---|---|
 | garden salad | crafting table | sliced lettuce, sliced cucumber, sliced radish | Fields | Resistance (5 min) |
 | caesar salad | mixing bowl | sliced lettuce, sliced parmesan, sliced cooked chicken, sliced bread | Fields | Resistance, Strength (5 min) |
-| greek salad | crafting table | sliced cucumber, sliced tomato, olive, sliced feta | Fields, Orchards | Resistance II (5 min) |
+| greek salad | crafting table | sliced cucumber, sliced tomato, olive, sliced feta | Fields, Orchards, Pastures | Resistance II (5 min) |
 | cucumber salad | mixing bowl | sliced cucumber, yogurt, mint | Fields | Resistance, Fire Resistance (5 min) |
-| coleslaw | mixing bowl | sliced cabbage, sliced carrot, mayonnaise | Fields | Resistance (5 min) |
+| coleslaw | mixing bowl | sliced cabbage, sliced carrot, mayonnaise | Fields, Orchards | Resistance (5 min) |
 | spinach pear salad | crafting table | spinach, sliced pear, shelled walnut, blue cheese | Fields, Orchards | Resistance II, Luck (5 min) |
 | quinoa salad | crafting table | quinoa, sliced cucumber, lemon juice | Fields, Orchards | Resistance, Speed (5 min) |
 | fruit salad | crafting table | 3 sliced any fruit | - | Speed II, Regeneration (5 min) |
@@ -263,10 +263,10 @@
 
 | Dish | Made at | Ingredients | Needs | Buff |
 |---|---|---|---|---|
-| tomato spaghetti | stove (pot) | pasta sheets, tomato sauce | - | slower hunger II, Resistance (3 min) |
-| pesto pasta | stove (pot) | pasta sheets, pesto | - | slower hunger II, Resistance (3 min) |
+| tomato spaghetti | stove (pot) | pasta sheets, tomato sauce | Fields | slower hunger II, Resistance (3 min) |
+| pesto pasta | stove (pot) | pasta sheets, pesto | Fields, Orchards | slower hunger II, Resistance (3 min) |
 | fettuccine | stove (pot) | pasta sheets, cream jug, parmesan | - | slower hunger II, Absorption (5 min) |
-| lasagna | oven | pasta sheets, tomato sauce, ricotta, beef | - | Strength, slower hunger II (5 min) |
+| lasagna | oven | pasta sheets, tomato sauce, ricotta, beef | Fields, Orchards | Strength, slower hunger II (5 min) |
 | macaroni and cheese | stove (pot) | dried noodles, cheese sauce | - | slower hunger II, Absorption (3 min) |
 | macaroni gratin | oven | macaroni and cheese, gruyere, bread | - | slower hunger II, Absorption II (5 min) |
 | soba noodles | stove (pot) | buckwheat flour, water, leek | Fields | slower hunger II, Speed (5 min) |
@@ -286,19 +286,19 @@
 | mashed potatoes | stove (pot) | 2 potato, butter, milk | - | slower hunger II (5 min) |
 | roast vegetables | oven | sliced carrot, sliced turnip, sliced onion, olive oil | Fields, Orchards | Resistance II (5 min) |
 | cheesy baked potato | oven | potato, cheddar, butter | - | slower hunger, Absorption (5 min) |
-| roast chicken | oven | chicken, dried herbs, butter | Fields | Strength II (5 min) |
-| roast turkey | oven | raw turkey, bread, sage, butter | Fields, Pastures | Strength II, slower hunger II (5 min) |
-| glazed ham | oven | porkchop, honey, cloves | - | Strength II, slower hunger (5 min) |
-| roast duck | oven | raw duck, orange, honey | Orchards, Pastures | Strength II, Speed (5 min) |
-| roast lamb rack | oven | mutton, rosemary, garlic | Fields | Strength II, Resistance (5 min) |
-| venison roast | oven | raw venison, thyme, red wine | Fields, Pastures | Strength II, Speed (5 min) |
-| stuffed goose | oven | raw goose, apple, bread, sage | Fields, Pastures | Strength II, Resistance, slower hunger (5 min) |
+| roast chicken | oven | chicken, dried herbs, butter | Fields | Strength II (10 min) |
+| roast turkey | oven | raw turkey, bread, sage, butter | Fields, Pastures | Strength II, slower hunger II (10 min) |
+| glazed ham | oven | porkchop, honey, cloves | - | Strength II, slower hunger (10 min) |
+| roast duck | oven | raw duck, orange, honey | Orchards, Pastures | Strength II, Speed (10 min) |
+| roast lamb rack | oven | mutton, rosemary, garlic | Fields | Strength II, Resistance (10 min) |
+| venison roast | oven | raw venison, thyme, red wine | Fields, Pastures | Strength II, Speed (10 min) |
+| stuffed goose | oven | raw goose, apple, bread, sage | Fields, Pastures | Strength II, Resistance, slower hunger (10 min) |
 | barbecue ribs | grill | 2 porkchop, maple syrup, chili | Fields, Orchards | Strength II, Fire Resistance (5 min) |
 | grilled trout | grill | raw trout, butter, lemon | Orchards, Pastures | Water Breathing II, Speed (5 min) |
 | fried catfish | stove (pan) | raw catfish, cornmeal | Fields, Pastures | Water Breathing II, slower hunger (3 min) |
 | crayfish boil | stove (pot) | raw crayfish, corn, potato, paprika | Fields, Pastures | Water Breathing II, Fire Resistance (5 min) |
 | meat pot pie | oven | pie dough, beef, carrot, peas | Fields | Strength II, no freezing (5 min) |
-| harvest feast | feast table | roast turkey, mashed potatoes, roast vegetables, apple pie | - | Strength II, Resistance II, slower hunger II, Regeneration (5 min) |
+| harvest feast | feast table | roast turkey, mashed potatoes, roast vegetables, apple pie | Fields, Orchards, Pastures | Strength II, Resistance II, slower hunger II, Regeneration (10 min) |
 
 ## Drinks
 
@@ -310,7 +310,7 @@
 | pink lemonade | crafting table | lemon, raspberry, sugar, empty glass | Fields, Orchards | Speed II (5 min) |
 | berry smoothie | mixing bowl | strawberry, blueberry, yogurt, empty glass | Fields | Regeneration (5 min) |
 | mango smoothie | mixing bowl | mango, banana bunch, yogurt, empty glass | Orchards | Regeneration, Fire Resistance (5 min) |
-| milkshake | mixing bowl | vanilla ice cream, milk, empty glass | - | Absorption (5 min) |
+| milkshake | mixing bowl | vanilla ice cream, milk, empty glass | Fields | Absorption (5 min) |
 | eggnog | mixing bowl | milk, egg, sugar, ground nutmeg, empty mug | - | Absorption, no freezing (10 min) |
 | hot chocolate | stove (pot) | milk, cocoa, sugar, empty mug | - | Absorption, no freezing (5 min) |
 | mulled cider | stove (pot) | apple cider, ground cinnamon, cloves, empty mug | Orchards | Strength, no freezing (5 min) |
@@ -321,8 +321,8 @@
 | chamomile tea | stove (kettle) | dried herbs, water, empty teacup | Fields | Regeneration, Slow Falling (5 min) |
 | chai | stove (kettle) | dried tea, milk, ground cinnamon, cloves, empty teacup | Fields, Orchards | Haste, no freezing (10 min) |
 | coffee | stove (kettle) | roasted coffee beans, water, empty mug | Orchards | Haste II (5 min) |
-| latte | stove (kettle) | coffee, milk, empty mug | - | Haste, Absorption (5 min) |
-| iced coffee | ice box | coffee, milk, empty glass | - | Haste II, Fire Resistance (5 min) |
+| latte | stove (kettle) | coffee, milk, empty mug | Orchards | Haste, Absorption (5 min) |
+| iced coffee | ice box | coffee, milk, empty glass | Orchards | Haste II, Fire Resistance (5 min) |
 | pale ale | cellar barrel | barley, hops, water, empty mug | Fields | Strength (5 min) |
 | stout | cellar barrel | barley, hops, roasted coffee beans, empty mug | Fields, Orchards | Strength, Resistance (5 min) |
 | wheat beer | cellar barrel | wheat, hops, water, empty mug | Fields | Strength, slower hunger (5 min) |
@@ -332,7 +332,7 @@
 | white wine | cellar barrel | 2 grape, sugar, empty wine bottle | Fields | Strength, Luck (5 min) |
 | plum wine | cellar barrel | 2 plum, sugar, empty wine bottle | Orchards | Strength, Slow Falling (5 min) |
 | rice wine | cellar barrel | rice, water, empty wine bottle | Fields | Strength, Jump Boost (5 min) |
-| fruit brandy | still | plum wine, any fruit, empty brandy bottle | - | Strength II (5 min) |
+| fruit brandy | still | plum wine, any fruit, empty brandy bottle | Orchards | Strength II (5 min) |
 | whiskey | still, then barrel | wheat beer, corn, empty brandy bottle | Fields | Strength II, no freezing (5 min) |
 | rum | still, then barrel | 2 sugar, water, empty brandy bottle | - | Strength II, Jump Boost (5 min) |
-| herbal liqueur | still | fruit brandy, dried herbs, honey, empty flask | Fields | Strength, Regeneration (5 min) |
+| herbal liqueur | still | fruit brandy, dried herbs, honey, empty flask | Fields, Orchards | Strength, Regeneration (5 min) |

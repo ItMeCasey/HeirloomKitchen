@@ -35,13 +35,14 @@ Spend: none
 
 ## Branding and listing
 - [x] Banners, CurseForge description and listing kit (w:2)
-- [x] Gallery pictures rendered with Diorama and captured in game (w:2)
+- [x] Gallery pictures rendered with Diorama and captured in game, redone 2026-12-22 for stations that show their contents (w:2)
+- [ ] Casey has looked at the new gallery pictures, then they go to CurseForge (w:1)
 - [x] CurseForge project created and id recorded (w:1)
 - [x] Wiki built (w:2)
 - [x] Wiki live (w:1)
 
 ## Testing and release
 - [x] Shared CI installed and green (w:1)
-- [~] Recipe viewer (BEI, JEI, REI) and SMWTI integrations; no EMI build for 26.3 (w:3)
-- [~] ModJS global written, untried with ModJS; datapack JSON for KubeJS (no 26.3 build) (w:3)
+- [~] Recipe viewer and SMWTI integrations: every station page, the Mixing Bowl pages and the Easy Recipes option seen in BEI and JEI in a hidden client; REI not seen in game; no EMI build for 26.3 (w:3)
+- [x] ModJS global: every documented call, event and recipe hook passes with ModJS on a real server (`scripts/modjs_test.py`); datapack JSON for KubeJS (no 26.3 build) (w:3)
 - [ ] First beta on CurseForge (w:1)
