@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-23
-Summary: Built on NeoForge 26.3 and approved by Casey; banners, listing and gallery are ready; the CurseForge project is made, the wiki is live and CI is green; sounds are in; the first beta is left.
+Summary: Version 2026.12.1 is released on GitHub and uploaded to CurseForge, waiting for moderator approval, with its description and gallery; Jade and KubeJS support added since then is not released.
 Spend: none
 
 ## Artwork
@@ -36,7 +36,7 @@ Spend: none
 ## Branding and listing
 - [x] Banners, CurseForge description and listing kit (w:2)
 - [x] Gallery pictures rendered with Diorama and captured in game, redone 2026-12-22 for stations that show their contents (w:2)
-- [ ] Casey has looked at the new gallery pictures, then they go to CurseForge (w:1)
+- [x] Gallery pictures uploaded to CurseForge and the first ones featured (w:1)
 - [x] CurseForge project created and id recorded (w:1)
 - [x] Wiki built (w:2)
 - [x] Wiki live (w:1)
@@ -45,4 +45,6 @@ Spend: none
 - [x] Shared CI installed and green (w:1)
 - [~] Recipe viewer and SMWTI integrations: every station page, the Mixing Bowl pages and the Easy Recipes option seen in BEI and JEI in a hidden client; REI not seen in game; no EMI build for 26.3 (w:3)
 - [x] ModJS global: every documented call, event and recipe hook passes with ModJS on a real server (`scripts/modjs_test.py`); datapack JSON for KubeJS (no 26.3 build) (w:3)
-- [ ] First beta on CurseForge (w:1)
+- [~] First release on CurseForge: uploaded, waiting for approval (w:1)
+- [x] Jade lines and a KubeJS bridge, checked with and without Jade; KubeJS has no 26.3 build (w:2)
+- [ ] Release 2026.12.2 with Jade and KubeJS, with its description and wiki updates (w:1)

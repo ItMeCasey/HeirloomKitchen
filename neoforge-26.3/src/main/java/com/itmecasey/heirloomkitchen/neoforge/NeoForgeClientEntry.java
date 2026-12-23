@@ -28,5 +28,13 @@ public final class NeoForgeClientEntry {
                 throw new IllegalStateException("HEIRLOOMKITCHEN_TOUR is set but the tour is not in this build", e);
             }
         }
+        // the dev check of the Jade tooltips, only in builds made with -PdevTools
+        if (System.getenv("HEIRLOOM_JADE") != null) {
+            try {
+                Class.forName("com.itmecasey.heirloomkitchen.neoforge.JadeTour").getMethod("install").invoke(null);
+            } catch (ReflectiveOperationException e) {
+                throw new IllegalStateException("HEIRLOOM_JADE is set but the check is not in this build", e);
+            }
+        }
     }
 }
