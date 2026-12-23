@@ -72,5 +72,7 @@ for source, (result, count) in CHOPPING.items():
     write_data(f"{m.id}/recipe/chopping/{source.split(':')[1]}.json",
                {"type": f"{m.id}:chopping", "ingredient": source, "result": {"id": f"{m.id}:{result}", "count": count}, "chops": 4})
 gen_data.run(m)
+# the name Jade's own settings screen gives these lines
+m.lang["config.jade.plugin_heirloomkitchen.block"] = "Heirloom Kitchen"
 m.finish()
 assert check_zfight.main() == 0, "faces share a plane and would flicker"
