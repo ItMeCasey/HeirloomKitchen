@@ -66,6 +66,7 @@ public final class KitchenContent {
                 });
         COOKING_SERIALIZER = BarelyCoreRegistrations.register(ModInfo.ID, Registries.RECIPE_SERIALIZER, "cooking",
                 name -> new RecipeSerializer<>(CookingRecipe.CODEC, CookingRecipe.STREAM_CODEC));
+        // core-bypass: load conditions are the loader's own; Core still does the registering, only the registry key is NeoForge's
         BarelyCoreRegistrations.register(ModInfo.ID, net.neoforged.neoforge.registries.NeoForgeRegistries.Keys.CONDITION_CODECS, "easy_recipes",
                 id -> EasyRecipesCondition.CODEC);
         SHAPELESS_SERIALIZER = BarelyCoreRegistrations.register(ModInfo.ID, Registries.RECIPE_SERIALIZER, "shapeless",
