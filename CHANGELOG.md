@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.2
+
+- Jade shows what a station is making and how far along it is.
+
 ## 2026.12.1
 
 First release.

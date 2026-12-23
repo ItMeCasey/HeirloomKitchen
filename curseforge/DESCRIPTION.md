@@ -31,6 +31,8 @@ Food values, buffs, station times, spoilage, meals, trader prices and an easy re
 Requires **Barely Core**.
 
 - **BEI, JEI and REI:** recipe pages for every station.
+- **Show Me What This Is and Jade:** what a station is making and how far along.
+- **ModJS:** a `HeirloomKitchen` script global.
 - **Heirloom Orchards, Fields and Pastures:** their harvest goes into the recipes.
 - **Other farming mods:** crops, fruit, nuts and mushrooms in the common tags work in the recipes.
 
