@@ -89,3 +89,9 @@ HeirloomKitchen.on("dishEaten", event => {
   console.log(event.player.getName().getString() + " had " + event.item)
 })
 ```
+
+## KubeJS
+
+With KubeJS installed the mod writes `heirloomkitchen.js` into `kubejs/startup_scripts/` and `kubejs/server_scripts/` (once,
+never overwriting them), which put the same calls in `global.HeirloomKitchen`. There is no KubeJS build for NeoForge 26.3, so
+this has been compiled but never run with KubeJS; there the datapack recipes above are what scripts and packs change.

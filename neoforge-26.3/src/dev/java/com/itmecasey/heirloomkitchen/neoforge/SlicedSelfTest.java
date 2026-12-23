@@ -39,6 +39,7 @@ final class SlicedSelfTest {
         anyFood();
         slicedBuffs();
         scriptIds();
+        kubeHelpers();
         onlyFoodOnPlates();
         counterTools();
     }
@@ -214,6 +215,21 @@ final class SlicedSelfTest {
         check.accept("and they take the meal buff's place", !player.hasEffect(MobEffects.STRENGTH));
         check.accept("a sliced vanilla food gives no buff", Buffs.of(sliced("minecraft:apple"), now).isEmpty());
         player.removeAllEffects();
+    }
+
+    private static void kubeHelpers() {
+        try {
+            java.nio.file.Path game = java.nio.file.Files.createTempDirectory("hk-kubejs");
+            com.itmecasey.heirloomkitchen.neoforge.script.KubeJsBridge.writeHelpers(game);
+            java.nio.file.Path kube = game.resolve("kubejs");
+            check.accept("the KubeJS helpers give the global and reset on reload",
+                    java.nio.file.Files.readString(kube.resolve("startup_scripts/heirloomkitchen.js")).contains("startupScripts()")
+                    && java.nio.file.Files.readString(kube.resolve("server_scripts/heirloomkitchen.js")).contains("serverScripts()")
+                    && com.itmecasey.heirloomkitchen.neoforge.script.KubeJsBridge.serverScripts().on("dishEaten", event -> {}));
+        } catch (java.io.IOException e) {
+            check.accept("the KubeJS helpers were written " + e, false);
+        }
+        com.itmecasey.heirloomkitchen.neoforge.script.KubeJsBridge.serverScripts();
     }
 
     private static void scriptIds() {

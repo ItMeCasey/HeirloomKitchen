@@ -4,6 +4,7 @@ import com.itmecasey.barelycore.api.event.BarelyCoreEvents;
 import com.itmecasey.barelycore.api.storage.BarelyCoreStorages;
 import com.itmecasey.heirloomkitchen.ModInfo;
 import com.itmecasey.heirloomkitchen.neoforge.compat.PagesPayload;
+import com.itmecasey.heirloomkitchen.neoforge.script.KubeJsBridge;
 import com.itmecasey.heirloomkitchen.neoforge.script.ModJsBridge;
 import net.neoforged.fml.common.Mod;
 
@@ -27,6 +28,7 @@ public final class NeoForgeEntry {
             return false;
         });
         ModJsBridge.install();
+        KubeJsBridge.install();
         if (System.getenv("MOD_SELFTEST") != null) {
             try {
                 Class.forName("com.itmecasey.heirloomkitchen.neoforge.dev.SelfTest").getMethod("install").invoke(null);

@@ -77,6 +77,7 @@ dependencies {
     if (devMods.contains('modjs')) localRuntime 'com.itmecasey:modjs:26.3-neoforge-2026.12.18'
     implementation "com.itmecasey:barelycore:${minecraft_version}-neoforge-${barelycore_version}"
     if (devMods.contains('smwti')) localRuntime 'com.itmecasey:smwti:26.3-neoforge-2026.11.7'
+    if (devMods.contains('jade')) localRuntime 'curse.maven:jade-324717:9042207'
     // optional recipe viewers: compiled against, loaded by the viewer when it is installed
     compileOnly 'com.itmecasey:bei-api:26.3-neoforge-2026.11.7'
     compileOnly 'curse.maven:jei-238222:9453343'
@@ -84,6 +85,7 @@ dependencies {
     compileOnly 'me.shedaniel.cloth:basic-math:0.6.1'
     compileOnly 'curse.maven:architectury-api-419699:9111315'
     compileOnly 'com.itmecasey:smwti-api:26.3-neoforge-2026.11.3'
+    compileOnly 'curse.maven:jade-324717:9042207'
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
