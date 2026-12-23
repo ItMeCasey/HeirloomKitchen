@@ -468,6 +468,11 @@ public final class KitchenSelfTest {
         KitchenBlockEntity rack = place("spice_rack");
         check.accept("the spice rack takes only jars", rack.canPlaceItem(KitchenBlockEntity.STORAGE, stack("salt_jar", 1))
                 && !rack.canPlaceItem(KitchenBlockEntity.STORAGE, stack("salt", 1)));
+        KitchenBlockEntity shelves = place("aging_rack");
+        check.accept("an aging rack has eighteen places to store things, reached from its sides only", shelves.getContainerSize() == KitchenBlockEntity.STORAGE + 18
+                && shelves.getSlotsForFace(net.minecraft.core.Direction.NORTH).length == 18 + 2
+                && java.util.Arrays.stream(shelves.getSlotsForFace(net.minecraft.core.Direction.UP)).allMatch(slot -> slot < KitchenBlockEntity.STORAGE)
+                && java.util.Arrays.stream(shelves.getSlotsForFace(net.minecraft.core.Direction.DOWN)).allMatch(slot -> slot < KitchenBlockEntity.STORAGE));
         KitchenBlockEntity larder = place("larder");
         larder.setItem(KitchenBlockEntity.STORAGE, stack("minecraft:apple", 5));
         BlockPos pos = larder.getBlockPos();

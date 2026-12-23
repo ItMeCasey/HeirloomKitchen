@@ -149,19 +149,27 @@ final class StationLayout {
         }
     }
 
+    /** All five shelves, three across and two deep: storage on the top one and the two lowest, what ages in the middle, what is done above it. */
     private static void rack(KitchenBlockEntity block, Sink sink) {
-        // what ages on the two middle shelves, what is done above them and on the bottom one
         for (int i = 0; i < KitchenBlockEntity.INPUTS; i++) {
-            sink.show(input(block, i), 3.8F + i % 3 * 4.2F, i < 3 ? 13.8F : 7.8F, 4.0F, 4.4F, true, true);
+            shelf(sink, input(block, i), 13.8F, i);
         }
-        sink.show(block.getItem(KitchenBlockEntity.OUTPUT), 3.8F, 19.8F, 4.0F, 4.4F, true, true);
-        for (int i = 0; i < block.waiting(); i++) {
-            int at = i + 1;
-            float shelf = at < 3 ? 19.8F : at < 6 ? 25.8F : 1.8F;
-            sink.show(block.waiting(i), 3.8F + at % 3 * 4.2F, shelf, 4.0F, 4.4F, true, true);
+        shelf(sink, block.getItem(KitchenBlockEntity.OUTPUT), 19.8F, 0);
+        // the last place on that shelf is for returned containers
+        for (int i = 0; i < Math.min(4, block.waiting()); i++) {
+            shelf(sink, block.waiting(i), 19.8F, i + 1);
         }
-        leftover(block, sink, 8.0F, 1.8F, 11.0F, 4.4F);
-        tool(block, sink, 8.0F, 25.8F, 11.0F, 4.4F);
+        shelf(sink, block.getItem(KitchenBlockEntity.LEFTOVER), 19.8F, 5);
+        // the front of each storage shelf fills before the back of any
+        float[] shelves = {25.8F, 7.8F, 1.8F};
+        for (int i = 0; i < Station.RACK.storage; i++) {
+            shelf(sink, block.getItem(KitchenBlockEntity.STORAGE + i), shelves[i / 3 % 3], i % 3 + i / 9 * 3);
+        }
+    }
+
+    /** One of a shelf's six places, the front three first. */
+    private static void shelf(Sink sink, ItemStack stack, float y, int place) {
+        sink.show(stack, 3.8F + place % 3 * 4.2F, y, place < 3 ? 4.0F : 10.6F, 4.4F, true, true);
     }
 
     /** Behind the wire mesh: the top shelves, filled from the first slots. */

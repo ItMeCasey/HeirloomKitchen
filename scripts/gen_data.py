@@ -139,6 +139,7 @@ IN_VESSEL = """apple_butter apricot_jam barbecue_ribs bean_chili beef_stew blueb
     cake_batter cheese_and_crackers cheese_board cheese_fondue cheese_sauce chicken_noodle_soup chili_sauce chocolate_ice_cream coleslaw
     corn_chowder cottage_cheese crayfish_boil cream_jug cucumber_salad curry_rice dried_fruit_pouch dumplings egg_fried_rice fettuccine
     fish_sandwich french_onion_soup fried_catfish fried_cheese_sticks fried_eggs fruit_salad garden_salad glazed_ham greek_salad
+    harvest_feast butter
     grilled_cheese grilled_trout ham_sandwich honey_fruit_yogurt hummus kebab kimchi lamb_stew lasagna leek_potato_soup loaded_nachos
     macaroni_and_cheese macaroni_gratin mango_sorbet maple_butter mascarpone mashed_potatoes mayonnaise mushroom_risotto mushroom_soup
     mustard omelette onion_soup orange_marmalade paella pancakes pesto pesto_pasta pickled_beets pickled_cucumbers pickled_onions

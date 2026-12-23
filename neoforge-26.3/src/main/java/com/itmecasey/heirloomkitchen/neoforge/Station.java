@@ -14,7 +14,7 @@ public enum Station {
     BARREL("cellar_barrel", true, false, 9),
     SMOKER("wood_smoker", true, true, 0),
     STILL("still", true, true, 0),
-    RACK("aging_rack", true, false, 0),
+    RACK("aging_rack", true, false, 18),
     ICE_BOX("ice_box", true, false, 18),
     FEAST_TABLE("feast_table", true, false, 0),
     LARDER("larder", false, false, 27),

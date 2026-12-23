@@ -29,6 +29,7 @@ Spend: none
 - [ ] Casey has looked at those fixes in game (w:1)
 - [x] Open stations show the items they hold (counter and its tools, butcher block, stove, oven, grill, smoker, still jar, aging rack, larder, feast table, spice rack), checked empty, part full and full in a hidden client; the barrel and ice box are shut (w:3)
 - [ ] Casey has looked at the shown contents in game (w:1)
+- [x] Smoker doors, eighteen storage places on the aging rack shown on all five shelves, harvest feast and butter kept off plates (w:2)
 - [x] Cheese wheels look different with one, two and three quarters cut (w:1)
 - [x] Sounds: our own events playing Minecraft's sounds, pitched, for hand tools, cutting and working stations (w:2)
 

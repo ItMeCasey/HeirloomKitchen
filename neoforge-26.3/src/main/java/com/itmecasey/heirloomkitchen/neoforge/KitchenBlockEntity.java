@@ -595,13 +595,16 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
         return accepts(station, slot, stack);
     }
 
-    /** Bottom takes what is made, top feeds ingredients, sides feed fuel and tools; storage is open on every face. */
+    /**
+     * Bottom takes what is made, top feeds ingredients, sides feed fuel and tools; storage is open on every face, but the
+     * aging rack's only on its sides, or what waits to age would run straight through to a hopper below.
+     */
     @Override
     public int[] getSlotsForFace(Direction face) {
         // a bowl, churn or press stands on the counter, so it takes its ingredients from the sides too
         boolean fed = face == Direction.UP || station == Station.COUNTER && face != Direction.DOWN;
         return java.util.stream.IntStream.range(0, getContainerSize()).filter(slot -> slot >= STORAGE
-                || (face == Direction.DOWN ? slot == OUTPUT || slot == LEFTOVER
+                && (station != Station.RACK || face.getAxis().isHorizontal()) || slot < STORAGE && (face == Direction.DOWN ? slot == OUTPUT || slot == LEFTOVER
                         : fed && slot >= INPUT && slot < FUEL || face != Direction.UP && (slot == FUEL || slot == TOOL))).toArray();
     }
 

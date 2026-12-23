@@ -293,7 +293,14 @@ def wood_smoker():
     e += [box(3.5, 3, 2.5, 12.5, 4, 12.5, "soot"), box(3.5, 24, 2.5, 12.5, 25, 12.5, "dark")]
     # firebox drawer below, smoking chamber above
     e += frame(2, 3, 14, 9, 1.6, 2.5, "oak", 1.2) + frame(2, 9, 14, 25, 1.6, 2.5, "oak", 1.2)
-    e += [box(x, y, 1.2, x + 0.8, y + 1.6, 1.6, "iron") for x in (2.2,) for y in (12, 21)]
+    # the chamber door: a framed pane, so what hangs inside shows, on two hinges with a latch across from them
+    e += frame(3.3, 10.3, 12.7, 23.7, 1.3, 1.9, "dark", 1.1) + [box(4.4, 16.5, 1.4, 11.6, 17.3, 1.85, "dark"),
+                                                              box(4.4, 11.4, 1.6, 11.6, 16.5, 1.7, "glass"), box(4.4, 17.3, 1.6, 11.6, 22.6, 1.7, "glass")]
+    e += [box(2.2, y, 1.1, 4.2, y + 1.4, 1.28, "iron") for y in (12, 20.6)]
+    e += [box(11.8, 16, 0.7, 12.5, 18, 1.28, "iron")]
+    # the firebox door: iron bars over the coals
+    e += frame(3.3, 4.3, 12.7, 7.7, 1.3, 1.9, "iron", 0.6) + [box(x, 4.9, 1.45, x + 0.5, 7.1, 1.75, "iron") for x in (5.1, 6.6, 8.1, 9.6, 11.1 - 0.3)]
+    e += [box(2.2, 5.4, 1.1, 3.8, 6.6, 1.28, "black"), box(11.9, 5.5, 0.8, 12.4, 6.5, 1.28, "black")]
     # pitched roof: two boards tipped 22.5 degrees, with the gable ends filled under them
     for z0, z1 in ((2.1, 2.9), (12.8, 13.8)):
         for k in range(6):

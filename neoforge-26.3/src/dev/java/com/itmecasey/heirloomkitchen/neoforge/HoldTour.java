@@ -148,6 +148,33 @@ public final class HoldTour {
         }
     }
 
+    /** Food put in through the block's own screen, as a player does it. */
+    private static void menu(String block) {
+        place(block, true, null, "tall");
+        then(10, () -> server(server -> {
+            var player = server.getPlayerList().getPlayers().get(0);
+            player.getInventory().setItem(9, stack("salami", 5));
+            player.getInventory().setItem(10, stack("apple_pie", 3));
+        }));
+        then(10, () -> {
+            Minecraft mc = Minecraft.getInstance();
+            mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(
+                    new Vec3(0.5, y + 0.5, 4.1), net.minecraft.core.Direction.NORTH, new net.minecraft.core.BlockPos(0, y, 4), false));
+        });
+        then(20, () -> {
+            Minecraft mc = Minecraft.getInstance();
+            var menu = mc.player.containerMenu;
+            for (var slot : List.copyOf(menu.slots)) {
+                if (slot.container == mc.player.getInventory() && slot.hasItem()) {
+                    mc.gameMode.handleContainerInput(menu.containerId, slot.index, 0, net.minecraft.world.inventory.ContainerInput.QUICK_MOVE, mc.player);
+                }
+            }
+        });
+        then(10, () -> shot("menu_" + block + "_screen"));
+        then(2, () -> Minecraft.getInstance().player.closeContainer());
+        then(20, () -> shot("menu_" + block));
+    }
+
     private static void butcher() {
         place("butcher_block", false, null, "top");
         then(15, () -> shot("butcher_0_empty"));
@@ -229,6 +256,17 @@ public final class HoldTour {
         station("smoker", "wood_smoker", true, null, "tall", null, "minecraft:coal");
         station("still", "still", false, null, "top", null, "minecraft:coal");
         station("rack", "aging_rack", true, null, "tall", null, null);
+        then(10, () -> server(server -> {
+            for (int i = 0; i < Station.RACK.storage; i++) {
+                station(server).setItem(KitchenBlockEntity.STORAGE + i, stack(new String[] {"cheddar_wheel", "salami", "gouda", "brie_wheel",
+                    "prosciutto", "stilton", "edam_wheel", "parmesan", "swiss"}[i % 9], 1 + i % 3));
+            }
+        }));
+        then(20, () -> shot("rack_3_storage"));
+        then(2, () -> look(new Vec3(2.0, y + 2.1, 2.6), new Vec3(0.5, y + 1.0, 4.5)));
+        then(15, () -> shot("rack_4_side"));
+        menu("aging_rack");
+        menu("larder");
         feast();
         storage("larder", "larder", true, "tall", new String[] {"beef_stew", "salt_jar", "cheddar", "salami", "apple_pie", "butter",
             "flour_sack", "cheddar_wheel", "red_wine", "cumin_jar", "cheesecake", "pretzel", "minecraft:apple"});

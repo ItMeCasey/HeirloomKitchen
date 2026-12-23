@@ -228,7 +228,7 @@ final class SlicedSelfTest {
     private static void onlyFoodOnPlates() {
         for (String vessel : List.of("plate", "empty_stew_bowl")) {
             List<String> taken = new ArrayList<>();
-            for (String thing : List.of("plate", "empty_stew_bowl", "empty_mug", "mashed_potatoes", "garden_salad", "roast_chicken",
+            for (String thing : List.of("plate", "empty_stew_bowl", "empty_mug", "mashed_potatoes", "garden_salad", "harvest_feast", "butter", "roast_chicken",
                     "mushroom_soup", "strawberry_jam", "minecraft:mushroom_stew", "minecraft:milk_bucket", "minecraft:bowl")) {
                 ItemStack made = craft(stack(vessel), stack("minecraft:apple"), stack(thing));
                 if (made.has(KitchenContent.MEAL.get())) {

@@ -36,7 +36,7 @@ import net.minecraft.world.phys.Vec3;
 public final class StationRenderer implements BlockEntityRenderer<KitchenBlockEntity, StationRenderer.State> {
     private static final float STROKE_TICKS = 12.0F;
     /** The most items drawn for one station, piles included. */
-    private static final int LIMIT = 48;
+    private static final int LIMIT = 72;
 
     /** One item to draw, placed in the block's own space after it has been turned to face the player. */
     private record Shown(ItemStackRenderState look, float x, float y, float z, float scale, boolean flat) {
