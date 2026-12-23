@@ -1,0 +1,36 @@
+{
+ "whisk": {
+  "whisk": 0.3
+ },
+ "churn": {
+  "churn": 0.48
+ },
+ "press": {
+  "press": 0.86
+ },
+ "mortar": {
+  "mortar": 0.57
+ },
+ "chop": {
+  "chop1": 0.92,
+  "chop2": 0.92
+ },
+ "chop_board": {
+  "chop_board": 1.0
+ },
+ "cheese_cut": {
+  "cheese_cut": 0.68
+ },
+ "stove": {
+  "stove": 0.3
+ },
+ "grill": {
+  "grill": 0.3
+ },
+ "still": {
+  "still": 0.55
+ },
+ "smoker": {
+  "smoker": 0.32
+ }
+}

@@ -11,7 +11,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 
-/** The mod's sound events. assets sounds.json plays each with Minecraft's own sounds, pitched. */
+/** The mod's sound events. sounds.json, from scripts/gen_data.py, gives each its own clips. */
 public final class KitchenSounds {
     /** Every event by its name in sounds.json. */
     public static final Map<String, Supplier<SoundEvent>> ALL = new LinkedHashMap<>();
@@ -41,7 +41,7 @@ public final class KitchenSounds {
             }
             case GRILL -> {
                 id = "grill";
-                every = 40;
+                every = 50;
             }
             case STILL -> {
                 id = "still";

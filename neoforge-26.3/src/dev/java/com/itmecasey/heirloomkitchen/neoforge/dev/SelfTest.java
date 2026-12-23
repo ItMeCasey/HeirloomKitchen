@@ -38,7 +38,7 @@ public final class SelfTest {
         System.out.println("SELFTEST " + (ok ? "PASS " : "FAIL ") + name);
     }
 
-    /** Every event is registered, has a subtitle, and names only sounds Minecraft has. */
+    /** Every event is registered, has a subtitle, and every clip it names is in the mod. */
     private static void sounds() throws java.io.IOException {
         JsonObject events = asset("sounds.json");
         JsonObject lang = asset("lang/en_us.json");
@@ -49,11 +49,11 @@ public final class SelfTest {
             if (ok) {
                 for (var entry : events.getAsJsonObject(name).getAsJsonArray("sounds")) {
                     JsonObject part = entry.getAsJsonObject();
-                    ok &= part.get("type").getAsString().equals("event")
-                            && BuiltInRegistries.SOUND_EVENT.containsKey(Identifier.parse(part.get("name").getAsString()));
+                    ok &= SelfTest.class.getResource("/assets/" + ModInfo.ID + "/sounds/"
+                            + Identifier.parse(part.get("name").getAsString()).getPath() + ".ogg") != null;
                 }
             }
-            check("sound " + name + " is registered and plays Minecraft's own", ok);
+            check("sound " + name + " is registered and its clips are in the mod", ok);
         });
     }
 

@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
-Updated: 2026-12-22
-Summary: Built on NeoForge 26.3 and approved by Casey; banners, listing and gallery are ready; the CurseForge project is made, the wiki is live and CI is green; sounds are in, built from Minecraft's own; the first beta is left.
+Updated: 2026-12-23
+Summary: Built on NeoForge 26.3 and approved by Casey; banners, listing and gallery are ready; the CurseForge project is made, the wiki is live and CI is green; sounds are in; the first beta is left.
 Spend: none
 
 ## Artwork
@@ -31,7 +31,7 @@ Spend: none
 - [ ] Casey has looked at the shown contents in game (w:1)
 - [x] Smoker doors, eighteen storage places on the aging rack shown on all five shelves, harvest feast and butter kept off plates (w:2)
 - [x] Cheese wheels look different with one, two and three quarters cut (w:1)
-- [x] Sounds: our own events playing Minecraft's sounds, pitched, for hand tools, cutting and working stations (w:2)
+- [x] Sounds: our own clips, picked by Casey, for hand tools, cutting and working stations (w:2)
 
 ## Branding and listing
 - [x] Banners, CurseForge description and listing kit (w:2)
