@@ -138,6 +138,9 @@ public final class KitchenSelfTest {
     private static boolean leftOut(JsonObject recipe) {
         var conditions = recipe.getAsJsonArray("neoforge:conditions");
         return conditions != null && conditions.asList().stream().anyMatch(condition -> {
+            if (condition.getAsJsonObject().get("type").getAsString().equals("heirloomkitchen:easy_recipes")) {
+                return !Settings.easyRecipes.get();
+            }
             String tag = condition.getAsJsonObject().getAsJsonObject("value").get("tag").getAsString();
             return !BuiltInRegistries.ITEM.getTagOrEmpty(TagKey.create(Registries.ITEM, Identifier.parse(tag))).iterator().hasNext();
         });

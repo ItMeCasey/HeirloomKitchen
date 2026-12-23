@@ -16,12 +16,10 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.ShapelessRecipe;
-import net.minecraft.world.item.crafting.display.RecipeDisplay;
-import net.minecraft.world.level.Level;
 
 /**
  * Datapack type {@code heirloomkitchen:shapeless}: a shapeless recipe whose dish takes the average grade of its
- * ingredients. One marked {@code easy} only works with the easy recipes option.
+ * ingredients. One marked {@code easy} carries the easy recipes load condition.
  */
 public final class KitchenShapeless extends ShapelessRecipe {
     private final boolean easy;
@@ -65,30 +63,6 @@ public final class KitchenShapeless extends ShapelessRecipe {
     @Override
     public RecipeSerializer<ShapelessRecipe> getSerializer() {
         return KitchenContent.SHAPELESS_SERIALIZER.get();
-    }
-
-    /** Whether the grid takes this recipe now: an easy one only with the option on. */
-    public boolean active() {
-        if (!easy) {
-            return true;
-        }
-        try {
-            return Settings.easyRecipes.get();
-        } catch (IllegalStateException e) {
-            // recipes are read once before the server's config file is
-            return false;
-        }
-    }
-
-    @Override
-    public boolean matches(CraftingInput input, Level level) {
-        return active() && super.matches(input, level);
-    }
-
-    /** What the recipe book and recipe viewers list; nothing while the grid would not take it. */
-    @Override
-    public List<RecipeDisplay> display() {
-        return active() ? super.display() : List.of();
     }
 
     @Override

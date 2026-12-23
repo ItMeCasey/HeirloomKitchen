@@ -56,7 +56,6 @@ public final class Sliced {
 
     private static java.lang.ref.WeakReference<RecipeManager> read = new java.lang.ref.WeakReference<>(null);
     private static List<Ingredient> wanted = List.of();
-    private static boolean readEasy;
 
     /**
      * Whether any loaded recipe takes this food sliced, so there is a reason to cut it. Worked out from the recipes
@@ -64,12 +63,10 @@ public final class Sliced {
      */
     public static boolean used(MinecraftServer server, ItemStack food) {
         RecipeManager manager = server.getRecipeManager();
-        boolean easy = Settings.easyRecipes.get();
         // a reload makes a new recipe manager
-        if (read.get() != manager || readEasy != easy) {
-            wanted = takingSlices(manager, easy);
+        if (read.get() != manager) {
+            wanted = takingSlices(manager);
             read = new java.lang.ref.WeakReference<>(manager);
-            readEasy = easy;
         }
         ItemStack sliced = of(food);
         return wanted.stream().anyMatch(ingredient -> ingredient.test(sliced));
@@ -77,12 +74,12 @@ public final class Sliced {
 
     /** Every ingredient, of any recipe, that some sliced food could fill. */
     @SuppressWarnings("deprecation")
-    private static List<Ingredient> takingSlices(RecipeManager manager, boolean easy) {
+    private static List<Ingredient> takingSlices(RecipeManager manager) {
         List<Ingredient> found = new ArrayList<>();
         for (RecipeHolder<?> holder : manager.getRecipes()) {
             List<Ingredient> parts = switch (holder.value()) {
                 case CookingRecipe made -> made.ingredients().stream().map(CookingRecipe.Counted::ingredient).toList();
-                case KitchenShapeless made -> made.easy() && !easy ? List.of() : made.parts();
+                case KitchenShapeless made -> made.parts();
                 case Recipe<?> other -> other.placementInfo().ingredients();
             };
             parts.stream().filter(part -> SlicedIngredient.inside(part) != null

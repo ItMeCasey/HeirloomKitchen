@@ -66,6 +66,8 @@ public final class KitchenContent {
                 });
         COOKING_SERIALIZER = BarelyCoreRegistrations.register(ModInfo.ID, Registries.RECIPE_SERIALIZER, "cooking",
                 name -> new RecipeSerializer<>(CookingRecipe.CODEC, CookingRecipe.STREAM_CODEC));
+        BarelyCoreRegistrations.register(ModInfo.ID, net.neoforged.neoforge.registries.NeoForgeRegistries.Keys.CONDITION_CODECS, "easy_recipes",
+                id -> EasyRecipesCondition.CODEC);
         SHAPELESS_SERIALIZER = BarelyCoreRegistrations.register(ModInfo.ID, Registries.RECIPE_SERIALIZER, "shapeless",
                 name -> KitchenShapeless.serializer());
         BarelyCoreRegistrations.register(ModInfo.ID, Registries.CONTEXT_INT_PROVIDER_TYPE, "config", name -> ConfigNumber.CODEC);

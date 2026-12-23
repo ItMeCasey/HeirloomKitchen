@@ -74,8 +74,13 @@ public final class Settings {
 
     static void register() {
         var b = BarelyCoreConfigs.builder(ModInfo.ID, BarelyCoreConfigs.Side.SYNCED, ModInfo.ID + "-server.toml");
+        // one value for the whole game: it decides which recipes load, which happens before a world's own settings are read
+        var game = BarelyCoreConfigs.builder(ModInfo.ID, BarelyCoreConfigs.Side.LOCAL, ModInfo.ID + "-common.toml");
+        game.push("cooking");
+        easyRecipes = game.comment("Recipes made with a prep tool also craft in a crafting grid, keeping the tool").define("easyRecipes", false);
+        game.pop();
+        game.register();
         b.push("cooking");
-        easyRecipes = b.comment("Recipes made with a prep tool also craft in a crafting grid, keeping the tool").define("easyRecipes", false);
         fuelPerBatch = b.comment("Burn time one batch uses; coal burns 1600, so 200 gives eight batches").define("fuelPerBatch", 200, 1, 100000);
         iceDays = b.comment("Days one block of ice lasts in the ice box").define("iceDays", 1.0, 0.001, 1000.0);
         sliceChops = b.comment("Knife strokes to slice a food on the butcher block").define("sliceChops", 4, 1, 16);

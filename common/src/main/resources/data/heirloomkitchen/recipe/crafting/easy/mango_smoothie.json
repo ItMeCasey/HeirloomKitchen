@@ -1,6 +1,9 @@
 {
  "neoforge:conditions": [
   {
+   "type": "heirloomkitchen:easy_recipes"
+  },
+  {
    "type": "neoforge:not",
    "value": {
     "type": "neoforge:tag_empty",

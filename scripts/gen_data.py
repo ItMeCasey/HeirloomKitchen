@@ -206,10 +206,13 @@ class Data:
         if value["type"] == f"{ID}:shapeless":
             # an ingredient only another mod supplies: without it the recipe is not loaded
             tags = sorted({t for i in value["ingredients"] for t in tags_in(i)})
-            if tags:
+            conditions = [{"type": "neoforge:not", "value": {"type": "neoforge:tag_empty", "tag": t}} for t in tags]
+            if value.get("easy"):
+                conditions.insert(0, {"type": f"{ID}:easy_recipes"})
+            elif tags:
                 self.gated.add(value["result"]["id"])
-                value = {"neoforge:conditions": [{"type": "neoforge:not", "value": {"type": "neoforge:tag_empty", "tag": t}}
-                                                 for t in tags], **value}
+            if conditions:
+                value = {"neoforge:conditions": conditions, **value}
         write(self.root / ID / "recipe" / f"{path}.json", value)
 
     def tag(self, path, values, namespace=ID, registry="item"):
