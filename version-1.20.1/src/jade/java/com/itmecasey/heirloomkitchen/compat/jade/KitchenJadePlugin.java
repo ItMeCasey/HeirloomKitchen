@@ -28,7 +28,7 @@ public class KitchenJadePlugin implements IWailaPlugin {
         @Override
         public void appendServerData(CompoundTag data, BlockAccessor accessor) {
             for (LookAt.Row row : LookAt.block(accessor.getLevel(), accessor.getPosition(), accessor.getBlockEntity())) {
-                data.putString(KEY, row.text().getString());
+                data.putString(KEY, Component.Serializer.toJson(row.text()));
                 data.putInt(KEY + "Percent", Math.round(row.fraction() * 100));
             }
         }
@@ -46,7 +46,8 @@ public class KitchenJadePlugin implements IWailaPlugin {
         public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
             CompoundTag data = accessor.getServerData();
             if (data.contains(KEY)) {
-                tooltip.add(Component.literal(data.getString(KEY) + " " + data.getInt(KEY + "Percent") + "%"));
+                tooltip.add(Component.empty().append(Component.Serializer.fromJson(data.getString(KEY)))
+                        .append(" " + data.getInt(KEY + "Percent") + "%"));
             }
         }
 

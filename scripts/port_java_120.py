@@ -20,6 +20,8 @@ DATA = {'GRADE': ('Integer', 'Codec.intRange(1, 5)'), 'SEASONED': ('Boolean', 'C
         'MEAL': ('Meal', 'Meal.CODEC'), 'SOURCE': ('ResourceLocation', 'ResourceLocation.CODEC')}
 
 CALLS = [
+    ('Component.Serializer.toJson(row.text(), accessor.getLevel().registryAccess())', 'Component.Serializer.toJson(row.text())'),
+    ('Component.Serializer.fromJson(data.getString(KEY), accessor.getLevel().registryAccess())', 'Component.Serializer.fromJson(data.getString(KEY))'),
     ('Comparison.compareData(stack -> stack.get(KitchenContent.MEAL.get()))', 'Comparison.compareNbt()'),
     ('Comparison.compareData(stack -> Sliced.source(stack.getItemStack()))', 'Comparison.compareNbt()'),
     ('CraftingInput.of(', 'com.itmecasey.heirloomkitchen.dev.DevGrid.of('),

@@ -8,7 +8,8 @@ import java.nio.file.Path;
 import org.slf4j.LoggerFactory;
 
 /**
- * With KubeJS installed, helper scripts put the API ModJS scripts get in {@code global.HeirloomKitchen}. Nothing here is
+ * With KubeJS installed, helper scripts put the API ModJS scripts get in {@code global.HeirloomKitchen} for startup scripts
+ * and in {@code HeirloomKitchen} for server scripts. Nothing here is
  * compiled against KubeJS.
  */
 public final class KubeJsBridge {
@@ -45,12 +46,15 @@ public final class KubeJsBridge {
     private static void helper(Path gameDir, String folder, String method) {
         Path file = gameDir.resolve("kubejs").resolve(folder).resolve("heirloomkitchen.js");
         try {
-            if (!Files.exists(file)) {
+            String load = "Java.loadClass('" + KubeJsBridge.class.getName() + "')." + method + "()\n";
+            String head = "// priority: 1000000\n// Written by Heirloom Kitchen; never overwritten.\n";
+            // server scripts cannot assign to global, so they get the name itself, as ModJS scripts do
+            boolean server = folder.equals("server_scripts");
+            String broken = head + "global.HeirloomKitchen = " + load;
+            if (!Files.exists(file) || server && Files.readString(file, StandardCharsets.UTF_8).equals(broken)) {
                 Files.createDirectories(file.getParent());
                 // the priority makes it load before the scripts that add listeners
-                Files.writeString(file, "// priority: 1000000\n// Written by Heirloom Kitchen; never overwritten.\n"
-                        + "global.HeirloomKitchen = Java.loadClass('" + KubeJsBridge.class.getName() + "')." + method + "()\n",
-                        StandardCharsets.UTF_8);
+                Files.writeString(file, head + (server ? "const HeirloomKitchen = " : "global.HeirloomKitchen = ") + load, StandardCharsets.UTF_8);
             }
         } catch (IOException e) {
             LoggerFactory.getLogger("Heirloom Kitchen").warn("Could not write the KubeJS helper script: {}", e.toString());

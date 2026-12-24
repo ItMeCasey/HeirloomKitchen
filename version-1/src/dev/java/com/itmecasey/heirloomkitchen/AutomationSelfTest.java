@@ -58,6 +58,9 @@ final class AutomationSelfTest {
     private static BlockPos place(String block) {
         HOPPERS.clear();
         BlockPos pos = new BlockPos(20 + site++ * 6, 232, 10);
+        // what an earlier run of this test left on the ground is not this run's
+        level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(pos).inflate(3))
+                .forEach(net.minecraft.world.entity.Entity::discard);
         for (BlockPos each : BlockPos.betweenClosed(pos.offset(-1, -1, 0), pos.offset(1, 2, 0))) {
             level.setBlockAndUpdate(each, Blocks.AIR.defaultBlockState());
         }
