@@ -168,7 +168,7 @@ public final class KitchenBlockEntity extends SyncedContainerBlockEntity impleme
                     int more = best == null ? 1 : made.units() * 2 + (made.tool().isPresent() ? 1 : 0)
                             - best.value().units() * 2 - (best.value().tool().isPresent() ? 1 : 0);
                     // two recipes can ask for the same things; recipes come in no set order here, so the lower name wins
-                    if (more < 0 || more == 0 && holder.id().compareNamespaced(best.id()) > 0) {
+                    if (more < 0 || more == 0 && holder.id().toString().compareTo(best.id().toString()) > 0) {
                         continue;
                     }
                     @SuppressWarnings("unchecked")

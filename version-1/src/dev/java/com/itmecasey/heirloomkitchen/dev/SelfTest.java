@@ -23,12 +23,23 @@ import net.minecraft.server.MinecraftServer;
 /** Headless self test: runs on a real server at startup, prints SELFTEST lines and stops the server. Add a check per feature. */
 public final class SelfTest {
     private static int failures;
+    private static int ticks;
 
     private SelfTest() {
     }
 
     public static void install() {
-        BarelyCoreEvents.serverStarted(SelfTest::run);
+        // the test builds in these chunks; dropped items only show once they are loaded, so it waits a moment
+        BarelyCoreEvents.serverStarted(server -> {
+            for (int x = 0; x <= 24; x++) {
+                server.overworld().setChunkForced(x, 0, true);
+            }
+        });
+        BarelyCoreEvents.serverTick(server -> {
+            if (++ticks == 100) {
+                run(server);
+            }
+        });
     }
 
     private static void check(String name, boolean ok) {
@@ -64,6 +75,7 @@ public final class SelfTest {
     }
 
     private static void run(MinecraftServer server) {
+        DevTranslations.add();
         failures = 0;
         try {
             check("server started with " + ModInfo.ID + " loaded", server.overworld() != null);

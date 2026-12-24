@@ -39,7 +39,7 @@ public final class KitchenItems {
 
         @Override
         public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-            if (!Foods.all().get(id).drink() && !player.canEat(Settings.eatWhenFull.get())) {
+            if (!Foods.all().get(id).drink() && !player.canEat(com.itmecasey.heirloomkitchen.Settings.eatWhenFull.get())) {
                 return InteractionResultHolder.fail(player.getItemInHand(hand));
             }
             return super.use(level, player, hand);
@@ -71,7 +71,7 @@ public final class KitchenItems {
         @Override
         public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
             ItemStack stack = player.getItemInHand(hand);
-            if (Sliced.source(stack) == null || Meal.values(Sliced.whole(stack))[0] <= 0 || !player.canEat(Settings.eatWhenFull.get())) {
+            if (Sliced.source(stack) == null || Meal.values(Sliced.whole(stack))[0] <= 0 || !player.canEat(com.itmecasey.heirloomkitchen.Settings.eatWhenFull.get())) {
                 return InteractionResultHolder.pass(stack);
             }
             return super.use(level, player, hand);
@@ -128,7 +128,7 @@ public final class KitchenItems {
         @Override
         public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
             Meal meal = player.getItemInHand(hand).get(KitchenContent.MEAL.get());
-            if (meal == null || meal.kind() != Meal.Vessel.CUP && !player.canEat(Settings.eatWhenFull.get())) {
+            if (meal == null || meal.kind() != Meal.Vessel.CUP && !player.canEat(com.itmecasey.heirloomkitchen.Settings.eatWhenFull.get())) {
                 return InteractionResultHolder.fail(player.getItemInHand(hand));
             }
             return super.use(level, player, hand);
