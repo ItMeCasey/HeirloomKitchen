@@ -1,0 +1,25 @@
+{
+ "forge:condition": {
+  "type": "forge:and",
+  "values": [
+   {
+    "type": "heirloomkitchen:easy_recipes"
+   },
+   {
+    "type": "forge:item_exists",
+    "item": "heirloompastures:salt_block"
+   }
+  ]
+ },
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/salt_block",
+  "heirloomkitchen:mortar_and_pestle"
+ ],
+ "result": {
+  "id": "heirloomkitchen:salt",
+  "count": 4
+ }
+}

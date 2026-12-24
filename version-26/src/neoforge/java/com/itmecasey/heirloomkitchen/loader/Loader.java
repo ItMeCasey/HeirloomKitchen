@@ -1,5 +1,7 @@
 package com.itmecasey.heirloomkitchen.loader;
 
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.player.Player;
 import com.itmecasey.barelycore.api.registration.BarelyCoreRegistrations;
 import com.itmecasey.heirloomkitchen.ModInfo;
 import com.itmecasey.heirloomkitchen.neoforge.EasyRecipesCondition;
@@ -28,5 +30,10 @@ public final class Loader {
     /** The food ingredient inside a sliced one, or null. */
     public static Ingredient slicedOf(Ingredient ingredient) {
         return ingredient.getCustomIngredient() instanceof SlicedIngredient sliced ? sliced.of() : null;
+    }
+
+    /** What is kept on a player between visits. */
+    public static CompoundTag savedData(Player player) {
+        return player.getPersistentData();
     }
 }

@@ -1,0 +1,20 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:jar/cumin_jar"
+   ]
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:jar/cumin_jar",
+  "heirloomkitchen:empty_spice_jar"
+ ],
+ "result": {
+  "id": "heirloomkitchen:cumin_jar",
+  "count": 1
+ }
+}

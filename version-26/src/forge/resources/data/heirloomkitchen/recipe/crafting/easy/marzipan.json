@@ -1,0 +1,26 @@
+{
+ "forge:condition": {
+  "type": "forge:and",
+  "values": [
+   {
+    "type": "heirloomkitchen:easy_recipes"
+   },
+   {
+    "type": "forge:item_exists",
+    "item": "heirloomorchards:shelled_almond"
+   }
+  ]
+ },
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/shelled_almond",
+  "#heirloomkitchen:ing/sugar",
+  "heirloomkitchen:mortar_and_pestle"
+ ],
+ "result": {
+  "id": "heirloomkitchen:marzipan",
+  "count": 1
+ }
+}

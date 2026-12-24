@@ -14,7 +14,7 @@ public final class KitchenPortBlockEntity extends BlockEntity {
     }
 
     /** The station underneath, or null when there is none. */
-    KitchenBlockEntity station() {
+    public KitchenBlockEntity station() {
         return level != null && level.getBlockEntity(worldPosition.below()) instanceof KitchenBlockEntity block ? block : null;
     }
 }

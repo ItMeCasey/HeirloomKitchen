@@ -1,0 +1,37 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/cooked_beef"
+   ]
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/salsa"
+   ]
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/tortillas"
+   ]
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/tortillas",
+  {
+   "fabric:type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/cooked_beef"
+  },
+  "#heirloomkitchen:ing/salsa"
+ ],
+ "result": {
+  "id": "heirloomkitchen:taco",
+  "count": 1
+ }
+}

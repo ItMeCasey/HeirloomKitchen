@@ -1,0 +1,16 @@
+{
+ "forge:condition": {
+  "type": "forge:item_exists",
+  "item": "heirloomfields:ground_black_pepper"
+ },
+ "type": "heirloomkitchen:shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:jar/black_pepper_jar",
+  "heirloomkitchen:empty_spice_jar"
+ ],
+ "result": {
+  "id": "heirloomkitchen:black_pepper_jar",
+  "count": 1
+ }
+}

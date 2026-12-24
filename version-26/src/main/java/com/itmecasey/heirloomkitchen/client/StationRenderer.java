@@ -188,7 +188,7 @@ public final class StationRenderer implements BlockEntityRenderer<KitchenBlockEn
     }
 
     /** The two-block stations draw into their upper half. */
-    @Override
+    // NeoForge asks the renderer for this; the other loaders do not
     public AABB getRenderBoundingBox(KitchenBlockEntity block) {
         BlockPos pos = block.getBlockPos();
         return new AABB(pos.getX(), pos.getY(), pos.getZ(), pos.getX() + 1, pos.getY() + 2, pos.getZ() + 1);

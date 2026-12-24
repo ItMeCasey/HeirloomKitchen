@@ -1,0 +1,28 @@
+{
+ "forge:condition": {
+  "type": "forge:and",
+  "values": [
+   {
+    "type": "heirloomkitchen:easy_recipes"
+   },
+   {
+    "type": "forge:item_exists",
+    "item": "heirloompastures:sheep_milk_bottle"
+   }
+  ]
+ },
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/sheep_milk_bottle",
+  "#heirloomkitchen:ing/rennet",
+  "#heirloomkitchen:ing/salt",
+  "#heirloomkitchen:ing/salt",
+  "heirloomkitchen:cheese_press"
+ ],
+ "result": {
+  "id": "heirloomkitchen:young_pecorino_wheel",
+  "count": 1
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "forge:condition": {
+  "type": "heirloomkitchen:easy_recipes"
+ },
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  {
+   "type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/cabbage"
+  },
+  {
+   "type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/carrot"
+  },
+  "#heirloomkitchen:ing/mayonnaise",
+  "heirloomkitchen:mixing_bowl",
+  "heirloomkitchen:whisk"
+ ],
+ "result": {
+  "id": "heirloomkitchen:coleslaw",
+  "count": 1
+ }
+}

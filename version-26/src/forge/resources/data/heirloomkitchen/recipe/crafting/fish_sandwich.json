@@ -1,0 +1,20 @@
+{
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  {
+   "type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/bread"
+  },
+  {
+   "type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/cooked_any_fish"
+  },
+  "#heirloomkitchen:ing/mayonnaise"
+ ],
+ "result": {
+  "id": "heirloomkitchen:fish_sandwich",
+  "count": 1
+ }
+}

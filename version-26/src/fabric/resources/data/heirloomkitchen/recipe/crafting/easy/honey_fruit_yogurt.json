@@ -1,0 +1,39 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "heirloomkitchen:easy_recipes"
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/any_fruit"
+   ]
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/honey"
+   ]
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/yogurt"
+   ]
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/yogurt",
+  "#heirloomkitchen:ing/honey",
+  "#heirloomkitchen:ing/any_fruit",
+  "heirloomkitchen:mixing_bowl",
+  "heirloomkitchen:whisk"
+ ],
+ "result": {
+  "id": "heirloomkitchen:honey_fruit_yogurt",
+  "count": 1
+ }
+}

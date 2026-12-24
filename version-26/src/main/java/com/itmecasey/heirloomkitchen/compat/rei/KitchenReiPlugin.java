@@ -26,14 +26,12 @@ import me.shedaniel.rei.api.common.display.basic.BasicDisplay;
 import me.shedaniel.rei.api.common.entry.EntryIngredient;
 import me.shedaniel.rei.api.common.util.EntryIngredients;
 import me.shedaniel.rei.api.common.util.EntryStacks;
-import me.shedaniel.rei.forge.REIPluginClient;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 
 /** REI: the station recipes, and hiding what cannot be had. REI finds this class by its annotation. */
-@REIPluginClient
 public class KitchenReiPlugin implements REIClientPlugin {
     private static CategoryIdentifier<PageDisplay> id(String station) {
         return CategoryIdentifier.of(Pages.category(station));

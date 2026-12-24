@@ -1,0 +1,20 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:jar/paprika_jar"
+   ]
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:jar/paprika_jar",
+  "heirloomkitchen:empty_spice_jar"
+ ],
+ "result": {
+  "id": "heirloomkitchen:paprika_jar",
+  "count": 1
+ }
+}

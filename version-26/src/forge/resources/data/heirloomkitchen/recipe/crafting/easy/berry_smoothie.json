@@ -1,0 +1,20 @@
+{
+ "forge:condition": {
+  "type": "heirloomkitchen:easy_recipes"
+ },
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/strawberry",
+  "#heirloomkitchen:ing/blueberry",
+  "#heirloomkitchen:ing/yogurt",
+  "#heirloomkitchen:ing/empty_glass",
+  "heirloomkitchen:mixing_bowl",
+  "heirloomkitchen:whisk"
+ ],
+ "result": {
+  "id": "heirloomkitchen:berry_smoothie",
+  "count": 1
+ }
+}

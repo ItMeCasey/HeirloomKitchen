@@ -1,0 +1,18 @@
+{
+ "forge:condition": {
+  "type": "heirloomkitchen:easy_recipes"
+ },
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/porkchop",
+  "#heirloomkitchen:ing/dried_herbs",
+  "#heirloomkitchen:ing/salt",
+  "#heirloomkitchen:knives"
+ ],
+ "result": {
+  "id": "heirloomkitchen:pork_sausages",
+  "count": 1
+ }
+}

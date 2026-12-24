@@ -1,0 +1,33 @@
+{
+ "forge:condition": {
+  "type": "forge:and",
+  "values": [
+   {
+    "type": "heirloomkitchen:easy_recipes"
+   },
+   {
+    "type": "forge:item_exists",
+    "item": "heirloomorchards:banana_bunch"
+   },
+   {
+    "type": "forge:item_exists",
+    "item": "heirloomorchards:mango"
+   }
+  ]
+ },
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/mango",
+  "#heirloomkitchen:ing/banana_bunch",
+  "#heirloomkitchen:ing/yogurt",
+  "#heirloomkitchen:ing/empty_glass",
+  "heirloomkitchen:mixing_bowl",
+  "heirloomkitchen:whisk"
+ ],
+ "result": {
+  "id": "heirloomkitchen:mango_smoothie",
+  "count": 1
+ }
+}

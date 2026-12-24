@@ -1,0 +1,18 @@
+{
+ "forge:condition": {
+  "type": "heirloomkitchen:easy_recipes"
+ },
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/goat_cheese",
+  "#heirloomkitchen:ing/dried_herbs",
+  "heirloomkitchen:mixing_bowl",
+  "heirloomkitchen:whisk"
+ ],
+ "result": {
+  "id": "heirloomkitchen:herbed_goat_cheese",
+  "count": 1
+ }
+}

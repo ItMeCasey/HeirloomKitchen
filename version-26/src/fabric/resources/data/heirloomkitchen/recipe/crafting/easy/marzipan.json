@@ -1,0 +1,31 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "heirloomkitchen:easy_recipes"
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/shelled_almond"
+   ]
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/sugar"
+   ]
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/shelled_almond",
+  "#heirloomkitchen:ing/sugar",
+  "heirloomkitchen:mortar_and_pestle"
+ ],
+ "result": {
+  "id": "heirloomkitchen:marzipan",
+  "count": 1
+ }
+}

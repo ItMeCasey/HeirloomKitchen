@@ -1,0 +1,27 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "counter",
+ "ingredients": [
+  {
+   "ingredient": {
+    "type": "heirloomkitchen:sliced",
+    "of": "#heirloomkitchen:ing/cucumber"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/yogurt",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/mint",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:cucumber_salad",
+  "count": 1
+ },
+ "time": "whisk",
+ "tool": "heirloomkitchen:mixing_bowl"
+}

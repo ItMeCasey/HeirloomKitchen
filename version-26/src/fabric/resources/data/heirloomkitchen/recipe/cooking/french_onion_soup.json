@@ -1,0 +1,29 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "oven",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/onion_soup",
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "fabric:type": "heirloomkitchen:sliced",
+    "of": "#heirloomkitchen:ing/bread"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "fabric:type": "heirloomkitchen:sliced",
+    "of": "#heirloomkitchen:ing/gruyere"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:french_onion_soup",
+  "count": 1
+ },
+ "time": "oven"
+}

@@ -1,0 +1,24 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "heirloomkitchen:easy_recipes"
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/grinding_pepper"
+   ]
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/grinding_pepper",
+  "heirloomkitchen:mortar_and_pestle"
+ ],
+ "result": {
+  "id": "heirloomkitchen:paprika",
+  "count": 1
+ }
+}

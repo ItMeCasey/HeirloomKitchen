@@ -21,7 +21,7 @@ public abstract class SyncedContainerBlockEntity extends BaseContainerBlockEntit
 
     /** How long this stack burns, in ticks; 0 when it is no fuel. */
     protected int burnTime(ServerLevel level, ItemStack stack) {
-        return ResolvableInt.getFromItem(stack, DataComponents.COOKING_FUEL, CookingFuel::burnTime, getLootContext(level, stack), 0);
+        return ResolvableInt.getFromItem(stack, DataComponents.COOKING_FUEL, CookingFuel::burnTime, getLootContext(level), 0);
     }
 
     @Override

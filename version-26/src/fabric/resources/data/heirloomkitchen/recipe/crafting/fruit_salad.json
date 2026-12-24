@@ -1,0 +1,31 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/any_fruit"
+   ]
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  {
+   "fabric:type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/any_fruit"
+  },
+  {
+   "fabric:type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/any_fruit"
+  },
+  {
+   "fabric:type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/any_fruit"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:fruit_salad",
+  "count": 1
+ }
+}

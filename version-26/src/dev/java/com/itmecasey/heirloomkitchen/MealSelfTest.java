@@ -1,5 +1,6 @@
 package com.itmecasey.heirloomkitchen;
 
+import com.itmecasey.heirloomkitchen.dev.DevPlayers;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiConsumer;
@@ -95,9 +96,9 @@ public final class MealSelfTest {
                 "minecraft:apple").isEmpty());
         check.accept("a stick is no food", craft(level, "plate", "minecraft:stick").isEmpty());
 
-        ItemStack left = plate.copy().finishUsingItem(level, net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(level));
+        ItemStack left = plate.copy().finishUsingItem(level, DevPlayers.minecraft(level));
         check.accept("eating it leaves the plate", is(left, "plate"));
-        var player = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(level);
+        var player = DevPlayers.minecraft(level);
         player.removeAllEffects();
         player.getFoodData().setFoodLevel(0);
         Buffs.eatMeal(player, bowl);
@@ -132,14 +133,16 @@ public final class MealSelfTest {
             check.accept("and has its name: " + given.getHoverName().getString(),
                     given.getHoverName().getString().equals(one.getHoverName().getString())
                             && given.get(KitchenContent.MEAL.get()).lines(given).size() == 3);
-            var ops = RegistryOps.create(com.mojang.serialization.JsonOps.INSTANCE, level.registryAccess());
-            var json = com.google.gson.JsonParser.parseString("{\"neoforge:ingredient_type\":\"neoforge:components\","
-                    + "\"items\":\"heirloomkitchen:meal_plate\",\"components\":{\"heirloomkitchen:meal\":{\"vessel\":"
-                    + "\"heirloomkitchen:plate\",\"foods\":[\"minecraft:baked_potato\",\"minecraft:carrot\","
-                    + "\"minecraft:cooked_beef\"]}}}");
-            Ingredient wanted = Ingredient.CODEC.parse(ops, json).getOrThrow();
-            check.accept("a recipe ingredient matches that plate and no other",
-                    wanted.test(one) && !wanted.test(craft(level, "plate", "minecraft:cooked_beef")));
+            // Forge has no ingredient that reads item components, so no recipe can ask for one meal there
+            if (DevPlayers.PLATE_INGREDIENT != null) {
+                var ops = RegistryOps.create(com.mojang.serialization.JsonOps.INSTANCE, level.registryAccess());
+                var json = com.google.gson.JsonParser.parseString("{" + DevPlayers.PLATE_INGREDIENT
+                        + ",\"components\":{\"heirloomkitchen:meal\":{\"vessel\":\"heirloomkitchen:plate\",\"foods\":["
+                        + "\"minecraft:baked_potato\",\"minecraft:carrot\",\"minecraft:cooked_beef\"]}}}");
+                Ingredient wanted = Ingredient.CODEC.parse(ops, json).getOrThrow();
+                check.accept("a recipe ingredient matches that plate and no other",
+                        wanted.test(one) && !wanted.test(craft(level, "plate", "minecraft:cooked_beef")));
+            }
         } catch (com.mojang.brigadier.exceptions.CommandSyntaxException e) {
             check.accept("a plate written for /give parses: " + e.getMessage(), false);
         }

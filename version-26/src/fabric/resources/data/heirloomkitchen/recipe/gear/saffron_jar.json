@@ -1,0 +1,20 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:jar/saffron_jar"
+   ]
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:jar/saffron_jar",
+  "heirloomkitchen:empty_spice_jar"
+ ],
+ "result": {
+  "id": "heirloomkitchen:saffron_jar",
+  "count": 1
+ }
+}

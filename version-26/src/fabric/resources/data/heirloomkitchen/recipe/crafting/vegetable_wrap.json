@@ -1,0 +1,47 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/cucumber"
+   ]
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/hummus"
+   ]
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/lettuce"
+   ]
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/tortillas"
+   ]
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/tortillas",
+  {
+   "fabric:type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/lettuce"
+  },
+  {
+   "fabric:type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/cucumber"
+  },
+  "#heirloomkitchen:ing/hummus"
+ ],
+ "result": {
+  "id": "heirloomkitchen:vegetable_wrap",
+  "count": 1
+ }
+}

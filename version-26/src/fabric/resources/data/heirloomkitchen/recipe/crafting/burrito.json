@@ -1,0 +1,44 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/beans"
+   ]
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/cooked_beef"
+   ]
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/rice"
+   ]
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/tortillas"
+   ]
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/tortillas",
+  "#heirloomkitchen:ing/rice",
+  "#heirloomkitchen:ing/beans",
+  {
+   "fabric:type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/cooked_beef"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:burrito",
+  "count": 1
+ }
+}

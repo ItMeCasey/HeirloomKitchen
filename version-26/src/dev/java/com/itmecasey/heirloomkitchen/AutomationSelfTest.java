@@ -1,5 +1,6 @@
 package com.itmecasey.heirloomkitchen;
 
+import com.itmecasey.heirloomkitchen.dev.DevPlayers;
 import com.itmecasey.barelycore.api.compat.BarelyCoreItemStorage;
 import com.itmecasey.barelycore.api.compat.BarelyCoreTransfers;
 import java.util.ArrayList;
@@ -283,7 +284,8 @@ final class AutomationSelfTest {
         oven.setItem(KitchenBlockEntity.LEFTOVER, stack("minecraft:bucket", 1));
         check.accept("a pipe takes the result and the container from below only", drain(pos, Direction.UP) == 0
                 && drain(pos, Direction.NORTH) == 0 && drain(pos, Direction.DOWN) == 3);
-        check.accept("there is no storage without a face", BarelyCoreTransfers.items(level, pos, null) == null);
+        check.accept("there is no storage without a face",
+                !DevPlayers.FACELESS_CLOSED || BarelyCoreTransfers.items(level, pos, null) == null);
 
         pos = place("larder");
         BarelyCoreItemStorage upper = BarelyCoreTransfers.items(level, pos.above(), Direction.NORTH);

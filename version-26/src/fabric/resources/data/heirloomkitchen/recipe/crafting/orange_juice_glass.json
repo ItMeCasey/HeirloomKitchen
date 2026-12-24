@@ -1,0 +1,28 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/empty_glass"
+   ]
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/orange"
+   ]
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/orange",
+  "#heirloomkitchen:ing/orange",
+  "#heirloomkitchen:ing/empty_glass"
+ ],
+ "result": {
+  "id": "heirloomkitchen:orange_juice_glass",
+  "count": 1
+ }
+}

@@ -1,5 +1,6 @@
 package com.itmecasey.heirloomkitchen;
 
+import com.itmecasey.heirloomkitchen.loader.Loader;
 import com.itmecasey.heirloomkitchen.ModInfo;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -119,7 +120,7 @@ public final class Spoilage {
                     && player.getBlockY() < level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, player.getBlockX(), player.getBlockZ()) - 4;
             // once per step, so carried food still stacks
             if (underground) {
-                var data = player.getPersistentData();
+                var data = Loader.savedData(player);
                 long saved = data.getLongOr(ModInfo.ID + "_cellar", 0L) + Math.round(20 * (1 - Settings.undergroundRate.get()));
                 if (saved >= step()) {
                     slowed = step();

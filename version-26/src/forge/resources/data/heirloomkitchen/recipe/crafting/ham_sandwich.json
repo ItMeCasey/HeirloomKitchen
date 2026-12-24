@@ -1,0 +1,23 @@
+{
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  {
+   "type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/bread"
+  },
+  {
+   "type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/cooked_porkchop"
+  },
+  {
+   "type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/lettuce"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:ham_sandwich",
+  "count": 1
+ }
+}

@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "com.itmecasey.heirloomkitchen.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [],
+  "client": [
+    "ItemModelsAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

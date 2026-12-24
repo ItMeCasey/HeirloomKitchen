@@ -1,0 +1,34 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/any_nut"
+   ]
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/chocolate_bar"
+   ]
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/raisins"
+   ]
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/any_nut",
+  "#heirloomkitchen:ing/raisins",
+  "#heirloomkitchen:ing/chocolate_bar"
+ ],
+ "result": {
+  "id": "heirloomkitchen:trail_mix",
+  "count": 1
+ }
+}

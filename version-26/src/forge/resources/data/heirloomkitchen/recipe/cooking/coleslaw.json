@@ -1,0 +1,30 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "counter",
+ "ingredients": [
+  {
+   "ingredient": {
+    "type": "heirloomkitchen:sliced",
+    "of": "#heirloomkitchen:ing/cabbage"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "type": "heirloomkitchen:sliced",
+    "of": "#heirloomkitchen:ing/carrot"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/mayonnaise",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:coleslaw",
+  "count": 1
+ },
+ "time": "whisk",
+ "tool": "heirloomkitchen:mixing_bowl"
+}

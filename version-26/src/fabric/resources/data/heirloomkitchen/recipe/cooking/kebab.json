@@ -1,0 +1,32 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "grill",
+ "ingredients": [
+  {
+   "ingredient": {
+    "fabric:type": "heirloomkitchen:sliced",
+    "of": "#heirloomkitchen:ing/mutton"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "fabric:type": "heirloomkitchen:sliced",
+    "of": "#heirloomkitchen:ing/onion"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "fabric:type": "heirloomkitchen:sliced",
+    "of": "#heirloomkitchen:ing/pepper"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:kebab",
+  "count": 1
+ },
+ "time": "grill"
+}

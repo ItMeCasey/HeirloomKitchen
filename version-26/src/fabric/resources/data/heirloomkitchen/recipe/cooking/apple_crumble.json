@@ -1,0 +1,30 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "oven",
+ "ingredients": [
+  {
+   "ingredient": {
+    "fabric:type": "heirloomkitchen:sliced",
+    "of": "#heirloomkitchen:ing/apple"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/rolled_oats",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/butter",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/sugar",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:apple_crumble",
+  "count": 1
+ },
+ "time": "oven"
+}

@@ -29,6 +29,7 @@ sourceSets {
         // The headless self test only exists with -PdevTools; release jars never contain it.
         if (project.hasProperty('devTools')) {
             java.srcDir '../version-26/src/dev/java'
+            java.srcDir '../version-26/src/neoforgeDev/java'
             java.srcDir "../version-${minecraft_version}/src/dev/java"
         }
     }

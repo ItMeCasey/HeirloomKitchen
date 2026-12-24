@@ -1,5 +1,6 @@
 package com.itmecasey.heirloomkitchen;
 
+import com.itmecasey.heirloomkitchen.dev.DevPlayers;
 import com.itmecasey.heirloomkitchen.script.Scripts;
 import com.mojang.brigadier.StringReader;
 import java.util.ArrayList;
@@ -20,7 +21,6 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.common.util.FakePlayerFactory;
 
 /** Dev only: sliced food, what goes on a plate, and the tools that stand on the counter. */
 final class SlicedSelfTest {
@@ -122,7 +122,7 @@ final class SlicedSelfTest {
         check.accept("sliced food keeps its source and grade and is named for it: " + slices.getHoverName().getString(),
                 slices.getHoverName().getString().equals("Sliced Apple") && Grade.of(slices) == 4
                         && Sliced.source(slices).toString().equals("minecraft:apple"));
-        ServerPlayer player = FakePlayerFactory.getMinecraft(level);
+        ServerPlayer player = DevPlayers.minecraft(level);
         player.getFoodData().setFoodLevel(2);
         sliced("minecraft:cooked_beef").finishUsingItem(level, player);
         check.accept("eating sliced steak fills as steak does: " + player.getFoodData().getFoodLevel(),
@@ -203,9 +203,9 @@ final class SlicedSelfTest {
         ItemStack slice = Sliced.of(dish);
         List<Buffs.Buff> wanted = Buffs.of(dish, now);
         check.accept("a sliced dish has the whole dish's buffs, grade and seasoning", !wanted.isEmpty() && Buffs.of(slice, now).equals(wanted));
-        ServerPlayer player = FakePlayerFactory.getMinecraft(level);
+        ServerPlayer player = DevPlayers.minecraft(level);
         player.removeAllEffects();
-        player.getPersistentData().remove("heirloomkitchen");
+        com.itmecasey.heirloomkitchen.loader.Loader.savedData(player).remove("heirloomkitchen");
         player.getFoodData().setFoodLevel(2);
         slice.finishUsingItem(level, player);
         check.accept("eating it gives them", player.hasEffect(MobEffects.STRENGTH)

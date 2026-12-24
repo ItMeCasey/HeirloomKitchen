@@ -1,0 +1,12 @@
+{
+ "type": "heirloomkitchen:shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:jar/salt_jar",
+  "heirloomkitchen:empty_spice_jar"
+ ],
+ "result": {
+  "id": "heirloomkitchen:salt_jar",
+  "count": 1
+ }
+}

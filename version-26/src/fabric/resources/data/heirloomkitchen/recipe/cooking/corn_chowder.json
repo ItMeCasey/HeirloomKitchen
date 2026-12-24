@@ -1,0 +1,31 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "stove",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/corn",
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "fabric:type": "heirloomkitchen:sliced",
+    "of": "#heirloomkitchen:ing/potato"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/cream_jug",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/empty_stew_bowl",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:corn_chowder",
+  "count": 1
+ },
+ "time": "stove",
+ "tool": "heirloomkitchen:cooking_pot"
+}

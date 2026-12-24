@@ -1,0 +1,18 @@
+{
+ "forge:condition": {
+  "type": "heirloomkitchen:easy_recipes"
+ },
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/wheat",
+  "#heirloomkitchen:ing/wheat",
+  "#heirloomkitchen:ing/wheat",
+  "heirloomkitchen:mortar_and_pestle"
+ ],
+ "result": {
+  "id": "heirloomkitchen:flour_sack",
+  "count": 1
+ }
+}

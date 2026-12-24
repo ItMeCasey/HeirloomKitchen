@@ -1,0 +1,47 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/brie"
+   ]
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/gouda"
+   ]
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/grape"
+   ]
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/shelled_walnut"
+   ]
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  {
+   "fabric:type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/brie"
+  },
+  {
+   "fabric:type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/gouda"
+  },
+  "#heirloomkitchen:ing/grape",
+  "#heirloomkitchen:ing/shelled_walnut"
+ ],
+ "result": {
+  "id": "heirloomkitchen:cheese_board",
+  "count": 1
+ }
+}

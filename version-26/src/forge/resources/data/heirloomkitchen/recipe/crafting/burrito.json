@@ -1,0 +1,22 @@
+{
+ "forge:condition": {
+  "type": "forge:item_exists",
+  "item": "heirloomfields:rice"
+ },
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/tortillas",
+  "#heirloomkitchen:ing/rice",
+  "#heirloomkitchen:ing/beans",
+  {
+   "type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/cooked_beef"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:burrito",
+  "count": 1
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "forge:condition": {
+  "type": "forge:item_exists",
+  "item": "heirloomorchards:olive"
+ },
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  {
+   "type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/cucumber"
+  },
+  {
+   "type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/tomato"
+  },
+  "#heirloomkitchen:ing/olive",
+  {
+   "type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/feta"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:greek_salad",
+  "count": 1
+ }
+}

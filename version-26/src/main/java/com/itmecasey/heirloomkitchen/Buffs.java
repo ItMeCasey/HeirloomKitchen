@@ -1,5 +1,6 @@
 package com.itmecasey.heirloomkitchen;
 
+import com.itmecasey.heirloomkitchen.loader.Loader;
 import com.itmecasey.heirloomkitchen.ModInfo;
 import com.itmecasey.heirloomkitchen.script.Scripts;
 import java.util.ArrayList;
@@ -133,7 +134,7 @@ public final class Buffs {
     }
 
     private static CompoundTag data(Player player) {
-        CompoundTag all = player.getPersistentData();
+        CompoundTag all = Loader.savedData(player);
         CompoundTag mine = all.getCompoundOrEmpty(ModInfo.ID);
         all.put(ModInfo.ID, mine);
         return mine;

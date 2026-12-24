@@ -1,0 +1,16 @@
+{
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  {
+   "type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/cheddar"
+  },
+  "#heirloomkitchen:ing/hardtack"
+ ],
+ "result": {
+  "id": "heirloomkitchen:cheese_and_crackers",
+  "count": 1
+ }
+}

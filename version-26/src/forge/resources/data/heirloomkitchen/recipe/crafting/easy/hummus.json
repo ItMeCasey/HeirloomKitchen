@@ -1,0 +1,28 @@
+{
+ "forge:condition": {
+  "type": "forge:and",
+  "values": [
+   {
+    "type": "heirloomkitchen:easy_recipes"
+   },
+   {
+    "type": "forge:item_exists",
+    "item": "heirloomorchards:lemon"
+   }
+  ]
+ },
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/beans",
+  "#heirloomkitchen:ing/garlic",
+  "#heirloomkitchen:ing/olive_oil",
+  "#heirloomkitchen:ing/lemon",
+  "heirloomkitchen:mortar_and_pestle"
+ ],
+ "result": {
+  "id": "heirloomkitchen:hummus",
+  "count": 1
+ }
+}

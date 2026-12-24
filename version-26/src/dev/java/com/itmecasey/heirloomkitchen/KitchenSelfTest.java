@@ -1,5 +1,6 @@
 package com.itmecasey.heirloomkitchen;
 
+import com.itmecasey.heirloomkitchen.dev.DevPlayers;
 import com.itmecasey.heirloomkitchen.version.Mc;
 import net.minecraft.tags.TagKey;
 import com.google.gson.JsonObject;
@@ -28,7 +29,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.common.util.FakePlayerFactory;
 
 /** Dev only, in the block's package: drives every station and rule on a real server. */
 public final class KitchenSelfTest {
@@ -135,16 +135,38 @@ public final class KitchenSelfTest {
         return JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();
     }
 
-    /** Whether one of the tags a recipe's conditions ask for has nothing in it. */
+    /** Whether one of the tags a recipe's conditions ask for has nothing in it. Each loader writes them its own way. */
     private static boolean leftOut(JsonObject recipe) {
-        var conditions = recipe.getAsJsonArray("neoforge:conditions");
-        return conditions != null && conditions.asList().stream().anyMatch(condition -> {
-            if (condition.getAsJsonObject().get("type").getAsString().equals("heirloomkitchen:easy_recipes")) {
-                return !Settings.easyRecipes.get();
+        List<JsonObject> conditions = new java.util.ArrayList<>();
+        for (String key : new String[] {"neoforge:conditions", "fabric:load_conditions", "forge:condition"}) {
+            var found = recipe.get(key);
+            if (found == null) {
+                continue;
             }
-            String tag = condition.getAsJsonObject().getAsJsonObject("value").get("tag").getAsString();
-            return !BuiltInRegistries.ITEM.getTagOrEmpty(TagKey.create(Registries.ITEM, Identifier.parse(tag))).iterator().hasNext();
-        });
+            if (found.isJsonObject() && found.getAsJsonObject().has("values")) {
+                found = found.getAsJsonObject().get("values");
+            }
+            var each = found.isJsonArray() ? found.getAsJsonArray().asList() : List.of(found);
+            each.forEach(one -> conditions.add(one.getAsJsonObject()));
+        }
+        return !conditions.stream().allMatch(KitchenSelfTest::holds);
+    }
+
+    private static boolean holds(JsonObject condition) {
+        String type = condition.get(condition.has("type") ? "type" : "condition").getAsString();
+        return switch (type.substring(type.indexOf(':') + 1)) {
+            case "easy_recipes" -> Settings.easyRecipes.get();
+            case "not" -> !holds(condition.getAsJsonObject("value"));
+            case "or" -> condition.getAsJsonArray("values").asList().stream().anyMatch(each -> holds(each.getAsJsonObject()));
+            case "item_exists" -> BuiltInRegistries.ITEM.containsKey(Identifier.parse(condition.get("item").getAsString()));
+            case "tag_empty" -> !filled(condition.get("tag").getAsString());
+            case "tags_populated" -> filled(condition.getAsJsonArray("values").get(0).getAsString());
+            default -> throw new IllegalStateException("unknown condition " + type);
+        };
+    }
+
+    private static boolean filled(String tag) {
+        return BuiltInRegistries.ITEM.getTagOrEmpty(TagKey.create(Registries.ITEM, Identifier.parse(tag))).iterator().hasNext();
     }
 
     private static void timedStations() {
@@ -256,7 +278,7 @@ public final class KitchenSelfTest {
         level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(2)).forEach(ItemEntity::discard);
         level.setBlockAndUpdate(pos, Content.block("butcher_block").defaultBlockState());
         ButcherBlockEntity block = (ButcherBlockEntity) level.getBlockEntity(pos);
-        ServerPlayer player = FakePlayerFactory.getMinecraft(level);
+        ServerPlayer player = DevPlayers.minecraft(level);
         ItemStack pork = stack("minecraft:porkchop", 1);
         ItemStack herbs = stack("dried_herbs_jar", 1);
         boolean laid = ButcherBlock.lay(level, pos, block, pork, player) && ButcherBlock.lay(level, pos, block, herbs, player)
@@ -287,9 +309,9 @@ public final class KitchenSelfTest {
     }
 
     private static ServerPlayer fresh() {
-        ServerPlayer player = FakePlayerFactory.getMinecraft(level);
+        ServerPlayer player = DevPlayers.minecraft(level);
         player.removeAllEffects();
-        player.getPersistentData().remove("heirloomkitchen");
+        com.itmecasey.heirloomkitchen.loader.Loader.savedData(player).remove("heirloomkitchen");
         player.getFoodData().setFoodLevel(2);
         player.getFoodData().setSaturation(0);
         return player;

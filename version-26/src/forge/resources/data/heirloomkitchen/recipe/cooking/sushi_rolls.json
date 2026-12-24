@@ -1,0 +1,26 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "counter",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/white_rice",
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "type": "heirloomkitchen:sliced",
+    "of": "#heirloomkitchen:ing/salmon"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/kelp",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:sushi_rolls",
+  "count": 1
+ },
+ "time": "counter"
+}

@@ -1,0 +1,34 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "stove",
+ "ingredients": [
+  {
+   "ingredient": {
+    "type": "heirloomkitchen:sliced",
+    "of": "#heirloomkitchen:ing/raw_venison"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "type": "heirloomkitchen:sliced",
+    "of": "#heirloomkitchen:ing/mushroom"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/sweet_berries",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/empty_stew_bowl",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:venison_stew",
+  "count": 1
+ },
+ "time": "stove",
+ "tool": "heirloomkitchen:cooking_pot"
+}

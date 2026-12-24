@@ -1,0 +1,16 @@
+{
+ "forge:condition": {
+  "type": "heirloomkitchen:easy_recipes"
+ },
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/milk",
+  "heirloomkitchen:butter_churn"
+ ],
+ "result": {
+  "id": "heirloomkitchen:butter",
+  "count": 1
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "stove",
+ "ingredients": [
+  {
+   "ingredient": "#heirloomkitchen:ing/raw_crayfish",
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "fabric:type": "heirloomkitchen:sliced",
+    "of": "#heirloomkitchen:ing/cod"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "fabric:type": "heirloomkitchen:sliced",
+    "of": "#heirloomkitchen:ing/celery"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/white_rice",
+   "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/empty_stew_bowl",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:seafood_gumbo",
+  "count": 1
+ },
+ "time": "stove",
+ "tool": "heirloomkitchen:cooking_pot"
+}

@@ -1,0 +1,26 @@
+{
+ "forge:condition": {
+  "type": "forge:and",
+  "values": [
+   {
+    "type": "heirloomkitchen:easy_recipes"
+   },
+   {
+    "type": "forge:item_exists",
+    "item": "heirloomfields:soybean"
+   }
+  ]
+ },
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/soybean",
+  "#heirloomkitchen:ing/salt",
+  "heirloomkitchen:cheese_press"
+ ],
+ "result": {
+  "id": "heirloomkitchen:tofu",
+  "count": 1
+ }
+}

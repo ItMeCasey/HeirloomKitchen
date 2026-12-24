@@ -1,0 +1,25 @@
+{
+ "forge:condition": {
+  "type": "forge:item_exists",
+  "item": "heirloomorchards:shelled_walnut"
+ },
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  {
+   "type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/brie"
+  },
+  {
+   "type": "heirloomkitchen:sliced",
+   "of": "#heirloomkitchen:ing/gouda"
+  },
+  "#heirloomkitchen:ing/grape",
+  "#heirloomkitchen:ing/shelled_walnut"
+ ],
+ "result": {
+  "id": "heirloomkitchen:cheese_board",
+  "count": 1
+ }
+}

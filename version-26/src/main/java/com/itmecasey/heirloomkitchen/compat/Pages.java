@@ -116,7 +116,7 @@ public final class Pages {
                         sources.add(new Source(id, made.parts(), made.made()));
                     }
                 }
-                case ShapelessRecipe made -> sources.add(new Source(id, made.placementInfo().ingredients(), made.result()));
+                case ShapelessRecipe made -> sources.add(new Source(id, made.placementInfo().ingredients(), made.result));
                 case ShapedRecipe made -> sources.add(new Source(id, made.placementInfo().ingredients(),
                         new ItemStackTemplate(made.assemble(net.minecraft.world.item.crafting.CraftingInput.EMPTY).getItem())));
                 default -> {

@@ -1,0 +1,31 @@
+{
+ "forge:condition": {
+  "type": "forge:and",
+  "values": [
+   {
+    "type": "forge:item_exists",
+    "item": "heirloomorchards:dried_apple"
+   },
+   {
+    "type": "forge:item_exists",
+    "item": "heirloomorchards:dried_apricot"
+   },
+   {
+    "type": "forge:item_exists",
+    "item": "heirloomfields:empty_pouch"
+   }
+  ]
+ },
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  "#heirloomkitchen:ing/dried_apple",
+  "#heirloomkitchen:ing/dried_apricot",
+  "#heirloomkitchen:ing/empty_pouch"
+ ],
+ "result": {
+  "id": "heirloomkitchen:dried_fruit_pouch",
+  "count": 1
+ }
+}
