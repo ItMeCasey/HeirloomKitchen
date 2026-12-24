@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "# #",
+  " # "
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:smooth_stone"
+  }
+ },
+ "result": {
+  "count": 1,
+  "item": "heirloomkitchen:mixing_bowl"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "rack",
+ "ingredients": [
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/curds"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/cream_jug"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:brie_wheel",
+  "count": 1
+ },
+ "time": "cheese_fresh"
+}

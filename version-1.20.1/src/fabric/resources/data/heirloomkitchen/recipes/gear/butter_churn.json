@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " S ",
+  "#S#",
+  "###"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:stick"
+  },
+  "#": {
+   "tag": "minecraft:planks"
+  }
+ },
+ "result": {
+  "count": 1,
+  "item": "heirloomkitchen:butter_churn"
+ }
+}

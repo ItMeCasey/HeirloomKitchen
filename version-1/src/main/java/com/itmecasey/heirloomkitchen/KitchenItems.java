@@ -52,7 +52,7 @@ public final class KitchenItems {
             if (entity instanceof ServerPlayer player) {
                 Buffs.eat(player, eaten);
             }
-            return left;
+            return com.itmecasey.heirloomkitchen.version.Mc.handBack(left, eaten, entity);
         }
     }
 
@@ -83,7 +83,7 @@ public final class KitchenItems {
             ItemStack left = super.finishUsingItem(stack, level, entity);
             if (entity instanceof ServerPlayer player && Sliced.source(eaten) != null) {
                 float[] values = Meal.values(Sliced.whole(eaten));
-                player.getFoodData().eat(com.itmecasey.heirloomkitchen.version.Mc.food(Math.round(values[0]), values[1]));
+                com.itmecasey.heirloomkitchen.version.Mc.eat(player, Math.round(values[0]), values[1]);
                 // raw chicken is still raw when it is cut up
                 FoodProperties raw = Sliced.whole(eaten).get(DataComponents.FOOD);
                 if (raw != null) {

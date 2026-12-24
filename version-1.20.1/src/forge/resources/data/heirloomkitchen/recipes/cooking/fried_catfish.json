@@ -1,0 +1,23 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "stove",
+ "ingredients": [
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/raw_catfish"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/cornmeal"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:fried_catfish",
+  "count": 1
+ },
+ "time": "stove"
+}

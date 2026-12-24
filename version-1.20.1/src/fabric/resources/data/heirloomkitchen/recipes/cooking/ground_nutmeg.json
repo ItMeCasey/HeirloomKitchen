@@ -1,0 +1,18 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "counter",
+ "ingredients": [
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/nutmeg"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:ground_nutmeg",
+  "count": 1
+ },
+ "time": "mortar",
+ "tool": "heirloomkitchen:mortar_and_pestle"
+}

@@ -1,0 +1,23 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "oven",
+ "ingredients": [
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/bread_dough"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/yogurt"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:naan",
+  "count": 1
+ },
+ "time": "oven"
+}

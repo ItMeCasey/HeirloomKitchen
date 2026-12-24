@@ -1,0 +1,29 @@
+{
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:ing/tortillas"
+  },
+  {
+   "type": "heirloomkitchen:sliced",
+   "of": {
+    "tag": "heirloomkitchen:ing/lettuce"
+   }
+  },
+  {
+   "type": "heirloomkitchen:sliced",
+   "of": {
+    "tag": "heirloomkitchen:ing/cucumber"
+   }
+  },
+  {
+   "tag": "heirloomkitchen:ing/hummus"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:vegetable_wrap",
+  "count": 1
+ }
+}

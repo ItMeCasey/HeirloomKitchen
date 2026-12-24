@@ -1,0 +1,22 @@
+{
+ "conditions": [
+  {
+   "type": "heirloomkitchen:easy_recipes"
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:ing/whole_cloves"
+  },
+  {
+   "item": "heirloomkitchen:mortar_and_pestle"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:ground_cloves",
+  "count": 1
+ }
+}

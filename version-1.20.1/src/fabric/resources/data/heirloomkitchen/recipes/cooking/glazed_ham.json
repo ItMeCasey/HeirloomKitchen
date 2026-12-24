@@ -1,0 +1,29 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "oven",
+ "ingredients": [
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/porkchop"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/honey"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/cloves"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:glazed_ham",
+  "count": 1
+ },
+ "time": "oven"
+}

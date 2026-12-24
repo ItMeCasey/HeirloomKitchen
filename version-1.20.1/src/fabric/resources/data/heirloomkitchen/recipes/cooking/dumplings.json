@@ -1,0 +1,30 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "stove",
+ "ingredients": [
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/flour_sack"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/porkchop"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/cabbage"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:dumplings",
+  "count": 1
+ },
+ "time": "stove",
+ "tool": "heirloomkitchen:cooking_pot"
+}

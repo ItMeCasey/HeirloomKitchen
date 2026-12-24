@@ -1,0 +1,16 @@
+{
+ "type": "heirloomkitchen:shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:jar/paprika_jar"
+  },
+  {
+   "item": "heirloomkitchen:empty_spice_jar"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:paprika_jar",
+  "count": 1
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "oven",
+ "ingredients": [
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/bread_dough"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/tomato_sauce"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "fabric:type": "heirloomkitchen:sliced",
+    "of": {
+     "tag": "heirloomkitchen:ing/buffalo_mozzarella"
+    }
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/basil"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:margherita_pizza",
+  "count": 1
+ },
+ "time": "oven"
+}

@@ -1,0 +1,17 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "rack",
+ "ingredients": [
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/young_havarti_wheel"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:havarti_wheel",
+  "count": 1
+ },
+ "time": "cheese_fresh"
+}

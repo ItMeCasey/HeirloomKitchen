@@ -1,0 +1,16 @@
+{
+ "values": [
+  {
+   "id": "heirloomfields:tomato",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:striped_tomato",
+   "required": false
+  },
+  {
+   "id": "#c:crops/tomato",
+   "required": false
+  }
+ ]
+}

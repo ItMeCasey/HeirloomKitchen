@@ -1,0 +1,90 @@
+{
+ "values": [
+  "minecraft:milk_bucket",
+  "minecraft:water_bucket",
+  "minecraft:honey_bottle",
+  {
+   "id": "heirloompastures:cow_milk_bottle",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:goat_milk_bottle",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:sheep_milk_bottle",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:buffalo_milk_bottle",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:apple_juice",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:apricot_juice",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:cherry_juice",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:grapefruit_juice",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:lemon_juice",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:lime_juice",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:mango_juice",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:mulberry_juice",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:orange_juice",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:peach_juice",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:pear_juice",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:plum_juice",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:pomegranate_juice",
+   "required": false
+  },
+  "heirloomkitchen:apple_juice_glass",
+  "heirloomkitchen:grape_juice_glass",
+  "heirloomkitchen:orange_juice_glass",
+  {
+   "id": "heirloomorchards:apple_cider",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:perry",
+   "required": false
+  },
+  {
+   "id": "#c:drinks",
+   "required": false
+  }
+ ]
+}

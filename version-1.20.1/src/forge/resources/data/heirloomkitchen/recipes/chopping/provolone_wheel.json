@@ -1,0 +1,11 @@
+{
+ "type": "heirloomkitchen:chopping",
+ "ingredient": {
+  "item": "heirloomkitchen:provolone_wheel"
+ },
+ "result": {
+  "id": "heirloomkitchen:provolone",
+  "count": 4
+ },
+ "chops": 4
+}

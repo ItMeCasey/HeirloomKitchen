@@ -1,0 +1,25 @@
+{
+ "conditions": [
+  {
+   "type": "heirloomkitchen:easy_recipes"
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:ing/any_seed"
+  },
+  {
+   "tag": "heirloomkitchen:ing/salt"
+  },
+  {
+   "item": "heirloomkitchen:mortar_and_pestle"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:mustard",
+  "count": 1
+ }
+}

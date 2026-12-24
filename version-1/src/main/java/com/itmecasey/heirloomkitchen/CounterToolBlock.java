@@ -65,7 +65,7 @@ public final class CounterToolBlock extends StationBlock implements EntityBlock 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos, Player player,
             InteractionHand hand, BlockHitResult hit) {
-        return KitchenBlocks.use(held, level, pos.below(), player);
+        return KitchenBlocks.useHeld(held, level, pos.below(), player);
     }
 
     @Override

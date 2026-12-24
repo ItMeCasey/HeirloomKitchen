@@ -1,0 +1,22 @@
+{
+ "conditions": [
+  {
+   "type": "heirloomkitchen:easy_recipes"
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:ing/cumin_seeds"
+  },
+  {
+   "item": "heirloomkitchen:mortar_and_pestle"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:ground_cumin",
+  "count": 1
+ }
+}

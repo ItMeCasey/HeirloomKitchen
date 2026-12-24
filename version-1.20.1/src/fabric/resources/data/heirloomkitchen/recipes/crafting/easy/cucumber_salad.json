@@ -1,0 +1,52 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "heirloomkitchen:easy_recipes"
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/cucumber"
+   ]
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/mint"
+   ]
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/yogurt"
+   ]
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  {
+   "fabric:type": "heirloomkitchen:sliced",
+   "of": {
+    "tag": "heirloomkitchen:ing/cucumber"
+   }
+  },
+  {
+   "tag": "heirloomkitchen:ing/yogurt"
+  },
+  {
+   "tag": "heirloomkitchen:ing/mint"
+  },
+  {
+   "item": "heirloomkitchen:mixing_bowl"
+  },
+  {
+   "item": "heirloomkitchen:whisk"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:cucumber_salad",
+  "count": 1
+ }
+}

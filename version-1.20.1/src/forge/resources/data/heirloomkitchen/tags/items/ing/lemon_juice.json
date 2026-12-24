@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "heirloomorchards:lemon_juice",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:lemon",
+   "required": false
+  }
+ ]
+}

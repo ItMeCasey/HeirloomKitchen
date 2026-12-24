@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "WWW",
+  "###",
+  "L L"
+ ],
+ "key": {
+  "W": {
+   "tag": "minecraft:wool"
+  },
+  "#": {
+   "tag": "minecraft:planks"
+  },
+  "L": {
+   "tag": "minecraft:logs"
+  }
+ },
+ "result": {
+  "count": 1,
+  "item": "heirloomkitchen:feast_table"
+ }
+}

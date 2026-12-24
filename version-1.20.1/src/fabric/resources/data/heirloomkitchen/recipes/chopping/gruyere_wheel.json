@@ -1,0 +1,11 @@
+{
+ "type": "heirloomkitchen:chopping",
+ "ingredient": {
+  "item": "heirloomkitchen:gruyere_wheel"
+ },
+ "result": {
+  "id": "heirloomkitchen:gruyere",
+  "count": 4
+ },
+ "chops": 4
+}

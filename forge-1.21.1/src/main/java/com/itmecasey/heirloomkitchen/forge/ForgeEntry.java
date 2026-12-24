@@ -24,12 +24,15 @@ import net.minecraftforge.fml.loading.FMLEnvironment;
 public final class ForgeEntry {
     public ForgeEntry() {
         HeirloomKitchen.init();
+        // core-bypass: Core has no loot or trade events here
         MinecraftForge.EVENT_BUS.addListener(SpiceDrops::add);
+        // core-bypass: Core has no loot or trade events here
         MinecraftForge.EVENT_BUS.addListener((VillagerTradesEvent event) -> {
             if (event.getType() == VillagerProfession.BUTCHER) {
                 java.util.Collections.addAll(event.getTrades().get(1), Trades.butcher());
             }
         });
+        // core-bypass: Core has no loot or trade events here
         MinecraftForge.EVENT_BUS.addListener((WandererTradesEvent event) ->
                 java.util.Collections.addAll(event.getGenericTrades(), Trades.trader()));
         if (FMLEnvironment.dist == Dist.CLIENT) {

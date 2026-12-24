@@ -1,0 +1,35 @@
+{
+ "conditions": [
+  {
+   "type": "heirloomkitchen:easy_recipes"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "heirloomorchards:lime"
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:ing/tomato"
+  },
+  {
+   "tag": "heirloomkitchen:ing/onion"
+  },
+  {
+   "tag": "heirloomkitchen:ing/chili"
+  },
+  {
+   "tag": "heirloomkitchen:ing/lime"
+  },
+  {
+   "tag": "heirloomkitchen:knives"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:salsa",
+  "count": 1
+ }
+}

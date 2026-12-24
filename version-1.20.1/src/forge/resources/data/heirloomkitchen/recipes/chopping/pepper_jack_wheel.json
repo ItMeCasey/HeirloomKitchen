@@ -1,0 +1,11 @@
+{
+ "type": "heirloomkitchen:chopping",
+ "ingredient": {
+  "item": "heirloomkitchen:pepper_jack_wheel"
+ },
+ "result": {
+  "id": "heirloomkitchen:pepper_jack",
+  "count": 4
+ },
+ "chops": 4
+}

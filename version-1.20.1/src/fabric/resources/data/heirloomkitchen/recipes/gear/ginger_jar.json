@@ -1,0 +1,24 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:jar/ginger_jar"
+   ]
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:jar/ginger_jar"
+  },
+  {
+   "item": "heirloomkitchen:empty_spice_jar"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:ginger_jar",
+  "count": 1
+ }
+}

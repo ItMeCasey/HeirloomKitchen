@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "heirloomfields:radish",
+   "required": false
+  },
+  {
+   "id": "#c:crops/radish",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "heirloomorchards:ground_cinnamon"
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:jar/cinnamon_jar"
+  },
+  {
+   "item": "heirloomkitchen:empty_spice_jar"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:cinnamon_jar",
+  "count": 1
+ }
+}

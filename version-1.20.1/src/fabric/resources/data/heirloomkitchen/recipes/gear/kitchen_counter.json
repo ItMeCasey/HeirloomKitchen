@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SSS",
+  "# #",
+  "###"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:smooth_stone"
+  },
+  "#": {
+   "tag": "minecraft:planks"
+  }
+ },
+ "result": {
+  "count": 1,
+  "item": "heirloomkitchen:kitchen_counter"
+ }
+}

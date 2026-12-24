@@ -1,0 +1,38 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "grill",
+ "ingredients": [
+  {
+   "ingredient": {
+    "type": "heirloomkitchen:sliced",
+    "of": {
+     "tag": "heirloomkitchen:ing/bread"
+    }
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "type": "heirloomkitchen:sliced",
+    "of": {
+     "tag": "heirloomkitchen:ing/mushroom"
+    }
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "type": "heirloomkitchen:sliced",
+    "of": {
+     "tag": "heirloomkitchen:ing/lettuce"
+    }
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:mushroom_burger",
+  "count": 1
+ },
+ "time": "grill"
+}

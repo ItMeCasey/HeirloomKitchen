@@ -1,0 +1,31 @@
+{
+ "conditions": [
+  {
+   "type": "heirloomkitchen:easy_recipes"
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:ing/flour_sack"
+  },
+  {
+   "tag": "heirloomkitchen:ing/water"
+  },
+  {
+   "tag": "heirloomkitchen:ing/salt"
+  },
+  {
+   "item": "heirloomkitchen:mixing_bowl"
+  },
+  {
+   "item": "heirloomkitchen:whisk"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:bread_dough",
+  "count": 1
+ }
+}

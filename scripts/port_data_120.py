@@ -5,8 +5,8 @@ import pathlib
 import shutil
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SOURCE = ROOT / 'version-1.21.1/src/main/resources'
-OUT = ROOT / 'version-1.20.1/src/main/resources'
+SOURCE = ROOT / 'version-1.21.1/src'
+OUT = ROOT / 'version-1.20.1/src'
 FOLDERS = {'recipe': 'recipes', 'loot_table': 'loot_tables'}
 TAGS = {'item': 'items', 'block': 'blocks'}
 
@@ -62,16 +62,6 @@ def tables(value):
     return {k: tables(v) for k, v in value.items()}
 
 
-def biome_tags():
-    for tag, vanilla in BIOMES.items():
-        name = tag.split(':')[1]
-        others = [tag, 'forge:' + name, 'c:' + name[3:], 'c:climate_' + name[3:]]
-        path = OUT / f'data/heirloomkitchen/tags/worldgen/biome/{name}.json'
-        path.parent.mkdir(parents=True, exist_ok=True)
-        values = ['minecraft:' + b for b in vanilla] + [{'id': '#' + t, 'required': False} for t in others]
-        path.write_text(json.dumps({'values': values}, indent=1) + '\n', encoding='utf-8', newline='\n')
-
-
 def recipe(data):
     result = data.get('result')
     if isinstance(result, dict) and 'id' in result:
@@ -82,17 +72,25 @@ def recipe(data):
     return data
 
 
-def main():
-    shutil.rmtree(OUT, ignore_errors=True)
-    for source in SOURCE.rglob('*.json'):
-        parts = list(source.relative_to(SOURCE).parts)
+def convert(source_root, out_root):
+    shutil.rmtree(out_root, ignore_errors=True)
+    for source in source_root.rglob('*.json'):
+        parts = list(source.relative_to(source_root).parts)
         if 'data_maps' in parts:
             continue
         text = source.read_text(encoding='utf-8')
         # Forge names these biome tags its own way on this version
         if 'biome_modifier' in parts:
             text = text.replace('#c:is_', '#forge:is_')
+        # named differently, or not in the game yet
+        text = text.replace('"minecraft:short_grass"', '"minecraft:grass"')
         data = json.loads(text)
+        if 'tags' in parts:
+            data['values'] = [v for v in data['values'] if v != 'minecraft:ominous_bottle']
+        # this Forge reads conditions under another name
+        if 'forge:condition' in data:
+            only = data.pop('forge:condition')
+            data = {'conditions': only['values'] if only['type'] == 'forge:and' else [only], **data}
         if parts[0] == 'data':
             if parts[2] == 'recipe':
                 data = recipe(data)
@@ -101,10 +99,16 @@ def main():
             elif parts[2] == 'tags':
                 parts[3] = TAGS.get(parts[3], parts[3])
             parts[2] = FOLDERS.get(parts[2], parts[2])
-        path = OUT.joinpath(*parts)
+        path = out_root.joinpath(*parts)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(data, indent=1) + '\n', encoding='utf-8', newline='\n')
-    biome_tags()
+
+
+def main():
+    # assets for every loader, then each loader's own data; one Forge jar serves NeoForge on this version
+    convert(SOURCE / 'main/resources', OUT / 'main/resources')
+    for loader in ('forge', 'fabric'):
+        convert(SOURCE / loader / 'resources', OUT / loader / 'resources')
 
 
 if __name__ == '__main__':

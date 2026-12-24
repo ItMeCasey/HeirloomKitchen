@@ -1,0 +1,29 @@
+{
+ "conditions": [
+  {
+   "type": "heirloomkitchen:easy_recipes"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "heirloompastures:goat_milk_bottle"
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:ing/goat_milk_bottle"
+  },
+  {
+   "tag": "heirloomkitchen:ing/rennet"
+  },
+  {
+   "item": "heirloomkitchen:cheese_press"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:goat_cheese",
+  "count": 1
+ }
+}

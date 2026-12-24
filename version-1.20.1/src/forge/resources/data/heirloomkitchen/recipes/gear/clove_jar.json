@@ -1,0 +1,16 @@
+{
+ "type": "heirloomkitchen:shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:jar/clove_jar"
+  },
+  {
+   "item": "heirloomkitchen:empty_spice_jar"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:clove_jar",
+  "count": 1
+ }
+}

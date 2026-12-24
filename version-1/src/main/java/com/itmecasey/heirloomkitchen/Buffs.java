@@ -91,7 +91,7 @@ public final class Buffs {
         if (meal == null) {
             return;
         }
-        player.getFoodData().eat(com.itmecasey.heirloomkitchen.version.Mc.food(meal.hunger(), meal.saturation()));
+        com.itmecasey.heirloomkitchen.version.Mc.eat(player, meal.hunger(), meal.saturation());
         long now = player.level().getGameTime();
         List<Buff> buffs = of(stack, now);
         if (!buffs.isEmpty()) {
@@ -120,7 +120,7 @@ public final class Buffs {
         if (food == null || numbers == null) {
             return;
         }
-        player.getFoodData().eat(com.itmecasey.heirloomkitchen.version.Mc.food(numbers.hunger().get(), numbers.saturation().get().floatValue()));
+        com.itmecasey.heirloomkitchen.version.Mc.eat(player, numbers.hunger().get(), numbers.saturation().get().floatValue());
         long now = player.level().getGameTime();
         List<Buff> buffs = of(stack, now);
         if (!buffs.isEmpty()) {

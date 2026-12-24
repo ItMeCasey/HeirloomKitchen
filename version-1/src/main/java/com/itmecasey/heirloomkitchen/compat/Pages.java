@@ -107,21 +107,20 @@ public final class Pages {
             if (!id.getNamespace().equals(ModInfo.ID)) {
                 continue;
             }
-            switch (holder.value()) {
-                case CookingRecipe made -> sources.add(new Source(id,
-                        made.ingredients().stream().map(CookingRecipe.Counted::ingredient).toList(), made.result()));
-                case ChoppingRecipe made -> sources.add(new Source(id, List.of(made.input()), made.made()));
-                case KitchenShapeless made -> {
-                    if (!made.easy()) {
-                        sources.add(new Source(id, made.parts(), made.made()));
-                    }
+            var recipe = holder.value();
+            if (recipe instanceof CookingRecipe made) {
+                sources.add(new Source(id, made.ingredients().stream().map(CookingRecipe.Counted::ingredient).toList(), made.result()));
+            } else if (recipe instanceof ChoppingRecipe made) {
+                sources.add(new Source(id, List.of(made.input()), made.made()));
+            } else if (recipe instanceof KitchenShapeless made) {
+                if (!made.easy()) {
+                    sources.add(new Source(id, made.parts(), made.made()));
                 }
-                case ShapelessRecipe made -> sources.add(new Source(id, made.getIngredients(),
+            } else if (recipe instanceof ShapelessRecipe made) {
+                sources.add(new Source(id, made.getIngredients(), new ItemStackTemplate(made.getResultItem(server.registryAccess()))));
+            } else if (recipe instanceof ShapedRecipe made) {
+                sources.add(new Source(id, made.getIngredients().stream().filter(part -> !part.isEmpty()).toList(),
                         new ItemStackTemplate(made.getResultItem(server.registryAccess()))));
-                case ShapedRecipe made -> sources.add(new Source(id, made.getIngredients().stream().filter(part -> !part.isEmpty()).toList(),
-                        new ItemStackTemplate(made.getResultItem(server.registryAccess()))));
-                default -> {
-                }
             }
         }
         Set<Item> results = new HashSet<>();

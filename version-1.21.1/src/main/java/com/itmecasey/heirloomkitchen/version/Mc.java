@@ -50,6 +50,22 @@ public final class Mc {
         return food == null ? ItemStack.EMPTY : food.usingConvertsTo().map(ItemStack::copy).orElse(ItemStack.EMPTY);
     }
 
+    /** Feeds a player these numbers. */
+    public static void eat(net.minecraft.world.entity.player.Player player, int hunger, float saturation) {
+        player.getFoodData().eat(food(hunger, saturation));
+    }
+
+    /** Food that fills nothing by itself, and the bowl or bottle eating it leaves. */
+    public static net.minecraft.world.food.FoodProperties.Builder plainFood(net.minecraft.world.item.Item container) {
+        var builder = new net.minecraft.world.food.FoodProperties.Builder().alwaysEdible();
+        return container == null ? builder : builder.usingConvertsTo(container);
+    }
+
+    /** The game hands the container back itself on this version. */
+    public static ItemStack handBack(ItemStack left, ItemStack eaten, net.minecraft.world.entity.LivingEntity entity) {
+        return left;
+    }
+
     /** Into the inventory, or at the player's feet. */
     public static void give(net.minecraft.world.entity.player.Player player, ItemStack stack) {
         if (!player.getInventory().add(stack)) {

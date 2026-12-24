@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " # ",
+  "# #",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:glass"
+  }
+ },
+ "result": {
+  "count": 4,
+  "item": "heirloomkitchen:empty_wine_bottle"
+ }
+}

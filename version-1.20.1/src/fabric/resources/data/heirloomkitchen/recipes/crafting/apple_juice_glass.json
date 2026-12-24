@@ -1,0 +1,34 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/apple"
+   ]
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/empty_glass"
+   ]
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:ing/apple"
+  },
+  {
+   "tag": "heirloomkitchen:ing/apple"
+  },
+  {
+   "tag": "heirloomkitchen:ing/empty_glass"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:apple_juice_glass",
+  "count": 1
+ }
+}

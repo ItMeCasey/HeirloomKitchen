@@ -77,11 +77,15 @@ public final class Sliced {
     private static List<Ingredient> takingSlices(RecipeManager manager) {
         List<Ingredient> found = new ArrayList<>();
         for (RecipeHolder<?> holder : manager.getRecipes()) {
-            List<Ingredient> parts = switch (holder.value()) {
-                case CookingRecipe made -> made.ingredients().stream().map(CookingRecipe.Counted::ingredient).toList();
-                case KitchenShapeless made -> made.parts();
-                case Recipe<?> other -> other.getIngredients();
-            };
+            var recipe = holder.value();
+            List<Ingredient> parts;
+            if (recipe instanceof CookingRecipe made) {
+                parts = made.ingredients().stream().map(CookingRecipe.Counted::ingredient).toList();
+            } else if (recipe instanceof KitchenShapeless made) {
+                parts = made.parts();
+            } else {
+                parts = recipe.getIngredients();
+            }
             parts.stream().filter(part -> SlicedFood.inside(part) != null
                     || java.util.Arrays.stream(part.getItems()).anyMatch(stack -> stack.is(item()))).forEach(found::add);
         }

@@ -45,7 +45,7 @@ public final class KitchenBlocks {
         @Override
         protected ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos, Player player,
                 InteractionHand hand, BlockHitResult hit) {
-            return use(held, level, pos, player);
+            return useHeld(held, level, pos, player);
         }
 
         @Override
@@ -72,7 +72,7 @@ public final class KitchenBlocks {
         @Override
         protected ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos, Player player,
                 InteractionHand hand, BlockHitResult hit) {
-            return use(held, level, lower(state, pos), player);
+            return useHeld(held, level, lower(state, pos), player);
         }
 
         @Override
@@ -97,7 +97,7 @@ public final class KitchenBlocks {
     }
 
     /** Right click with something: set a bowl, churn or press on top, work a whisk, set down a tool or a feast; otherwise it is as with an empty hand. */
-    static ItemInteractionResult use(ItemStack held, Level level, BlockPos pos, Player player) {
+    static ItemInteractionResult useHeld(ItemStack held, Level level, BlockPos pos, Player player) {
         if (!(level.getBlockEntity(pos) instanceof KitchenBlockEntity block)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }

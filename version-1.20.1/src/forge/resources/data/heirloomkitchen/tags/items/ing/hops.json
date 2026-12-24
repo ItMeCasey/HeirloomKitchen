@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "heirloomfields:dried_hops",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:hops",
+   "required": false
+  }
+ ]
+}

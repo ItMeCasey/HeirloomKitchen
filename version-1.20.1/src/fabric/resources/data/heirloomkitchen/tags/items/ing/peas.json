@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "heirloomfields:peas",
+   "required": false
+  },
+  {
+   "id": "#c:crops/peas",
+   "required": false
+  }
+ ]
+}

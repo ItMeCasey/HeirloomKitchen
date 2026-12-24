@@ -1,0 +1,25 @@
+{
+ "conditions": [
+  {
+   "type": "heirloomkitchen:easy_recipes"
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:ing/curds"
+  },
+  {
+   "tag": "heirloomkitchen:ing/cream_jug"
+  },
+  {
+   "item": "heirloomkitchen:cheese_press"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:young_havarti_wheel",
+  "count": 1
+ }
+}

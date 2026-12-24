@@ -1,0 +1,16 @@
+{
+ "values": [
+  {
+   "id": "heirloomfields:corn",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:glass_gem_corn",
+   "required": false
+  },
+  {
+   "id": "#c:crops/corn",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:mutton",
+  {
+   "id": "heirloompastures:raw_goat",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,230 @@
+{
+ "values": [
+  "minecraft:apple",
+  "minecraft:melon_slice",
+  "minecraft:sweet_berries",
+  "minecraft:glow_berries",
+  "minecraft:carrot",
+  "minecraft:potato",
+  "minecraft:beetroot",
+  "minecraft:pumpkin",
+  "minecraft:brown_mushroom",
+  "minecraft:red_mushroom",
+  {
+   "id": "heirloomfields:tomato",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:striped_tomato",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:onion",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:garlic",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:cabbage",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:giant_cabbage",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:lettuce",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:giant_lettuce",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:spinach",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:cucumber",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:radish",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:turnip",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:leek",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:celery",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:corn",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:glass_gem_corn",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:peas",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:beans",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:pepper",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:chili",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:ghost_pepper",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:strawberry",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:pineberry",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:blueberry",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:raspberry",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:grape",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:mint",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:basil",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:rosemary",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:sage",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:thyme",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:green_apple",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:yellow_apple",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:russet_apple",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:crab_apple",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:apricot",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:avocado",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:banana_bunch",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:date",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:fig",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:grapefruit",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:lemon",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:lime",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:mango",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:mulberry",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:orange",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:peach",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:pear",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:persimmon",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:plum",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:pomegranate",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:pomegranate_split",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:sour_cherry",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:sweet_cherry",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "heirloomfields:blueberry",
+   "required": false
+  },
+  {
+   "id": "#c:fruits/blueberry",
+   "required": false
+  }
+ ]
+}

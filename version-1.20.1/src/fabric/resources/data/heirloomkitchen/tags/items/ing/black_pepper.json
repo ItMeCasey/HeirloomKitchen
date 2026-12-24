@@ -1,0 +1,13 @@
+{
+ "values": [
+  {
+   "id": "heirloomfields:ground_black_pepper",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:black_pepper",
+   "required": false
+  },
+  "heirloomkitchen:black_pepper_jar"
+ ]
+}

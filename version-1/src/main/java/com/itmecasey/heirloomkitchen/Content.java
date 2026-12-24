@@ -90,9 +90,8 @@ public final class Content {
         Foods.Food food = Foods.all().get(id);
         if (food != null) {
             item(id, properties -> {
-                FoodProperties.Builder eaten = eaten();
+                FoodProperties.Builder eaten = Mc.plainFood(food.container() == null ? null : item(food.container()));
                 if (food.container() != null) {
-                    eaten.usingConvertsTo(item(food.container()));
                     properties.stacksTo(16);
                     // a drink poured into another recipe leaves its container
                     if (food.drink()) {
