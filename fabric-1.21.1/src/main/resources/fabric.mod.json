@@ -22,6 +22,10 @@
     "client": [
       "com.itmecasey.heirloomkitchen.fabric.FabricClientEntry"
     ],
+    "jei_mod_plugin": ["com.itmecasey.heirloomkitchen.compat.jei.KitchenJeiPlugin"],
+    "rei_client": ["com.itmecasey.heirloomkitchen.compat.rei.KitchenReiPlugin"],
+    "emi": ["com.itmecasey.heirloomkitchen.compat.emi.KitchenEmiPlugin"],
+    "jade": ["com.itmecasey.heirloomkitchen.compat.jade.KitchenJadePlugin"],
     "bei": [
       "com.itmecasey.heirloomkitchen.compat.bei.KitchenBeiPlugin"
     ]

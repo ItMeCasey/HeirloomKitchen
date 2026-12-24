@@ -22,6 +22,10 @@ sourceSets {
     main {
         java.srcDir '../version-1.20.1/src/main/java'
         java.srcDir '../version-1.20.1/src/bei/java'
+        java.srcDir '../version-1.20.1/src/jei/java'
+        java.srcDir '../version-1.20.1/src/rei/java'
+        java.srcDir '../version-1.20.1/src/emi/java'
+        java.srcDir '../version-1.20.1/src/jade/java'
         // The other mods' plugins, compiled where those mods have a build.
         java.srcDir '../common/src/main/java'
         resources.srcDir '../version-1.20.1/src/main/resources'
@@ -89,6 +93,7 @@ dependencies {
     modCompileOnly "curse.maven:roughly-enough-items-310111:5846921"
     modCompileOnly "curse.maven:architectury-api-419699:5137936"
     modCompileOnly "curse.maven:emi-580555:8081374"
+    modCompileOnly "curse.maven:jei-238222:7920913"
     modCompileOnly "curse.maven:jade-324717:8478743"
     compileOnly 'me.shedaniel.cloth:basic-math:0.6.1'
     if (devMods.contains('bei')) {
@@ -99,6 +104,9 @@ dependencies {
     }
     if (devMods.contains('arceffects')) {
         modLocalRuntime "com.itmecasey:arceffects:1.20.1-fabric-2026.12.5"
+    }
+    if (devMods.contains('jei')) {
+        modLocalRuntime "curse.maven:jei-238222:7920913"
     }
     if (devMods.contains('rei')) {
         modLocalRuntime "curse.maven:roughly-enough-items-310111:5846921"

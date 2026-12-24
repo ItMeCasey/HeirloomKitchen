@@ -2,11 +2,8 @@ package com.itmecasey.heirloomkitchen.compat.rei;
 
 import com.itmecasey.heirloomkitchen.KitchenContent;
 import com.itmecasey.heirloomkitchen.Meal;
+import com.itmecasey.heirloomkitchen.Sliced;
 import com.itmecasey.heirloomkitchen.compat.Pages;
-import me.shedaniel.rei.api.client.registry.display.DynamicDisplayGenerator;
-import me.shedaniel.rei.api.common.entry.EntryStack;
-import me.shedaniel.rei.api.common.entry.comparison.ItemComparatorRegistry;
-import com.mojang.serialization.MapCodec;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -19,36 +16,37 @@ import me.shedaniel.rei.api.client.plugins.REIClientPlugin;
 import me.shedaniel.rei.api.client.registry.category.CategoryRegistry;
 import me.shedaniel.rei.api.client.registry.display.DisplayCategory;
 import me.shedaniel.rei.api.client.registry.display.DisplayRegistry;
+import me.shedaniel.rei.api.client.registry.display.DynamicDisplayGenerator;
 import me.shedaniel.rei.api.client.registry.entry.EntryRegistry;
 import me.shedaniel.rei.api.common.category.CategoryIdentifier;
-import me.shedaniel.rei.api.common.display.DisplaySerializer;
 import me.shedaniel.rei.api.common.display.basic.BasicDisplay;
 import me.shedaniel.rei.api.common.entry.EntryIngredient;
+import me.shedaniel.rei.api.common.entry.EntryStack;
+import me.shedaniel.rei.api.common.entry.comparison.ItemComparatorRegistry;
 import me.shedaniel.rei.api.common.util.EntryIngredients;
 import me.shedaniel.rei.api.common.util.EntryStacks;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 
-/** REI: the station recipes, and hiding what cannot be had. REI finds this class by its annotation. */
+/** REI: the station recipes, and hiding what cannot be had. */
 public class KitchenReiPlugin implements REIClientPlugin {
     private static CategoryIdentifier<PageDisplay> id(String station) {
         return CategoryIdentifier.of(Pages.category(station));
     }
 
     private static ItemStack block(String station) {
-        return new ItemStack(BuiltInRegistries.ITEM.getValue(Pages.category(Pages.block(station))));
+        return new ItemStack(BuiltInRegistries.ITEM.get(Pages.category(Pages.block(station))));
     }
 
     @Override
     public void registerCategories(CategoryRegistry registry) {
         for (String station : Pages.STATIONS) {
             registry.add(new Category(station));
-            registry.configure(id(station), config -> config.addWorkstations(EntryStacks.of(block(station))));
+            registry.addWorkstations(id(station), EntryStacks.of(block(station)));
             // the bowl stands on the counter
             if (station.equals("mixing_bowl")) {
-                registry.configure(id(station), config -> config.addWorkstations(EntryStacks.of(block("counter"))));
+                registry.addWorkstations(id(station), EntryStacks.of(block("counter")));
             }
         }
     }
@@ -57,16 +55,18 @@ public class KitchenReiPlugin implements REIClientPlugin {
     public void registerDisplays(DisplayRegistry registry) {
         for (Meal.Vessel vessel : Meal.Vessel.values()) {
             ItemComparatorRegistry.getInstance().register(
-                    (context, stack) -> java.util.Objects.hashCode(stack.get(KitchenContent.MEAL.get())),
-                    BuiltInRegistries.ITEM.getValue(Pages.category(vessel.item)));
+                    (context, stack) -> java.util.Objects.hashCode(KitchenContent.MEAL.get(stack)),
+                    BuiltInRegistries.ITEM.get(Pages.category(vessel.item)));
         }
+        ItemComparatorRegistry.getInstance().register(
+                (context, stack) -> java.util.Objects.hashCode(Sliced.source(stack)), Sliced.item());
         Pages.pages().forEach(page -> registry.add(new PageDisplay(page)));
         // looking up any composed meal shows what went into that one
         registry.registerDisplayGenerator(id("assembly"), new DynamicDisplayGenerator<PageDisplay>() {
             @Override
-            public java.util.Optional<java.util.List<PageDisplay>> getRecipeFor(EntryStack<?> entry) {
-                return entry.getValue() instanceof ItemStack stack && stack.has(KitchenContent.MEAL.get()) && !Pages.shown(stack)
-                        ? java.util.Optional.of(java.util.List.of(new PageDisplay(Pages.meal(stack)))) : java.util.Optional.empty();
+            public Optional<List<PageDisplay>> getRecipeFor(EntryStack<?> entry) {
+                return entry.getValue() instanceof ItemStack stack && KitchenContent.MEAL.has(stack) && !Pages.shown(stack)
+                        ? Optional.of(List.of(new PageDisplay(Pages.meal(stack)))) : Optional.empty();
             }
         });
     }
@@ -80,18 +80,6 @@ public class KitchenReiPlugin implements REIClientPlugin {
 
     /** One recipe as REI sees it. */
     static final class PageDisplay extends BasicDisplay {
-        /** These displays never travel, so the serializer only exists because REI asks every display for one. */
-        private static final DisplaySerializer<PageDisplay> SERIALIZER = DisplaySerializer.of(
-                MapCodec.unit(() -> {
-                    throw new UnsupportedOperationException("client-side only");
-                }),
-                StreamCodec.of((buf, display) -> {
-                    throw new UnsupportedOperationException("client-side only");
-                }, buf -> {
-                    throw new UnsupportedOperationException("client-side only");
-                }),
-                false);
-
         final Pages.Page page;
 
         PageDisplay(Pages.Page page) {
@@ -110,11 +98,6 @@ public class KitchenReiPlugin implements REIClientPlugin {
         @Override
         public CategoryIdentifier<?> getCategoryIdentifier() {
             return id(page.station());
-        }
-
-        @Override
-        public DisplaySerializer<? extends PageDisplay> getSerializer() {
-            return SERIALIZER;
         }
     }
 

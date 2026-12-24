@@ -20,6 +20,8 @@ DATA = {'GRADE': ('Integer', 'Codec.intRange(1, 5)'), 'SEASONED': ('Boolean', 'C
         'MEAL': ('Meal', 'Meal.CODEC'), 'SOURCE': ('ResourceLocation', 'ResourceLocation.CODEC')}
 
 CALLS = [
+    ('Comparison.compareData(stack -> stack.get(KitchenContent.MEAL.get()))', 'Comparison.compareNbt()'),
+    ('Comparison.compareData(stack -> Sliced.source(stack.getItemStack()))', 'Comparison.compareNbt()'),
     ('CraftingInput.of(', 'com.itmecasey.heirloomkitchen.dev.DevGrid.of('),
     ('stack.set(DataComponents.LORE, new ItemLore(lines));', 'com.itmecasey.heirloomkitchen.version.ItemData.lore(stack, lines);'),
     ('public static final StreamCodec<ByteBuf, Open> CODEC = StreamCodec.composite(\n                BlockPos.STREAM_CODEC, Open::pos, ByteBufCodecs.VAR_INT, Open::station, Open::new);',
@@ -302,7 +304,7 @@ def use(text):
 
 
 def main():
-    for viewer in ('bei', 'smwti'):
+    for viewer in ('bei', 'jei', 'rei', 'reiforge', 'emi', 'jade', 'smwti'):
         pair = (ROOT / 'version-1/src' / viewer / 'java', ROOT / 'version-1.20.1/src' / viewer / 'java')
         if pair not in SOURCES:
             SOURCES.append(pair)

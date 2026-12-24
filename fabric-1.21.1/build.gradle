@@ -95,6 +95,7 @@ dependencies {
     modCompileOnly "curse.maven:roughly-enough-items-310111:6199139"
     modCompileOnly "curse.maven:architectury-api-419699:9608862"
     modCompileOnly "curse.maven:emi-580555:8081407"
+    modCompileOnly "curse.maven:jei-238222:7361888"
     modCompileOnly "curse.maven:jade-324717:10125395"
     compileOnly 'me.shedaniel.cloth:basic-math:0.6.1'
     if (devMods.contains('bei')) {
@@ -105,6 +106,9 @@ dependencies {
     }
     if (devMods.contains('arceffects')) {
         modLocalRuntime "com.itmecasey:arceffects:1.21.1-fabric-2026.12.5"
+    }
+    if (devMods.contains('jei')) {
+        modLocalRuntime "curse.maven:jei-238222:7361888"
     }
     if (devMods.contains('rei')) {
         modLocalRuntime "curse.maven:roughly-enough-items-310111:6199139"
