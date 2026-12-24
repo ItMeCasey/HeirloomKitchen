@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "heirloomfields:pepper",
+   "required": false
+  },
+  {
+   "id": "#c:crops/bell_pepper",
+   "required": false
+  }
+ ]
+}

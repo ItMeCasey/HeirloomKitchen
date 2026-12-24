@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SIS",
+  "# #",
+  "###"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:stick"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "#": {
+   "tag": "minecraft:planks"
+  }
+ },
+ "result": {
+  "id": "heirloomkitchen:cheese_press",
+  "count": 1
+ }
+}

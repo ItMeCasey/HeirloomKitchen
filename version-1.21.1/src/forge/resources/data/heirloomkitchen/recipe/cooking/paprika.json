@@ -1,0 +1,18 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "counter",
+ "ingredients": [
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/grinding_pepper"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:paprika",
+  "count": 1
+ },
+ "time": "mortar",
+ "tool": "heirloomkitchen:mortar_and_pestle"
+}

@@ -1,0 +1,47 @@
+{
+ "forge:condition": {
+  "type": "forge:and",
+  "values": [
+   {
+    "type": "heirloomkitchen:easy_recipes"
+   },
+   {
+    "type": "forge:or",
+    "values": [
+     {
+      "type": "forge:item_exists",
+      "item": "heirloomorchards:lemon_juice"
+     },
+     {
+      "type": "forge:item_exists",
+      "item": "heirloomorchards:lemon"
+     }
+    ]
+   }
+  ]
+ },
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:ing/egg"
+  },
+  {
+   "tag": "heirloomkitchen:ing/olive_oil"
+  },
+  {
+   "tag": "heirloomkitchen:ing/lemon_juice"
+  },
+  {
+   "item": "heirloomkitchen:mixing_bowl"
+  },
+  {
+   "item": "heirloomkitchen:whisk"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:mayonnaise",
+  "count": 1
+ }
+}

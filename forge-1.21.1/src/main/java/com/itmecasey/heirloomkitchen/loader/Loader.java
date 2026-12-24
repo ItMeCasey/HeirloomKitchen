@@ -1,0 +1,49 @@
+package com.itmecasey.heirloomkitchen.loader;
+
+import com.itmecasey.barelycore.api.registration.BarelyCoreRegistrations;
+import com.itmecasey.heirloomkitchen.ModInfo;
+import com.itmecasey.heirloomkitchen.forge.EasyRecipesCondition;
+import com.itmecasey.heirloomkitchen.forge.SlicedIngredient;
+import java.util.function.Supplier;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
+// core-bypass: Barely Core does not offer this on this version
+import net.minecraftforge.common.crafting.ingredients.IIngredientSerializer;
+// core-bypass: Barely Core does not offer this on this version
+import net.minecraftforge.registries.ForgeRegistries;
+
+/** What Forge does its own way: the sliced ingredient, the easy recipes condition and leftovers. */
+public final class Loader {
+    public static Supplier<IIngredientSerializer<SlicedIngredient>> SLICED;
+
+    private Loader() {
+    }
+
+    public static void register() {
+        SLICED = BarelyCoreRegistrations.register(ModInfo.ID, ForgeRegistries.Keys.INGREDIENT_SERIALIZERS, "sliced",
+                name -> SlicedIngredient.serializerType());
+        BarelyCoreRegistrations.register(ModInfo.ID, ForgeRegistries.Keys.CONDITION_SERIALIZERS, "easy_recipes",
+                id -> EasyRecipesCondition.CODEC);
+    }
+
+    /** The food ingredient inside a sliced one, or null. */
+    public static Ingredient slicedOf(Ingredient ingredient) {
+        return ingredient instanceof SlicedIngredient sliced ? sliced.food() : null;
+    }
+
+    /** What is kept on a player between visits. */
+    public static CompoundTag savedData(Player player) {
+        return player.getPersistentData();
+    }
+
+    /** Whether using a stack in a recipe leaves something behind. */
+    public static boolean hasRemainder(ItemStack stack) {
+        return stack.hasCraftingRemainingItem();
+    }
+
+    public static ItemStack remainder(ItemStack stack) {
+        return stack.hasCraftingRemainingItem() ? stack.getCraftingRemainingItem() : ItemStack.EMPTY;
+    }
+}

@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "heirloomorchards:olive_oil",
+   "required": false
+  },
+  {
+   "id": "#c:oils/olive",
+   "required": false
+  }
+ ]
+}

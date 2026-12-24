@@ -1,0 +1,13 @@
+{
+ "values": [
+  {
+   "id": "heirloomfields:dried_saffron",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:saffron",
+   "required": false
+  },
+  "heirloomkitchen:saffron_jar"
+ ]
+}

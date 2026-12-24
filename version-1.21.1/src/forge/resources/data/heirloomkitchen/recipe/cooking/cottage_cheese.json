@@ -1,0 +1,23 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "counter",
+ "ingredients": [
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/curds"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/salt"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:cottage_cheese",
+  "count": 1
+ },
+ "time": "counter"
+}

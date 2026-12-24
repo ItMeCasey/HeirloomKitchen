@@ -1,0 +1,48 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "counter",
+ "ingredients": [
+  {
+   "ingredient": {
+    "type": "heirloomkitchen:sliced",
+    "of": {
+     "tag": "heirloomkitchen:ing/lettuce"
+    }
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "type": "heirloomkitchen:sliced",
+    "of": {
+     "tag": "heirloomkitchen:ing/parmesan"
+    }
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "type": "heirloomkitchen:sliced",
+    "of": {
+     "tag": "heirloomkitchen:ing/cooked_chicken"
+    }
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "type": "heirloomkitchen:sliced",
+    "of": {
+     "tag": "heirloomkitchen:ing/bread"
+    }
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:caesar_salad",
+  "count": 1
+ },
+ "time": "whisk",
+ "tool": "heirloomkitchen:mixing_bowl"
+}

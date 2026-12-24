@@ -1,0 +1,190 @@
+{
+ "values": [
+  "minecraft:carrot",
+  {
+   "id": "heirloomfields:purple_carrot",
+   "required": false
+  },
+  "minecraft:potato",
+  "minecraft:beetroot",
+  "minecraft:pumpkin",
+  "minecraft:brown_mushroom",
+  "minecraft:red_mushroom",
+  {
+   "id": "heirloomfields:white_button",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:golden_oyster",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:lions_mane",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:shiitake",
+   "required": false
+  },
+  {
+   "id": "#c:mushrooms",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:tomato",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:striped_tomato",
+   "required": false
+  },
+  {
+   "id": "#c:crops/tomato",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:onion",
+   "required": false
+  },
+  {
+   "id": "#c:crops/onion",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:garlic",
+   "required": false
+  },
+  {
+   "id": "#c:crops/garlic",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:cabbage",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:giant_cabbage",
+   "required": false
+  },
+  {
+   "id": "#c:crops/cabbage",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:lettuce",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:giant_lettuce",
+   "required": false
+  },
+  {
+   "id": "#c:crops/lettuce",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:spinach",
+   "required": false
+  },
+  {
+   "id": "#c:crops/spinach",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:cucumber",
+   "required": false
+  },
+  {
+   "id": "#c:crops/cucumber",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:radish",
+   "required": false
+  },
+  {
+   "id": "#c:crops/radish",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:turnip",
+   "required": false
+  },
+  {
+   "id": "#c:crops/turnip",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:leek",
+   "required": false
+  },
+  {
+   "id": "#c:crops/leek",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:celery",
+   "required": false
+  },
+  {
+   "id": "#c:crops/celery",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:peas",
+   "required": false
+  },
+  {
+   "id": "#c:crops/peas",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:beans",
+   "required": false
+  },
+  {
+   "id": "#c:crops/bean",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:pepper",
+   "required": false
+  },
+  {
+   "id": "#c:crops/bell_pepper",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:chili",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:ghost_pepper",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:chili_powder",
+   "required": false
+  },
+  "heirloomkitchen:chili_flakes_jar",
+  {
+   "id": "#c:crops/chili_pepper",
+   "required": false
+  },
+  "minecraft:kelp",
+  "minecraft:dried_kelp",
+  {
+   "id": "heirloomfields:soybean",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:olive",
+   "required": false
+  },
+  "minecraft:baked_potato",
+  {
+   "id": "#c:foods/vegetable",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "rack",
+ "ingredients": [
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/young_monterey_jack_wheel"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:monterey_jack_wheel",
+  "count": 1
+ },
+ "time": "cheese_fresh"
+}

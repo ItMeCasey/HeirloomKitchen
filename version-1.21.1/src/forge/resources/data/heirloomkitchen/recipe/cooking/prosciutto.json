@@ -1,0 +1,23 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "rack",
+ "ingredients": [
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/porkchop"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/salt"
+   },
+   "count": 2
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:prosciutto",
+  "count": 1
+ },
+ "time": "drying"
+}

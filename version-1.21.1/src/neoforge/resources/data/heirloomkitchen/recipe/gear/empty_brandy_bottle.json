@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " G ",
+  "# #",
+  " # "
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:glass"
+  },
+  "G": {
+   "item": "minecraft:gold_nugget"
+  }
+ },
+ "result": {
+  "id": "heirloomkitchen:empty_brandy_bottle",
+  "count": 2
+ }
+}

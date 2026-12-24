@@ -1,0 +1,69 @@
+{
+ "values": [
+  "minecraft:milk_bucket",
+  {
+   "id": "heirloompastures:cow_milk_bottle",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:goat_milk_bottle",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:sheep_milk_bottle",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:buffalo_milk_bottle",
+   "required": false
+  },
+  "heirloomkitchen:butter",
+  "heirloomkitchen:cream_jug",
+  "heirloomkitchen:yogurt",
+  "heirloomkitchen:cream_cheese",
+  "heirloomkitchen:cheddar",
+  "heirloomkitchen:gouda",
+  "heirloomkitchen:parmesan",
+  "heirloomkitchen:string_cheese",
+  "heirloomkitchen:gruyere",
+  "heirloomkitchen:swiss",
+  "heirloomkitchen:monterey_jack",
+  "heirloomkitchen:colby",
+  "heirloomkitchen:provolone",
+  "heirloomkitchen:brie",
+  "heirloomkitchen:blue_cheese",
+  "heirloomkitchen:feta",
+  "heirloomkitchen:buffalo_mozzarella",
+  "heirloomkitchen:ricotta",
+  "heirloomkitchen:goat_cheese",
+  "heirloomkitchen:curds",
+  {
+   "id": "heirloompastures:duck_egg",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:goose_egg",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:turkey_egg",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:quail_egg",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:blue_egg",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:brown_egg",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:speckled_egg",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "heirloomkitchen:easy_recipes"
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/bread"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/cooked_chicken"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/lettuce"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/parmesan"
+   }
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  {
+   "type": "heirloomkitchen:sliced",
+   "of": {
+    "tag": "heirloomkitchen:ing/lettuce"
+   }
+  },
+  {
+   "type": "heirloomkitchen:sliced",
+   "of": {
+    "tag": "heirloomkitchen:ing/parmesan"
+   }
+  },
+  {
+   "type": "heirloomkitchen:sliced",
+   "of": {
+    "tag": "heirloomkitchen:ing/cooked_chicken"
+   }
+  },
+  {
+   "type": "heirloomkitchen:sliced",
+   "of": {
+    "tag": "heirloomkitchen:ing/bread"
+   }
+  },
+  {
+   "item": "heirloomkitchen:mixing_bowl"
+  },
+  {
+   "item": "heirloomkitchen:whisk"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:caesar_salad",
+  "count": 1
+ }
+}

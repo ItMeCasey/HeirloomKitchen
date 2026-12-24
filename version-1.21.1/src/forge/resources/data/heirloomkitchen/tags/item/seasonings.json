@@ -1,0 +1,52 @@
+{
+ "values": [
+  "heirloomkitchen:salt",
+  "heirloomkitchen:cloves",
+  "heirloomkitchen:ground_cloves",
+  "heirloomkitchen:nutmeg",
+  "heirloomkitchen:ground_nutmeg",
+  "heirloomkitchen:ground_cumin",
+  "heirloomkitchen:cumin_seeds",
+  "heirloomkitchen:paprika",
+  "heirloomkitchen:black_pepper_jar",
+  "heirloomkitchen:chili_flakes_jar",
+  "heirloomkitchen:cinnamon_jar",
+  "heirloomkitchen:clove_jar",
+  "heirloomkitchen:cumin_jar",
+  "heirloomkitchen:dried_herbs_jar",
+  "heirloomkitchen:ginger_jar",
+  "heirloomkitchen:nutmeg_jar",
+  "heirloomkitchen:paprika_jar",
+  "heirloomkitchen:saffron_jar",
+  "heirloomkitchen:salt_jar",
+  "heirloomkitchen:turmeric_jar",
+  {
+   "id": "heirloomfields:ground_black_pepper",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:chili_powder",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:dried_herbs",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:dried_ginger",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:dried_saffron",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:turmeric_powder",
+   "required": false
+  },
+  {
+   "id": "heirloomorchards:ground_cinnamon",
+   "required": false
+  }
+ ]
+}

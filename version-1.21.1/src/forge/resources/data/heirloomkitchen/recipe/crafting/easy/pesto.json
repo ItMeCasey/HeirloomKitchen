@@ -1,0 +1,38 @@
+{
+ "forge:condition": {
+  "type": "forge:and",
+  "values": [
+   {
+    "type": "heirloomkitchen:easy_recipes"
+   },
+   {
+    "type": "forge:item_exists",
+    "item": "heirloomfields:basil"
+   }
+  ]
+ },
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:ing/basil"
+  },
+  {
+   "tag": "heirloomkitchen:ing/garlic"
+  },
+  {
+   "tag": "heirloomkitchen:ing/olive_oil"
+  },
+  {
+   "tag": "heirloomkitchen:ing/parmesan"
+  },
+  {
+   "item": "heirloomkitchen:mortar_and_pestle"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:pesto",
+  "count": 1
+ }
+}

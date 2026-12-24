@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " S ",
+  "# #",
+  " # "
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:glass"
+  },
+  "S": {
+   "tag": "minecraft:planks"
+  }
+ },
+ "result": {
+  "id": "heirloomkitchen:empty_spice_jar",
+  "count": 4
+ }
+}

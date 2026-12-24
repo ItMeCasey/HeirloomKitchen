@@ -1,0 +1,55 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "heirloomkitchen:easy_recipes"
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/beans"
+   ]
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/garlic"
+   ]
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/lemon"
+   ]
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/olive_oil"
+   ]
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:ing/beans"
+  },
+  {
+   "tag": "heirloomkitchen:ing/garlic"
+  },
+  {
+   "tag": "heirloomkitchen:ing/olive_oil"
+  },
+  {
+   "tag": "heirloomkitchen:ing/lemon"
+  },
+  {
+   "item": "heirloomkitchen:mortar_and_pestle"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:hummus",
+  "count": 1
+ }
+}

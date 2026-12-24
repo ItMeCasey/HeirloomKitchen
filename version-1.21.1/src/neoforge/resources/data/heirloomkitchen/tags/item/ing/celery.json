@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "heirloomfields:celery",
+   "required": false
+  },
+  {
+   "id": "#c:crops/celery",
+   "required": false
+  }
+ ]
+}

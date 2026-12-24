@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "heirloomfields:turnip",
+   "required": false
+  },
+  {
+   "id": "#c:crops/turnip",
+   "required": false
+  }
+ ]
+}

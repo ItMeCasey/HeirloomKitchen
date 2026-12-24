@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " C ",
+  "C C",
+  "#F#"
+ ],
+ "key": {
+  "C": {
+   "item": "minecraft:copper_ingot"
+  },
+  "#": {
+   "item": "minecraft:bricks"
+  },
+  "F": {
+   "item": "minecraft:furnace"
+  }
+ },
+ "result": {
+  "id": "heirloomkitchen:still",
+  "count": 1
+ }
+}

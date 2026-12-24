@@ -1,0 +1,29 @@
+{
+ "forge:condition": {
+  "type": "heirloomkitchen:easy_recipes"
+ },
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:ing/flour_sack"
+  },
+  {
+   "tag": "heirloomkitchen:ing/egg"
+  },
+  {
+   "tag": "heirloomkitchen:ing/sugar"
+  },
+  {
+   "item": "heirloomkitchen:mixing_bowl"
+  },
+  {
+   "item": "heirloomkitchen:whisk"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:cake_batter",
+  "count": 1
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/blue_cheese"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/pear"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/shelled_walnut"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/spinach"
+   }
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:ing/spinach"
+  },
+  {
+   "type": "heirloomkitchen:sliced",
+   "of": {
+    "tag": "heirloomkitchen:ing/pear"
+   }
+  },
+  {
+   "tag": "heirloomkitchen:ing/shelled_walnut"
+  },
+  {
+   "tag": "heirloomkitchen:ing/blue_cheese"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:spinach_pear_salad",
+  "count": 1
+ }
+}

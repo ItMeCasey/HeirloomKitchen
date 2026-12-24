@@ -1,0 +1,49 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/bread"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/cooked_any_fish"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/mayonnaise"
+   }
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  {
+   "type": "heirloomkitchen:sliced",
+   "of": {
+    "tag": "heirloomkitchen:ing/bread"
+   }
+  },
+  {
+   "type": "heirloomkitchen:sliced",
+   "of": {
+    "tag": "heirloomkitchen:ing/cooked_any_fish"
+   }
+  },
+  {
+   "tag": "heirloomkitchen:ing/mayonnaise"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:fish_sandwich",
+  "count": 1
+ }
+}

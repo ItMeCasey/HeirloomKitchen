@@ -1,0 +1,55 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "heirloomkitchen:easy_recipes"
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/cucumber"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/mint"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/yogurt"
+   }
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  {
+   "type": "heirloomkitchen:sliced",
+   "of": {
+    "tag": "heirloomkitchen:ing/cucumber"
+   }
+  },
+  {
+   "tag": "heirloomkitchen:ing/yogurt"
+  },
+  {
+   "tag": "heirloomkitchen:ing/mint"
+  },
+  {
+   "item": "heirloomkitchen:mixing_bowl"
+  },
+  {
+   "item": "heirloomkitchen:whisk"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:cucumber_salad",
+  "count": 1
+ }
+}

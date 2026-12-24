@@ -1,0 +1,44 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "oven",
+ "ingredients": [
+  {
+   "ingredient": {
+    "type": "heirloomkitchen:sliced",
+    "of": {
+     "tag": "heirloomkitchen:ing/carrot"
+    }
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "type": "heirloomkitchen:sliced",
+    "of": {
+     "tag": "heirloomkitchen:ing/turnip"
+    }
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "type": "heirloomkitchen:sliced",
+    "of": {
+     "tag": "heirloomkitchen:ing/onion"
+    }
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/olive_oil"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:roast_vegetables",
+  "count": 1
+ },
+ "time": "oven"
+}

@@ -1,0 +1,56 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "heirloomkitchen:easy_recipes"
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/dried_herbs"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/porkchop"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/salt"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:knives"
+   }
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:ing/porkchop"
+  },
+  {
+   "tag": "heirloomkitchen:ing/dried_herbs"
+  },
+  {
+   "tag": "heirloomkitchen:ing/salt"
+  },
+  {
+   "tag": "heirloomkitchen:knives"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:pork_sausages",
+  "count": 1
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "heirloomkitchen:easy_recipes"
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/dried_herbs"
+   ]
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/porkchop"
+   ]
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/salt"
+   ]
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:knives"
+   ]
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:ing/porkchop"
+  },
+  {
+   "tag": "heirloomkitchen:ing/dried_herbs"
+  },
+  {
+   "tag": "heirloomkitchen:ing/salt"
+  },
+  {
+   "tag": "heirloomkitchen:knives"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:pork_sausages",
+  "count": 1
+ }
+}

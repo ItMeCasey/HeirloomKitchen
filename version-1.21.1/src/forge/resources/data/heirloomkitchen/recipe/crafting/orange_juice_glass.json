@@ -1,0 +1,24 @@
+{
+ "forge:condition": {
+  "type": "forge:item_exists",
+  "item": "heirloomorchards:orange"
+ },
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:ing/orange"
+  },
+  {
+   "tag": "heirloomkitchen:ing/orange"
+  },
+  {
+   "tag": "heirloomkitchen:ing/empty_glass"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:orange_juice_glass",
+  "count": 1
+ }
+}

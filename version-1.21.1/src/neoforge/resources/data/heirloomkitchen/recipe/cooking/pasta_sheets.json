@@ -1,0 +1,24 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "counter",
+ "ingredients": [
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/flour_sack"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/egg"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:pasta_sheets",
+  "count": 1
+ },
+ "time": "whisk",
+ "tool": "heirloomkitchen:mixing_bowl"
+}

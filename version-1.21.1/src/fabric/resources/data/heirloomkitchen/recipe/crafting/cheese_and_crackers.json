@@ -1,0 +1,34 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/cheddar"
+   ]
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/hardtack"
+   ]
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  {
+   "fabric:type": "heirloomkitchen:sliced",
+   "of": {
+    "tag": "heirloomkitchen:ing/cheddar"
+   }
+  },
+  {
+   "tag": "heirloomkitchen:ing/hardtack"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:cheese_and_crackers",
+  "count": 1
+ }
+}

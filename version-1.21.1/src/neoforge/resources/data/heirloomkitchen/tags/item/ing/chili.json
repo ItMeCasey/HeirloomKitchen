@@ -1,0 +1,21 @@
+{
+ "values": [
+  {
+   "id": "heirloomfields:chili",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:ghost_pepper",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:chili_powder",
+   "required": false
+  },
+  "heirloomkitchen:chili_flakes_jar",
+  {
+   "id": "#c:crops/chili_pepper",
+   "required": false
+  }
+ ]
+}

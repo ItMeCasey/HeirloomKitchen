@@ -1,0 +1,23 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/margherita_pizza"
+   }
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:ing/margherita_pizza"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:cheese_pizza_slice",
+  "count": 4
+ }
+}

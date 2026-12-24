@@ -1,0 +1,16 @@
+{
+ "values": [
+  {
+   "id": "heirloomfields:cabbage",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:giant_cabbage",
+   "required": false
+  },
+  {
+   "id": "#c:crops/cabbage",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "forge:condition": {
+  "type": "forge:and",
+  "values": [
+   {
+    "type": "forge:or",
+    "values": [
+     {
+      "type": "forge:item_exists",
+      "item": "heirloomorchards:lemon_juice"
+     },
+     {
+      "type": "forge:item_exists",
+      "item": "heirloomorchards:lemon"
+     }
+    ]
+   },
+   {
+    "type": "forge:item_exists",
+    "item": "heirloomfields:quinoa"
+   }
+  ]
+ },
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:ing/quinoa"
+  },
+  {
+   "type": "heirloomkitchen:sliced",
+   "of": {
+    "tag": "heirloomkitchen:ing/cucumber"
+   }
+  },
+  {
+   "tag": "heirloomkitchen:ing/lemon_juice"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:quinoa_salad",
+  "count": 1
+ }
+}

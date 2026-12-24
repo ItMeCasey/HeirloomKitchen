@@ -1,0 +1,41 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "stove",
+ "ingredients": [
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/egg"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "type": "heirloomkitchen:sliced",
+    "of": {
+     "tag": "heirloomkitchen:ing/tomato"
+    }
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "type": "heirloomkitchen:sliced",
+    "of": {
+     "tag": "heirloomkitchen:ing/onion"
+    }
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/paprika"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:shakshuka",
+  "count": 1
+ },
+ "time": "stove"
+}

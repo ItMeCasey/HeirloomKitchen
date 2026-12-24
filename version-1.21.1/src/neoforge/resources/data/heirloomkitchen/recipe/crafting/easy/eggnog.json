@@ -1,0 +1,72 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "heirloomkitchen:easy_recipes"
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/egg"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/empty_mug"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/ground_nutmeg"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/milk"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/sugar"
+   }
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:ing/milk"
+  },
+  {
+   "tag": "heirloomkitchen:ing/egg"
+  },
+  {
+   "tag": "heirloomkitchen:ing/sugar"
+  },
+  {
+   "tag": "heirloomkitchen:ing/ground_nutmeg"
+  },
+  {
+   "tag": "heirloomkitchen:ing/empty_mug"
+  },
+  {
+   "item": "heirloomkitchen:mixing_bowl"
+  },
+  {
+   "item": "heirloomkitchen:whisk"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:eggnog",
+  "count": 1
+ }
+}

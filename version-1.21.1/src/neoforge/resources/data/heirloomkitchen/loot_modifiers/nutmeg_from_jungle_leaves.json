@@ -1,0 +1,15 @@
+{
+ "type": "neoforge:add_table",
+ "table": "heirloomkitchen:extra/nutmeg_from_jungle_leaves",
+ "conditions": [
+  {
+   "condition": "minecraft:any_of",
+   "terms": [
+    {
+     "condition": "neoforge:loot_table_id",
+     "loot_table_id": "minecraft:blocks/jungle_leaves"
+    }
+   ]
+  }
+ ]
+}

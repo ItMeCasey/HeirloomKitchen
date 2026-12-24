@@ -1,0 +1,17 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "rack",
+ "ingredients": [
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/young_sheep_cheese_wheel"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:sheep_cheese_wheel",
+  "count": 1
+ },
+ "time": "cheese_hard"
+}

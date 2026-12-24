@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "III",
+  "# #",
+  "###"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "#": {
+   "item": "minecraft:bricks"
+  }
+ },
+ "result": {
+  "id": "heirloomkitchen:stove",
+  "count": 1
+ }
+}

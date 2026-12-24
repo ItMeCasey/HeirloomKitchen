@@ -1,0 +1,46 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "heirloomkitchen:easy_recipes"
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/goat_milk_bottle"
+   ]
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/rennet"
+   ]
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/sheep_milk_bottle"
+   ]
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:ing/goat_milk_bottle"
+  },
+  {
+   "tag": "heirloomkitchen:ing/sheep_milk_bottle"
+  },
+  {
+   "tag": "heirloomkitchen:ing/rennet"
+  },
+  {
+   "item": "heirloomkitchen:cheese_press"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:halloumi",
+  "count": 1
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "values": [
+  {
+   "id": "heirloomfields:turmeric_powder",
+   "required": false
+  },
+  "heirloomkitchen:turmeric_jar"
+ ]
+}

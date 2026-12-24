@@ -1,0 +1,39 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "heirloomkitchen:easy_recipes"
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/curds"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/paprika"
+   }
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:ing/curds"
+  },
+  {
+   "tag": "heirloomkitchen:ing/paprika"
+  },
+  {
+   "item": "heirloomkitchen:cheese_press"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:young_muenster_wheel",
+  "count": 1
+ }
+}

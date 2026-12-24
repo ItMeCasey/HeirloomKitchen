@@ -1,0 +1,11 @@
+{
+ "type": "heirloomkitchen:chopping",
+ "ingredient": {
+  "item": "heirloomkitchen:muenster_wheel"
+ },
+ "result": {
+  "id": "heirloomkitchen:muenster",
+  "count": 4
+ },
+ "chops": 4
+}

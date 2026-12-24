@@ -1,0 +1,27 @@
+{
+ "forge:condition": {
+  "type": "forge:item_exists",
+  "item": "heirloomorchards:lemon"
+ },
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:ing/lemon"
+  },
+  {
+   "tag": "heirloomkitchen:ing/raspberry"
+  },
+  {
+   "tag": "heirloomkitchen:ing/sugar"
+  },
+  {
+   "tag": "heirloomkitchen:ing/empty_glass"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:pink_lemonade",
+  "count": 1
+ }
+}

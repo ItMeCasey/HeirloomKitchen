@@ -1,0 +1,32 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "oven",
+ "ingredients": [
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/pie_dough"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "type": "heirloomkitchen:sliced",
+    "of": {
+     "tag": "heirloomkitchen:ing/apple"
+    }
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/sugar"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:apple_pie",
+  "count": 1
+ },
+ "time": "oven"
+}

@@ -1,0 +1,39 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "stove",
+ "ingredients": [
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/bone_broth"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/dried_noodles"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/egg"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "fabric:type": "heirloomkitchen:sliced",
+    "of": {
+     "tag": "heirloomkitchen:ing/porkchop"
+    }
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:ramen",
+  "count": 1
+ },
+ "time": "stove",
+ "tool": "heirloomkitchen:cooking_pot"
+}

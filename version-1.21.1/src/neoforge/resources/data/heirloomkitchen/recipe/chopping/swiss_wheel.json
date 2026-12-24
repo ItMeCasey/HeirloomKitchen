@@ -1,0 +1,11 @@
+{
+ "type": "heirloomkitchen:chopping",
+ "ingredient": {
+  "item": "heirloomkitchen:swiss_wheel"
+ },
+ "result": {
+  "id": "heirloomkitchen:swiss",
+  "count": 4
+ },
+ "chops": 4
+}

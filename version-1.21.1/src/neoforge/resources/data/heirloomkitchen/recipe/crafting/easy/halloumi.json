@@ -1,0 +1,49 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "heirloomkitchen:easy_recipes"
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/goat_milk_bottle"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/rennet"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/sheep_milk_bottle"
+   }
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:ing/goat_milk_bottle"
+  },
+  {
+   "tag": "heirloomkitchen:ing/sheep_milk_bottle"
+  },
+  {
+   "tag": "heirloomkitchen:ing/rennet"
+  },
+  {
+   "item": "heirloomkitchen:cheese_press"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:halloumi",
+  "count": 1
+ }
+}

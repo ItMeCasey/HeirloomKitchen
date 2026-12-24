@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " S ",
+  "# #",
+  "###"
+ ],
+ "key": {
+  "S": {
+   "tag": "minecraft:planks"
+  },
+  "#": {
+   "item": "minecraft:clay_ball"
+  }
+ },
+ "result": {
+  "id": "heirloomkitchen:fermenting_crock",
+  "count": 1
+ }
+}

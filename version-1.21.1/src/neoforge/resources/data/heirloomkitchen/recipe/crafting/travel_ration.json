@@ -1,0 +1,43 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/beef_jerky"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/dried_fruit_pouch"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/hardtack"
+   }
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:ing/hardtack"
+  },
+  {
+   "tag": "heirloomkitchen:ing/beef_jerky"
+  },
+  {
+   "tag": "heirloomkitchen:ing/dried_fruit_pouch"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:travel_ration",
+  "count": 1
+ }
+}

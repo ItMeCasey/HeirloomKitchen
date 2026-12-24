@@ -1,0 +1,11 @@
+{
+ "type": "heirloomkitchen:chopping",
+ "ingredient": {
+  "item": "heirloomkitchen:edam_wheel"
+ },
+ "result": {
+  "id": "heirloomkitchen:edam",
+  "count": 4
+ },
+ "chops": 4
+}

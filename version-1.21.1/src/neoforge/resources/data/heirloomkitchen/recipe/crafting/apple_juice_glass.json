@@ -1,0 +1,36 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/apple"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/empty_glass"
+   }
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:ing/apple"
+  },
+  {
+   "tag": "heirloomkitchen:ing/apple"
+  },
+  {
+   "tag": "heirloomkitchen:ing/empty_glass"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:apple_juice_glass",
+  "count": 1
+ }
+}

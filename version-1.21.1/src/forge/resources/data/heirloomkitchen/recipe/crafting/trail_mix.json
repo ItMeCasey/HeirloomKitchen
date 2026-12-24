@@ -1,0 +1,24 @@
+{
+ "forge:condition": {
+  "type": "forge:item_exists",
+  "item": "heirloomfields:raisins"
+ },
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:ing/any_nut"
+  },
+  {
+   "tag": "heirloomkitchen:ing/raisins"
+  },
+  {
+   "tag": "heirloomkitchen:ing/chocolate_bar"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:trail_mix",
+  "count": 1
+ }
+}

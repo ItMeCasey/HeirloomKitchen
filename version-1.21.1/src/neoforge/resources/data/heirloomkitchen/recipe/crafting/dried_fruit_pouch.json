@@ -1,0 +1,43 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/dried_apple"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/dried_apricot"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/empty_pouch"
+   }
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:ing/dried_apple"
+  },
+  {
+   "tag": "heirloomkitchen:ing/dried_apricot"
+  },
+  {
+   "tag": "heirloomkitchen:ing/empty_pouch"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:dried_fruit_pouch",
+  "count": 1
+ }
+}

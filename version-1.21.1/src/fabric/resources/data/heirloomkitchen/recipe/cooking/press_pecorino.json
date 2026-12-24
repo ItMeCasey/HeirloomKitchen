@@ -1,0 +1,30 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "counter",
+ "ingredients": [
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/sheep_milk_bottle"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/rennet"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/salt"
+   },
+   "count": 2
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:young_pecorino_wheel",
+  "count": 1
+ },
+ "time": "press",
+ "tool": "heirloomkitchen:cheese_press"
+}

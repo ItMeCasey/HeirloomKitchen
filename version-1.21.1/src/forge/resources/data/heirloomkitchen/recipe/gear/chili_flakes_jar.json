@@ -1,0 +1,20 @@
+{
+ "forge:condition": {
+  "type": "forge:item_exists",
+  "item": "heirloomfields:chili_powder"
+ },
+ "type": "heirloomkitchen:shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:jar/chili_flakes_jar"
+  },
+  {
+   "item": "heirloomkitchen:empty_spice_jar"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:chili_flakes_jar",
+  "count": 1
+ }
+}

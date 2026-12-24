@@ -1,0 +1,11 @@
+{
+ "type": "heirloomkitchen:chopping",
+ "ingredient": {
+  "item": "heirloomkitchen:colby_wheel"
+ },
+ "result": {
+  "id": "heirloomkitchen:colby",
+  "count": 4
+ },
+ "chops": 4
+}

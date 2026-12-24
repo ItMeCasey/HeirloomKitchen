@@ -1,0 +1,19 @@
+{
+ "type": "heirloomkitchen:shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:brown_mushroom"
+  },
+  {
+   "item": "minecraft:brown_mushroom"
+  },
+  {
+   "item": "minecraft:short_grass"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:rennet",
+  "count": 2
+ }
+}

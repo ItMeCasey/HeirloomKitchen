@@ -1,0 +1,17 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "rack",
+ "ingredients": [
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/young_pecorino_wheel"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:pecorino_wheel",
+  "count": 1
+ },
+ "time": "cheese_hard"
+}

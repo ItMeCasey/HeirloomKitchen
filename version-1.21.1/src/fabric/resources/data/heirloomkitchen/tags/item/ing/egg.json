@@ -1,0 +1,33 @@
+{
+ "values": [
+  "minecraft:egg",
+  {
+   "id": "heirloompastures:duck_egg",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:goose_egg",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:turkey_egg",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:quail_egg",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:blue_egg",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:brown_egg",
+   "required": false
+  },
+  {
+   "id": "heirloompastures:speckled_egg",
+   "required": false
+  }
+ ]
+}

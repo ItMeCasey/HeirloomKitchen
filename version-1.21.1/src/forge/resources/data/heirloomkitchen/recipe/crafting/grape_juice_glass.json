@@ -1,0 +1,20 @@
+{
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:ing/grape"
+  },
+  {
+   "tag": "heirloomkitchen:ing/grape"
+  },
+  {
+   "tag": "heirloomkitchen:ing/empty_glass"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:grape_juice_glass",
+  "count": 1
+ }
+}

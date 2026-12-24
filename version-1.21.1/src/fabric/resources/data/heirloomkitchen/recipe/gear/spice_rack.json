@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  "S S",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "tag": "minecraft:wooden_slabs"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "id": "heirloomkitchen:spice_rack",
+  "count": 1
+ }
+}

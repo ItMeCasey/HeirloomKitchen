@@ -1,0 +1,29 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "heirloomkitchen:easy_recipes"
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/milk"
+   }
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": true,
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:ing/milk"
+  },
+  {
+   "item": "heirloomkitchen:butter_churn"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:butter",
+  "count": 1
+ }
+}

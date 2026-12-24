@@ -1,0 +1,18 @@
+{
+ "type": "heirloomkitchen:cooking",
+ "station": "counter",
+ "ingredients": [
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/milk"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:cream_jug",
+  "count": 1
+ },
+ "time": "churn",
+ "tool": "heirloomkitchen:butter_churn"
+}

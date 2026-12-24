@@ -1,0 +1,26 @@
+{
+ "values": [
+  "minecraft:brown_mushroom",
+  "minecraft:red_mushroom",
+  {
+   "id": "heirloomfields:white_button",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:golden_oyster",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:lions_mane",
+   "required": false
+  },
+  {
+   "id": "heirloomfields:shiitake",
+   "required": false
+  },
+  {
+   "id": "#c:mushrooms",
+   "required": false
+  }
+ ]
+}

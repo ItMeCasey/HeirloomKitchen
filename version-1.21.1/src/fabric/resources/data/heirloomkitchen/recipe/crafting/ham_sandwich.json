@@ -1,0 +1,49 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/bread"
+   ]
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/cooked_porkchop"
+   ]
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/lettuce"
+   ]
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  {
+   "fabric:type": "heirloomkitchen:sliced",
+   "of": {
+    "tag": "heirloomkitchen:ing/bread"
+   }
+  },
+  {
+   "fabric:type": "heirloomkitchen:sliced",
+   "of": {
+    "tag": "heirloomkitchen:ing/cooked_porkchop"
+   }
+  },
+  {
+   "fabric:type": "heirloomkitchen:sliced",
+   "of": {
+    "tag": "heirloomkitchen:ing/lettuce"
+   }
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:ham_sandwich",
+  "count": 1
+ }
+}

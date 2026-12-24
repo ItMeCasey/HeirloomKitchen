@@ -1,0 +1,40 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/dried_apple"
+   ]
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/dried_apricot"
+   ]
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/empty_pouch"
+   ]
+  }
+ ],
+ "type": "heirloomkitchen:shapeless",
+ "easy": false,
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "heirloomkitchen:ing/dried_apple"
+  },
+  {
+   "tag": "heirloomkitchen:ing/dried_apricot"
+  },
+  {
+   "tag": "heirloomkitchen:ing/empty_pouch"
+  }
+ ],
+ "result": {
+  "id": "heirloomkitchen:dried_fruit_pouch",
+  "count": 1
+ }
+}

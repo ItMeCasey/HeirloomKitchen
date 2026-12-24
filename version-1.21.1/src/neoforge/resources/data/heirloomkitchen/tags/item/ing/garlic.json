@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "heirloomfields:garlic",
+   "required": false
+  },
+  {
+   "id": "#c:crops/garlic",
+   "required": false
+  }
+ ]
+}
