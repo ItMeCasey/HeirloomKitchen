@@ -1,6 +1,6 @@
 package com.itmecasey.heirloomkitchen.version;
 
-import com.itmecasey.heirloomkitchen.neoforge.Settings;
+import com.itmecasey.heirloomkitchen.Settings;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;

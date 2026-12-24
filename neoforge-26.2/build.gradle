@@ -16,9 +16,11 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 sourceSets {
     main {
-        java.srcDir '../neoforge-26/src/main/java'
+        java.srcDir '../version-26/src/main/java'
+        java.srcDir '../version-26/src/neoforge/java'
         java.srcDir '../common/src/main/java'
         java.srcDir '../version-26.1/src/main/java'
+        java.srcDir '../version-26.1/src/neoforge/java'
         java.srcDir '../version-26.2/src/main/java'
         resources.srcDir '../neoforge-26/src/main/resources'
         resources.srcDir '../common/src/main/resources'
@@ -26,7 +28,7 @@ sourceSets {
         resources.srcDir '../version-26.1/src/main/resources'
         // The headless self test only exists with -PdevTools; release jars never contain it.
         if (project.hasProperty('devTools')) {
-            java.srcDir '../neoforge-26/src/dev/java'
+            java.srcDir '../version-26/src/dev/java'
             java.srcDir "../version-${minecraft_version}/src/dev/java"
         }
     }
