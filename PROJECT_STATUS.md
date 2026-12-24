@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-24
-Summary: Version 2026.12.1 is released on GitHub and uploaded to CurseForge, waiting for moderator approval, with its description and gallery; Jade and KubeJS support added since then is not released.
+Summary: Every loader and version from 1.20.1 to 26.x is built and passes the self test; the new builds are not pushed, not seen on a real client and not released.
 Spend: none
 
 ## Artwork
@@ -46,7 +46,8 @@ Spend: none
 - [ ] The new NeoForge builds seen on a real client, item icons above all (w:2)
 - [x] Forge and Fabric on 26.x: all 12 builds pass the self test (w:5)
 - [x] Forge and Fabric builds on Barely Core 2026.12.30, the two Core workarounds removed (w:1)
-- [ ] 1.21.1 and 1.20.1 on NeoForge, Forge and Fabric (w:5)
+- [x] 1.21.1 and 1.20.1 on NeoForge, Forge and Fabric (w:5)
+- [~] Recipe viewers, Jade, SMWTI and scripting on 1.20.1 and 1.21.1: compiled, server side run; viewer pages not seen in game (w:3)
 - [ ] Ports released (w:2)
 
 ## Testing and release
