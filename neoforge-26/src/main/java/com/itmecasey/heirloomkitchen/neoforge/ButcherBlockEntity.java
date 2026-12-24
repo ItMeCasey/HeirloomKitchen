@@ -1,10 +1,10 @@
 package com.itmecasey.heirloomkitchen.neoforge;
 
+import com.itmecasey.heirloomkitchen.version.SyncedBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Containers;
 import net.minecraft.world.WorldlyContainer;
@@ -16,7 +16,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 /** What lies on a butcher block and how far it has been chopped. Synced to clients for drawing. */
-public final class ButcherBlockEntity extends BlockEntity implements WorldlyContainer {
+public final class ButcherBlockEntity extends SyncedBlockEntity implements WorldlyContainer {
     /** The first food and up to five laid on it. */
     private static final int SLOTS = 6;
     private ItemStack food = ItemStack.EMPTY;
@@ -245,16 +245,6 @@ public final class ButcherBlockEntity extends BlockEntity implements WorldlyCont
         output.putInt("chops", chops);
         output.putInt("needed", needed);
         output.putInt("side", side.get2DDataValue());
-    }
-
-    @Override
-    public ClientboundBlockEntityDataPacket getUpdatePacket() {
-        return ClientboundBlockEntityDataPacket.create(this);
-    }
-
-    @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveCustomOnly(registries);
     }
 
     @Override

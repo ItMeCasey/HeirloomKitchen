@@ -5,8 +5,6 @@ import com.mojang.brigadier.StringReader;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiConsumer;
-import net.minecraft.commands.CommandBuildContext;
-import net.minecraft.commands.arguments.item.ItemArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -132,8 +130,8 @@ final class SlicedSelfTest {
         check.accept("sliced steak spoils as steak does", Spoilage.spoils(sliced("minecraft:cooked_beef"))
                 && !Spoilage.spoils(sliced("salami")));
         try {
-            var argument = ItemArgument.item(CommandBuildContext.simple(level.registryAccess(), level.enabledFeatures()));
-            ItemStack given = argument.parse(new StringReader(
+            var parser = new net.minecraft.commands.arguments.item.ItemParser(level.registryAccess());
+            ItemStack given = parser.parse(new StringReader(
                     "heirloomkitchen:sliced_food[heirloomkitchen:source='minecraft:apple']")).createItemStack(1);
             check.accept("sliced food written for /give equals the chopped one",
                     ItemStack.isSameItemSameComponents(given, sliced("minecraft:apple")));

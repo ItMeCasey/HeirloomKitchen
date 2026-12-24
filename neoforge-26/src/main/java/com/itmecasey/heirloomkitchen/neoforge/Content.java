@@ -1,5 +1,6 @@
 package com.itmecasey.heirloomkitchen.neoforge;
 
+import com.itmecasey.heirloomkitchen.version.Mc;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -17,7 +18,6 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.component.Consumables;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -34,13 +34,9 @@ import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.PressurePlateBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
-import net.minecraft.world.level.block.UntintedParticleLeavesBlock;
-import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 
 /** Registers everything listed in {@code content.json}, which scripts/gen_assets.py writes from the art. Mechanics live with their blocks. */
@@ -131,27 +127,26 @@ public final class Content {
     }
 
     private static Block create(String id, String type, int stages, BlockBehaviour.Properties base) {
-        BlockBehaviour.Properties wood = base.strength(2.0F, 3.0F).sound(SoundType.WOOD);
+        BlockBehaviour.Properties wood = Mc.wood(base.strength(2.0F, 3.0F));
         return switch (type) {
             case "cube" -> new Block(wood);
             case "pillar" -> new RotatedPillarBlock(wood);
-            case "leaves" -> new UntintedParticleLeavesBlock(0.0F, ParticleTypes.CHERRY_LEAVES, AmbientLeavesBlockSoundPlayer.noAmbientSound(),
-                    base.strength(0.2F).sound(SoundType.GRASS).randomTicks().noOcclusion());
-            case "plant" -> new PlantBlock(base.noCollision().instabreak().sound(SoundType.GRASS).noOcclusion());
+            case "leaves" -> Mc.leaves(Mc.grass(base.strength(0.2F)).randomTicks().noOcclusion());
+            case "plant" -> new PlantBlock(Mc.grass(base.noCollision().instabreak()).noOcclusion());
             case "stairs" -> new StairBlock(Blocks.OAK_PLANKS.defaultBlockState(), wood) { };
             case "slab" -> new SlabBlock(wood);
             case "fence" -> new FenceBlock(wood);
             case "fence_gate" -> new FenceGateBlock(WoodType.OAK, wood);
-            case "button" -> new ButtonBlock(BlockSetType.OAK, 30, base.noCollision().strength(0.5F)) { };
-            case "pressure_plate" -> new PressurePlateBlock(BlockSetType.OAK, wood.noCollision()) { };
-            case "door" -> new DoorBlock(BlockSetType.OAK, wood.noOcclusion()) { };
-            case "trapdoor" -> new TrapDoorBlock(BlockSetType.OAK, wood.noOcclusion()) { };
+            case "button" -> new ButtonBlock(Mc.WOOD_SET, 30, base.noCollision().strength(0.5F)) { };
+            case "pressure_plate" -> new PressurePlateBlock(Mc.WOOD_SET, wood.noCollision()) { };
+            case "door" -> new DoorBlock(Mc.WOOD_SET, wood.noOcclusion()) { };
+            case "trapdoor" -> new TrapDoorBlock(Mc.WOOD_SET, wood.noOcclusion()) { };
             case "staged" -> StagedBlock.of(stages, wood.noOcclusion());
             case "station" -> id.equals("butcher_block") ? new ButcherBlock(wood.noOcclusion().dynamicShape())
                     : id.endsWith("_wheel") ? new KitchenBlocks.Wheel(wood.noOcclusion()) : new KitchenBlocks.Counter(wood.noOcclusion());
             case "countertool" -> new CounterToolBlock(wood.noOcclusion());
             case "tall" -> new KitchenBlocks.Tall(wood.noOcclusion());
-            case "crop" -> StagedBlock.of(stages, base.noCollision().instabreak().sound(SoundType.GRASS).noOcclusion());
+            case "crop" -> StagedBlock.of(stages, Mc.grass(base.noCollision().instabreak()).noOcclusion());
             default -> throw new IllegalStateException("content.json has an unknown block type: " + type);
         };
     }

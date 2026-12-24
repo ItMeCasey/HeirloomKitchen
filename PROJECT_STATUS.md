@@ -41,6 +41,13 @@ Spend: none
 - [x] Wiki built (w:2)
 - [x] Wiki live (w:1)
 
+## Ports
+- [x] NeoForge 26.1.2, 26.2, 26.3 and 26.4 pass the self test (w:4)
+- [ ] The new NeoForge builds seen on a real client, item icons above all (w:2)
+- [ ] Forge and Fabric on 26.x, which need load conditions, custom ingredients and item models in Barely Core (w:5)
+- [ ] 1.21.1 and 1.20.1 on NeoForge, Forge and Fabric (w:5)
+- [ ] Ports released (w:2)
+
 ## Testing and release
 - [x] Shared CI installed and green (w:1)
 - [~] Recipe viewer and SMWTI integrations: every station page, the Mixing Bowl pages and the Easy Recipes option seen in BEI and JEI in a hidden client; REI not seen in game; no EMI build for 26.3 (w:3)

@@ -1,13 +1,12 @@
 package com.itmecasey.heirloomkitchen.neoforge.client;
 
+import com.itmecasey.heirloomkitchen.version.LayerQuads;
 import com.itmecasey.heirloomkitchen.ModInfo;
 import com.itmecasey.heirloomkitchen.neoforge.KitchenContent;
 import com.itmecasey.heirloomkitchen.neoforge.Sliced;
 import com.mojang.serialization.MapCodec;
 import java.util.ArrayList;
-import java.util.IdentityHashMap;
 import java.util.List;
-import java.util.Map;
 import net.minecraft.client.model.geom.builders.UVPair;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.item.ItemModel;
@@ -15,15 +14,12 @@ import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.resources.model.ResolvableModel;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
-import net.minecraft.client.resources.model.geometry.ItemQuads;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.ItemOwner;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-// core-bypass: Barely Core has no item model registration
-import net.neoforged.neoforge.client.event.RegisterItemModelsEvent;
 import org.joml.Matrix4fc;
 import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
@@ -38,8 +34,8 @@ public final class SlicedItemModel implements ItemModel {
     private static final float GAP = 1.4F / 16;
     private static final float SCALE = 0.84F;
 
-    /** Cut quads by the quads they were cut from; a resource reload bakes new models and so starts over. */
-    private final Map<ItemQuads, ItemQuads> cut = new IdentityHashMap<>();
+    private final LayerQuads quads = new LayerQuads();
+
     public record Unbaked() implements ItemModel.Unbaked {
         public static final MapCodec<Unbaked> CODEC = MapCodec.unit(new Unbaked());
 
@@ -58,10 +54,6 @@ public final class SlicedItemModel implements ItemModel {
         }
     }
 
-    public static void register(RegisterItemModelsEvent event) {
-        event.register(Identifier.fromNamespaceAndPath(ModInfo.ID, "sliced"), Unbaked.CODEC);
-    }
-
     @Override
     public void update(ItemStackRenderState output, ItemStack item, ItemModelResolver resolver, ItemDisplayContext context,
             @Nullable ClientLevel level, @Nullable ItemOwner owner, int seed) {
@@ -75,7 +67,7 @@ public final class SlicedItemModel implements ItemModel {
         for (int n = from; n < output.activeLayerCount; n++) {
             var layer = output.layers[n];
             boolean block = layer.usesBlockLight;
-            layer.quads = cut.computeIfAbsent(layer.quads, quads -> slice(quads, block));
+            quads.change(layer, block, SlicedItemModel::slice);
         }
     }
 
@@ -83,7 +75,7 @@ public final class SlicedItemModel implements ItemModel {
     private record Corner(Vector3f at, float u, float v) {
     }
 
-    private static ItemQuads slice(ItemQuads quads, boolean block) {
+    private static List<BakedQuad> slice(List<BakedQuad> quads, boolean block) {
         if (quads.isEmpty()) {
             return quads;
         }
@@ -92,8 +84,8 @@ public final class SlicedItemModel implements ItemModel {
         float low = Float.MAX_VALUE;
         float high = -Float.MAX_VALUE;
         // a flat icon's front and back cover its clear pixels too; its edges show where the food really is
-        boolean edges = !block && quads.all().stream().anyMatch(SlicedItemModel::edge);
-        for (BakedQuad quad : quads.all()) {
+        boolean edges = !block && quads.stream().anyMatch(SlicedItemModel::edge);
+        for (BakedQuad quad : quads) {
             if (edges && !edge(quad)) {
                 continue;
             }
@@ -105,7 +97,7 @@ public final class SlicedItemModel implements ItemModel {
         }
         float width = (high - low) / SLICES;
         List<BakedQuad> out = new ArrayList<>();
-        for (BakedQuad quad : quads.all()) {
+        for (BakedQuad quad : quads) {
             List<Corner> whole = new ArrayList<>(4);
             for (int i = 0; i < 4; i++) {
                 long uv = quad.packedUV(i);
@@ -130,7 +122,7 @@ public final class SlicedItemModel implements ItemModel {
                 }
             }
         }
-        return ItemQuads.split(out);
+        return out;
     }
 
     private static boolean edge(BakedQuad quad) {

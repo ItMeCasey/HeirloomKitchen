@@ -1,10 +1,9 @@
 package com.itmecasey.heirloomkitchen.neoforge;
 
+import com.itmecasey.heirloomkitchen.version.ItemModelTypes;
 import com.itmecasey.barelycore.api.client.BarelyCoreClient;
 import com.itmecasey.heirloomkitchen.ModInfo;
 import com.itmecasey.heirloomkitchen.neoforge.client.KitchenClient;
-import com.itmecasey.heirloomkitchen.neoforge.client.MealItemModel;
-import com.itmecasey.heirloomkitchen.neoforge.client.SlicedItemModel;
 import net.neoforged.api.distmarker.Dist;
 // core-bypass: Barely Core has no item model registration
 import net.neoforged.bus.api.IEventBus;
@@ -13,10 +12,8 @@ import net.neoforged.fml.common.Mod;
 @Mod(value = ModInfo.ID, dist = Dist.CLIENT)
 public final class NeoForgeClientEntry {
     public NeoForgeClientEntry(IEventBus bus) {
-        // core-bypass: Barely Core has no item model registration; the composed meal's icon is its own model type
-        bus.addListener(MealItemModel::register);
-        // core-bypass: Barely Core has no item model registration; sliced food's icon is its own model type
-        bus.addListener(SlicedItemModel::register);
+        // core-bypass: Barely Core has no item model registration; meals and sliced food draw their own icons
+        ItemModelTypes.register(bus);
         BarelyCoreClient.configScreen(ModInfo.ID);
         BarelyCoreClient.blockEntityRenderer(() -> ButcherContent.BLOCK_ENTITY.get(), ButcherRenderer::new);
         KitchenClient.init();

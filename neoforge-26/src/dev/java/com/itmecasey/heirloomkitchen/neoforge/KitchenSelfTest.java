@@ -1,5 +1,6 @@
 package com.itmecasey.heirloomkitchen.neoforge;
 
+import com.itmecasey.heirloomkitchen.version.Mc;
 import net.minecraft.tags.TagKey;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -276,7 +277,7 @@ public final class KitchenSelfTest {
         KitchenBlocks.Wheel wheel = (KitchenBlocks.Wheel) Content.block("cheddar_wheel");
         wheel.cut(level.getBlockState(pos), level, pos);
         check.accept("a knife takes a quarter of a placed wheel", level.getBlockState(pos).getValue(KitchenBlocks.Wheel.SLICES) == 1);
-        var drops = Block.getDrops(level.getBlockState(pos), level, pos, null);
+        var drops = Mc.drops(level.getBlockState(pos), level, pos);
         check.accept("a cut wheel drops its three quarters", drops.size() == 1 && is(drops.get(0), "cheddar") && drops.get(0).getCount() == 3);
         for (int i = 0; i < 3; i++) {
             wheel.cut(level.getBlockState(pos), level, pos);
@@ -544,7 +545,7 @@ public final class KitchenSelfTest {
         int missing = 0;
         for (var holder : Content.BLOCKS) {
             Block block = holder.get();
-            var drops = Block.getDrops(block.defaultBlockState(), level, BlockPos.ZERO, null);
+            var drops = Mc.drops(block.defaultBlockState(), level, BlockPos.ZERO);
             if (drops.stream().noneMatch(s -> s.is(block.asItem()))) {
                 missing++;
                 System.out.println("SELFTEST no drop: " + BuiltInRegistries.BLOCK.getKey(block));
@@ -553,11 +554,11 @@ public final class KitchenSelfTest {
         check.accept("every block drops itself", missing == 0);
         var lower = Content.block("larder").defaultBlockState()
                 .setValue(TallStationBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER);
-        check.accept("the upper half of a larder drops nothing", Block.getDrops(lower, level, BlockPos.ZERO, null).isEmpty());
+        check.accept("the upper half of a larder drops nothing", Mc.drops(lower, level, BlockPos.ZERO).isEmpty());
         java.util.Set<String> found = new java.util.HashSet<>();
         for (Block plant : new Block[] {Blocks.JUNGLE_LEAVES, Blocks.SHORT_GRASS}) {
             for (int i = 0; i < 3000; i++) {
-                Block.getDrops(plant.defaultBlockState(), level, BlockPos.ZERO, null)
+                Mc.drops(plant.defaultBlockState(), level, BlockPos.ZERO)
                         .forEach(s -> found.add(BuiltInRegistries.ITEM.getKey(s.getItem()).getPath()));
             }
         }

@@ -1,5 +1,6 @@
 package com.itmecasey.heirloomkitchen.neoforge.client;
 
+import com.itmecasey.heirloomkitchen.version.Mc;
 import com.itmecasey.heirloomkitchen.neoforge.CounterToolBlock;
 import com.itmecasey.heirloomkitchen.neoforge.KitchenBlockEntity;
 import com.itmecasey.heirloomkitchen.neoforge.Station;
@@ -23,7 +24,6 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
@@ -119,7 +119,7 @@ public final class StationRenderer implements BlockEntityRenderer<KitchenBlockEn
             case OVEN, SMOKER, STILL, RACK, LARDER -> block.getBlockPos().relative(facing);
             default -> block.getBlockPos().above();
         };
-        state.contentLight = LightCoordsUtil.getLightCoords(block.getLevel(), from);
+        state.contentLight = Mc.light(block.getLevel(), from);
         int[] placed = {0};
         StationLayout.lay(block, (stack, x, y, z, size, standing, piled) -> {
             if (stack.isEmpty() || state.contents.size() >= LIMIT) {
@@ -154,12 +154,12 @@ public final class StationRenderer implements BlockEntityRenderer<KitchenBlockEn
         }
         pose.pushPose();
         pose.translate(0.5F, 0.0F, 0.5F);
-        pose.rotateDegrees(Axis.YP, -state.facing.toYRot());
+        Mc.rotate(pose, Axis.YP, -state.facing.toYRot());
         for (Shown shown : state.contents) {
             pose.pushPose();
             pose.translate(shown.x(), shown.y(), shown.z());
             if (shown.flat()) {
-                pose.rotateDegrees(Axis.XP, -90.0F);
+                Mc.rotate(pose, Axis.XP, -90.0F);
             }
             pose.scale(shown.scale(), shown.scale(), shown.scale());
             shown.look().submit(pose, collector, state.contentLight, OverlayTexture.NO_OVERLAY, 0);

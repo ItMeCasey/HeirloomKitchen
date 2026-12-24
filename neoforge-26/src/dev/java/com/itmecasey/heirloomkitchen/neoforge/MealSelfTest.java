@@ -4,8 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiConsumer;
 import com.mojang.brigadier.StringReader;
-import net.minecraft.commands.CommandBuildContext;
-import net.minecraft.commands.arguments.item.ItemArgument;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -126,10 +124,10 @@ public final class MealSelfTest {
         ItemStack straight = craft(level, "empty_mug", "minecraft:milk_bucket", "minecraft:apple");
         check.accept("and the same cup", ItemStack.isSameItemSameComponents(swapped, straight));
         try {
-            var argument = ItemArgument.item(CommandBuildContext.simple(level.registryAccess(), level.enabledFeatures()));
+            var parser = new net.minecraft.commands.arguments.item.ItemParser(level.registryAccess());
             String written = "heirloomkitchen:meal_plate[heirloomkitchen:meal={vessel:'heirloomkitchen:plate',"
                     + "foods:['minecraft:cooked_beef','minecraft:carrot','minecraft:baked_potato']}]";
-            ItemStack given = argument.parse(new StringReader(written)).createItemStack(1);
+            ItemStack given = parser.parse(new StringReader(written)).createItemStack(1);
             check.accept("a plate written for /give equals the crafted one", ItemStack.isSameItemSameComponents(given, one));
             check.accept("and has its name: " + given.getHoverName().getString(),
                     given.getHoverName().getString().equals(one.getHoverName().getString())

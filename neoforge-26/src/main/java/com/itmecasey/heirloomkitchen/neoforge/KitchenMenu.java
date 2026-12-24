@@ -1,5 +1,6 @@
 package com.itmecasey.heirloomkitchen.neoforge;
 
+import com.itmecasey.heirloomkitchen.version.BaseSlot;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -62,7 +63,7 @@ public final class KitchenMenu extends AbstractContainerMenu {
     }
 
     private void add(int index, int x, int y) {
-        addSlot(new Slot(container, index, x, y) {
+        addSlot(new BaseSlot(container, index, x, y) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return KitchenBlockEntity.accepts(station, getContainerSlot(), stack);

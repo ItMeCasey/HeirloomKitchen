@@ -1,5 +1,7 @@
 package com.itmecasey.heirloomkitchen.neoforge;
 
+import com.itmecasey.heirloomkitchen.version.Mc;
+import com.itmecasey.heirloomkitchen.version.SyncedContainerBlockEntity;
 import com.itmecasey.heirloomkitchen.ModInfo;
 import com.itmecasey.heirloomkitchen.neoforge.script.Scripts;
 import java.util.ArrayList;
@@ -13,7 +15,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
@@ -27,21 +28,18 @@ import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
-import net.minecraft.world.item.component.CookingFuel;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
 
 /**
  * One block entity for every station: a tool slot, six ingredients, fuel (ice in the ice box), the result, returned
  * containers and then storage. A batch cooks or ages on a timer, or takes strokes by hand, and never burns.
  */
-public final class KitchenBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer {
+public final class KitchenBlockEntity extends SyncedContainerBlockEntity implements WorldlyContainer {
     public static final int TOOL = 0;
     public static final int INPUT = 1;
     public static final int INPUTS = 6;
@@ -419,7 +417,7 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
         }
         ItemStack stack = items.get(FUEL);
         while (!stack.isEmpty() && fuel < Settings.fuelPerBatch.get()) {
-            int burn = ResolvableInt.getFromItem(stack, DataComponents.COOKING_FUEL, CookingFuel::burnTime, getLootContext(server, stack), 0);
+            int burn = burnTime(server, stack);
             if (burn <= 0) {
                 break;
             }
@@ -582,7 +580,7 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
             return station.recipes;
         }
         if (slot == FUEL) {
-            return station.fuel ? stack.has(DataComponents.COOKING_FUEL) : station == Station.ICE_BOX && stack.is(ICE);
+            return station.fuel ? Mc.isFuel(stack) : station == Station.ICE_BOX && stack.is(ICE);
         }
         if (slot < STORAGE) {
             return false;
@@ -670,17 +668,6 @@ public final class KitchenBlockEntity extends BaseContainerBlockEntity implement
         if (!served.isEmpty()) {
             output.store("served", ItemStack.CODEC, served);
         }
-    }
-
-    @Override
-    public ClientboundBlockEntityDataPacket getUpdatePacket() {
-        return ClientboundBlockEntityDataPacket.create(this);
-    }
-
-    /** Clients draw what an open station holds. */
-    @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveCustomOnly(registries);
     }
 
     /** Keeps watching clients up to date when what they draw changes. */

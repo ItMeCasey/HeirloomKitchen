@@ -1,5 +1,6 @@
 package com.itmecasey.heirloomkitchen.neoforge;
 
+import com.itmecasey.heirloomkitchen.version.Mc;
 import com.itmecasey.barelycore.api.menu.BarelyCoreMenu;
 import com.itmecasey.barelycore.api.registration.BarelyCoreRegistrations;
 import com.itmecasey.heirloomkitchen.ModInfo;
@@ -71,7 +72,7 @@ public final class KitchenContent {
                 id -> EasyRecipesCondition.CODEC);
         SHAPELESS_SERIALIZER = BarelyCoreRegistrations.register(ModInfo.ID, Registries.RECIPE_SERIALIZER, "shapeless",
                 name -> KitchenShapeless.serializer());
-        BarelyCoreRegistrations.register(ModInfo.ID, Registries.CONTEXT_INT_PROVIDER_TYPE, "config", name -> ConfigNumber.CODEC);
+        Mc.registerConfigNumber();
         BarelyCoreRegistrations.register(ModInfo.ID, Registries.MOB_EFFECT, "slow_hunger", name -> (MobEffect) new Buffs.SlowHunger());
         BarelyCoreRegistrations.register(ModInfo.ID, Registries.MOB_EFFECT, "warmth", name -> (MobEffect) new Buffs.Warmth());
         STATION = BarelyCoreRegistrations.register(ModInfo.ID, Registries.BLOCK_ENTITY_TYPE, "station",

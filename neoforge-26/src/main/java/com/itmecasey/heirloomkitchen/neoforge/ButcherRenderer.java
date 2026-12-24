@@ -1,5 +1,6 @@
 package com.itmecasey.heirloomkitchen.neoforge;
 
+import com.itmecasey.heirloomkitchen.version.Mc;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -88,7 +89,7 @@ public final class ButcherRenderer implements BlockEntityRenderer<ButcherBlockEn
         }
         pose.pushPose();
         pose.translate(0.5F, TOP, 0.5F);
-        pose.rotateDegrees(Axis.YP, -state.facing.toYRot());
+        Mc.rotate(pose, Axis.YP, -state.facing.toYRot());
         // one strip per chop still to come, plus one; each chop so far has opened one gap
         int strips = state.needed + 1;
         int light = state.lightCoords;

@@ -24,8 +24,6 @@ import net.minecraft.world.entity.ItemOwner;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-// core-bypass: Barely Core has no item model registration
-import net.neoforged.neoforge.client.event.RegisterItemModelsEvent;
 import org.joml.Matrix4f;
 import org.joml.Matrix3f;
 import org.joml.Matrix4fc;
@@ -75,10 +73,6 @@ public final class MealItemModel implements ItemModel {
         public ItemModel bake(ItemModel.BakingContext context, Matrix4fc transformation) {
             return new MealItemModel();
         }
-    }
-
-    public static void register(RegisterItemModelsEvent event) {
-        event.register(Identifier.fromNamespaceAndPath(ModInfo.ID, "meal"), Unbaked.CODEC);
     }
 
     private static Identifier id(String path) {
