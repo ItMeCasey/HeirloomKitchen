@@ -3,7 +3,7 @@
  "station": "counter",
  "ingredients": [
   {
-   "ingredient": "#heirloomkitchen:ing/milk",
+   "ingredient": "#heirloomkitchen:ing/cream_jug",
    "count": 1
   }
  ],

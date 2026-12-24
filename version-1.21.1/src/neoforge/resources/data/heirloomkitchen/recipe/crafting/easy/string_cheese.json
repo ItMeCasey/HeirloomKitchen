@@ -16,6 +16,13 @@
     "type": "neoforge:tag_empty",
     "tag": "heirloomkitchen:ing/salt"
    }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "heirloomkitchen:ing/water"
+   }
   }
  ],
  "type": "heirloomkitchen:shapeless",
@@ -27,6 +34,9 @@
   },
   {
    "tag": "heirloomkitchen:ing/salt"
+  },
+  {
+   "tag": "heirloomkitchen:ing/water"
   },
   {
    "item": "heirloomkitchen:cheese_press"

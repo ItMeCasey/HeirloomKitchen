@@ -9,6 +9,10 @@
   {
    "ingredient": "#heirloomkitchen:ing/salt",
    "count": 1
+  },
+  {
+   "ingredient": "#heirloomkitchen:ing/water",
+   "count": 1
   }
  ],
  "result": {

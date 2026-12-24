@@ -13,6 +13,12 @@
     "tag": "heirloomkitchen:ing/salt"
    },
    "count": 1
+  },
+  {
+   "ingredient": {
+    "tag": "heirloomkitchen:ing/water"
+   },
+   "count": 1
   }
  ],
  "result": {

@@ -7,7 +7,7 @@
    "type": "neoforge:not",
    "value": {
     "type": "neoforge:tag_empty",
-    "tag": "heirloomkitchen:ing/milk"
+    "tag": "heirloomkitchen:ing/cream_jug"
    }
   }
  ],
@@ -15,7 +15,7 @@
  "easy": true,
  "category": "misc",
  "ingredients": [
-  "#heirloomkitchen:ing/milk",
+  "#heirloomkitchen:ing/cream_jug",
   "heirloomkitchen:butter_churn"
  ],
  "result": {

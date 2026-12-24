@@ -11,14 +11,14 @@ PROJECTS = ROOT.parent
 SHEET = """
 ## Cheese and dairy
 curds | counter | milk rennet | ABS
-butter | counter (churn) | milk | ABS
+butter | counter (churn) | cream_jug | ABS
 cream_jug | counter (churn) | milk | ABS
 yogurt | stove (pot) | milk | ABS
 cream_cheese | counter | cream_jug rennet | ABS
 cottage_cheese | counter | curds salt | ABS
 ricotta | stove (pot) | milk lemon_juice | ABS
 mascarpone | stove (pot) | cream_jug lemon_juice | ABS
-string_cheese | counter (press) | curds salt | ABS
+string_cheese | counter (press) | curds salt water | ABS
 halloumi | counter (press) | goat_milk_bottle sheep_milk_bottle rennet | ABS
 feta | cellar barrel | sheep_milk_bottle rennet salt | ABS
 buffalo_mozzarella | counter | buffalo_milk_bottle rennet salt | ABS

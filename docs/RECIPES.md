@@ -13,14 +13,14 @@
 | Dish | Made at | Ingredients | Needs | Buff |
 |---|---|---|---|---|
 | curds | counter | milk, rennet | - | Absorption (3 min) |
-| butter | counter (churn) | milk | - | Absorption (3 min) |
+| butter | counter (churn) | cream jug | - | Absorption (3 min) |
 | cream jug | counter (churn) | milk | - | Absorption (3 min) |
 | yogurt | stove (pot) | milk | - | Absorption (3 min) |
 | cream cheese | counter | cream jug, rennet | - | Absorption (3 min) |
 | cottage cheese | counter | curds, salt | - | Absorption (3 min) |
 | ricotta | stove (pot) | milk, lemon juice | Orchards | Absorption (3 min) |
 | mascarpone | stove (pot) | cream jug, lemon juice | Orchards | Absorption (3 min) |
-| string cheese | counter (press) | curds, salt | - | Absorption (3 min) |
+| string cheese | counter (press) | curds, salt, water | - | Absorption (3 min) |
 | halloumi | counter (press) | goat milk bottle, sheep milk bottle, rennet | Pastures | Absorption (5 min) |
 | feta | cellar barrel | sheep milk bottle, rennet, salt | Pastures | Absorption (5 min) |
 | buffalo mozzarella | counter | buffalo milk bottle, rennet, salt | Pastures | Absorption (5 min) |
