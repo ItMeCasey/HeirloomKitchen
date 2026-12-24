@@ -199,7 +199,7 @@ public final class StationRenderer implements BlockEntityRenderer<KitchenBlockEn
         float[][] corners = {{x0, y1, 0, 0}, {x0, y0, 0, 1}, {x1, y0, 1, 1}, {x1, y1, 1, 0}};
         for (int i = 0; i < 4; i++) {
             float[] c = corners[back ? 3 - i : i];
-            buffer.vertex(at.pose(), c[0], c[1], z).color(255, 255, 255, 255).uv(sprite.getU(turned ? 1 - c[2] : c[2]), sprite.getV(turned ? 1 - c[3] : c[3]))
+            buffer.vertex(at.pose(), c[0], c[1], z).color(255, 255, 255, 255).uv(sprite.getU(16 * (turned ? 1 - c[2] : c[2])), sprite.getV(16 * (turned ? 1 - c[3] : c[3])))
                     .overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(at.normal(), 0.0F, 1.0F, 0.0F).endVertex();
         }
     }

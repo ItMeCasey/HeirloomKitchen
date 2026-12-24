@@ -88,10 +88,10 @@ public final class ButcherRenderer implements BlockEntityRenderer<ButcherBlockEn
                         float x1 = (to - 0.5F) * size + shift;
                         float z = size / 2.0F;
                         float y = (i % 2) * 0.001F;
-                        vertex(buffer, at, x0, y, -z, sprite.getU(from), sprite.getV(0.0F), light);
-                        vertex(buffer, at, x0, y, z, sprite.getU(from), sprite.getV(1.0F), light);
-                        vertex(buffer, at, x1, y, z, sprite.getU(to), sprite.getV(1.0F), light);
-                        vertex(buffer, at, x1, y, -z, sprite.getU(to), sprite.getV(0.0F), light);
+                        vertex(buffer, at, x0, y, -z, sprite.getU(16 * (from)), sprite.getV(16 * (0.0F)), light);
+                        vertex(buffer, at, x0, y, z, sprite.getU(16 * (from)), sprite.getV(16 * (1.0F)), light);
+                        vertex(buffer, at, x1, y, z, sprite.getU(16 * (to)), sprite.getV(16 * (1.0F)), light);
+                        vertex(buffer, at, x1, y, -z, sprite.getU(16 * (to)), sprite.getV(16 * (0.0F)), light);
                     }
             }
             pose.popPose();

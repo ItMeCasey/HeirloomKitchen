@@ -110,7 +110,7 @@ public final class MealIcon {
             float z = back ? 0.5F - 0.044F : 0.5F + 0.044F;
             for (int i = 0; i < 4; i++) {
                 float[] c = corners[back ? 3 - i : i];
-                buffer.vertex(pose.last().pose(), c[0], c[1], z).color(color).uv(sprite.getU(c[0]), sprite.getV(1 - c[1]))
+                buffer.vertex(pose.last().pose(), c[0], c[1], z).color(color).uv(sprite.getU(16 * (c[0])), sprite.getV(16 * (1 - c[1])))
                         .overlayCoords(overlay).uv2(light).normal(pose.last().normal(), 0.0F, 0.0F, back ? -1.0F : 1.0F).endVertex();
             }
         }
