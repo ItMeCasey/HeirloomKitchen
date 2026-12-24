@@ -1,6 +1,7 @@
 package com.itmecasey.heirloomkitchen.script;
 
 import com.itmecasey.barelycore.api.compat.BarelyCoreMods;
+import java.util.List;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -51,7 +52,9 @@ public final class KubeJsBridge {
             // server scripts cannot assign to global, so they get the name itself, as ModJS scripts do
             boolean server = folder.equals("server_scripts");
             String broken = head + "global.HeirloomKitchen = " + load;
-            if (!Files.exists(file) || server && Files.readString(file, StandardCharsets.UTF_8).equals(broken)) {
+            // 2026.12.2 wrote it with the class's old package
+            String released = broken.replace(".heirloomkitchen.script.", ".heirloomkitchen.neoforge.script.");
+            if (!Files.exists(file) || server && List.of(broken, released).contains(Files.readString(file, StandardCharsets.UTF_8))) {
                 Files.createDirectories(file.getParent());
                 // the priority makes it load before the scripts that add listeners
                 Files.writeString(file, head + (server ? "const HeirloomKitchen = " : "global.HeirloomKitchen = ") + load, StandardCharsets.UTF_8);
