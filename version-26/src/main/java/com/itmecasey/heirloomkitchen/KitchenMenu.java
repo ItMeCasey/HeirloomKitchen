@@ -28,6 +28,7 @@ public final class KitchenMenu extends AbstractContainerMenu {
     /** Height of the part above the player's inventory. */
     public final int top;
     private final int blockSlots;
+    private final net.minecraft.world.level.Level level;
 
     static KitchenMenu fromNetwork(int id, Inventory inventory, Open open) {
         Station station = Station.values()[open.station()];
@@ -37,6 +38,7 @@ public final class KitchenMenu extends AbstractContainerMenu {
 
     KitchenMenu(int id, Inventory inventory, Container container, ContainerData data, Open open) {
         super(KitchenContent.MENU.type(), id);
+        this.level = inventory.player.level();
         this.container = container;
         this.data = data;
         this.station = Station.values()[open.station()];
@@ -66,7 +68,7 @@ public final class KitchenMenu extends AbstractContainerMenu {
         addSlot(new BaseSlot(container, index, x, y) {
             @Override
             public boolean mayPlace(ItemStack stack) {
-                return KitchenBlockEntity.accepts(station, getContainerSlot(), stack);
+                return KitchenBlockEntity.accepts(level, station, getContainerSlot(), stack);
             }
 
             @Override
@@ -118,7 +120,7 @@ public final class KitchenMenu extends AbstractContainerMenu {
     /** A tool to the tool slot, fuel or ice to its slot, the rest to the ingredients and then storage. */
     private boolean toBlock(ItemStack stack) {
         boolean tool = stack.is(KitchenBlockEntity.TOOLS);
-        boolean burns = KitchenBlockEntity.accepts(station, KitchenBlockEntity.FUEL, stack);
+        boolean burns = KitchenBlockEntity.accepts(level, station, KitchenBlockEntity.FUEL, stack);
         boolean moved = false;
         for (int pass = 0; pass < 3 && !moved; pass++) {
             for (int i = 0; i < blockSlots; i++) {

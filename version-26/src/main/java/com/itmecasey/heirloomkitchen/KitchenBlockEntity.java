@@ -1,5 +1,6 @@
 package com.itmecasey.heirloomkitchen;
 
+import net.minecraft.world.level.Level;
 import com.itmecasey.heirloomkitchen.version.Mc;
 import com.itmecasey.heirloomkitchen.loader.SidedContainerBlockEntity;
 import com.itmecasey.heirloomkitchen.ModInfo;
@@ -572,7 +573,7 @@ public final class KitchenBlockEntity extends SidedContainerBlockEntity implemen
     }
 
     /** What may go into a slot. */
-    public static boolean accepts(Station station, int slot, ItemStack stack) {
+    public static boolean accepts(Level level, Station station, int slot, ItemStack stack) {
         if (slot == TOOL) {
             return station.recipes && stack.is(TOOLS) && !(Block.byItem(stack.getItem()) instanceof CounterToolBlock);
         }
@@ -580,7 +581,7 @@ public final class KitchenBlockEntity extends SidedContainerBlockEntity implemen
             return station.recipes;
         }
         if (slot == FUEL) {
-            return station.fuel ? Mc.isFuel(stack) : station == Station.ICE_BOX && stack.is(ICE);
+            return station.fuel ? Mc.isFuel(level, stack) : station == Station.ICE_BOX && stack.is(ICE);
         }
         if (slot < STORAGE) {
             return false;
@@ -590,7 +591,7 @@ public final class KitchenBlockEntity extends SidedContainerBlockEntity implemen
 
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
-        return accepts(station, slot, stack);
+        return accepts(level, station, slot, stack);
     }
 
     /**

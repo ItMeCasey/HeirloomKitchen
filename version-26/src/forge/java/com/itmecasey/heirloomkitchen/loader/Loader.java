@@ -6,6 +6,7 @@ import com.itmecasey.barelycore.api.registration.BarelyCoreRegistrations;
 import com.itmecasey.heirloomkitchen.ModInfo;
 import com.itmecasey.heirloomkitchen.forge.EasyRecipesCondition;
 import com.itmecasey.heirloomkitchen.forge.SlicedIngredient;
+import com.itmecasey.heirloomkitchen.forge.SlicedSerializer;
 import java.util.function.Supplier;
 import net.minecraft.world.item.crafting.Ingredient;
 // core-bypass: Barely Core has no custom ingredient types
@@ -22,7 +23,7 @@ public final class Loader {
 
     public static void register() {
         SLICED = BarelyCoreRegistrations.register(ModInfo.ID, ForgeRegistries.Keys.INGREDIENT_SERIALIZERS, "sliced",
-                name -> IIngredientSerializer.simple(SlicedIngredient.CODEC, SlicedIngredient.STREAM_CODEC));
+                name -> SlicedSerializer.create());
         BarelyCoreRegistrations.register(ModInfo.ID, ForgeRegistries.Keys.CONDITION_SERIALIZERS, "easy_recipes",
                 id -> EasyRecipesCondition.CODEC);
     }

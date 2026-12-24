@@ -39,7 +39,7 @@ public final class Mc {
         pose.rotateDegrees(axis, degrees);
     }
 
-    public static boolean isFuel(ItemStack stack) {
+    public static boolean isFuel(net.minecraft.world.level.Level level, ItemStack stack) {
         return stack.has(DataComponents.COOKING_FUEL);
     }
 

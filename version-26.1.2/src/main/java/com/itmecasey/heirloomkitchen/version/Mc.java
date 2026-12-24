@@ -12,7 +12,6 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.UntintedParticleLeavesBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
-import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 
 /** What differs between Minecraft versions. */
 public final class Mc {
@@ -38,8 +37,8 @@ public final class Mc {
         pose.mulPose(axis.rotationDegrees(degrees));
     }
 
-    public static boolean isFuel(ItemStack stack) {
-        return stack.typeHolder().getData(NeoForgeDataMaps.FURNACE_FUELS) != null;
+    public static boolean isFuel(net.minecraft.world.level.Level level, ItemStack stack) {
+        return level.fuelValues().isFuel(stack);
     }
 
     /** The number villager trades read their price from the config with. */

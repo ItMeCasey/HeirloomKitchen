@@ -1,7 +1,6 @@
 package com.itmecasey.heirloomkitchen.version;
 
 import net.minecraft.core.HolderLookup;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -19,7 +18,7 @@ public abstract class SyncedContainerBlockEntity extends BaseContainerBlockEntit
 
     /** How long this stack burns, in ticks; 0 when it is no fuel. */
     protected int burnTime(ServerLevel level, ItemStack stack) {
-        return stack.getBurnTime(RecipeType.SMELTING, level.fuelValues());
+        return level.fuelValues().burnDuration(stack);
     }
 
     @Override

@@ -21,6 +21,7 @@ sourceSets {
     main {
         java.srcDir '../version-26/src/main/java'
         java.srcDir '../version-26/src/fabric/java'
+        java.srcDir '../version-26.1.2/src/fabric/java'
         java.srcDir '../version-26.1/src/main/java'
         java.srcDir '../version-26.1.2/src/main/java'
         java.srcDir '../common/src/main/java'
