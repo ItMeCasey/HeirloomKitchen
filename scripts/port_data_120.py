@@ -113,3 +113,5 @@ def main():
 
 if __name__ == '__main__':
     main()
+    import see_through
+    see_through.main()

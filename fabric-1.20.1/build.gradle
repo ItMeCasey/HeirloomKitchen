@@ -164,3 +164,6 @@ tasks.withType(JavaExec).configureEach {
 tasks.named('processResources') {
     exclude { it.file.absolutePath.replace('\\', '/').contains('/common/src/main/resources/data/') }
 }
+
+// the 1.x models replace the shared ones: the version's folder is listed first
+tasks.named('processResources') { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }

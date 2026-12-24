@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "heirloomkitchen:block/ice_box"
+  },
+  "render_type": "minecraft:cutout"
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "heirloomkitchen:block/wood_smoker"
+  },
+  "render_type": "minecraft:translucent"
+}
