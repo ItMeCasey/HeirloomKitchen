@@ -2,7 +2,7 @@ package com.itmecasey.heirloomkitchen;
 
 import net.minecraft.world.level.Level;
 import com.itmecasey.heirloomkitchen.version.Mc;
-import com.itmecasey.heirloomkitchen.loader.SidedContainerBlockEntity;
+import com.itmecasey.heirloomkitchen.version.SyncedContainerBlockEntity;
 import com.itmecasey.heirloomkitchen.ModInfo;
 import com.itmecasey.heirloomkitchen.script.Scripts;
 import java.util.ArrayList;
@@ -40,7 +40,7 @@ import net.minecraft.world.level.storage.ValueOutput;
  * One block entity for every station: a tool slot, six ingredients, fuel (ice in the ice box), the result, returned
  * containers and then storage. A batch cooks or ages on a timer, or takes strokes by hand, and never burns.
  */
-public final class KitchenBlockEntity extends SidedContainerBlockEntity implements WorldlyContainer {
+public final class KitchenBlockEntity extends SyncedContainerBlockEntity implements WorldlyContainer {
     public static final int TOOL = 0;
     public static final int INPUT = 1;
     public static final int INPUTS = 6;

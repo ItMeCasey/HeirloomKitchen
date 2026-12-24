@@ -1,10 +1,5 @@
 package com.itmecasey.heirloomkitchen.loader;
 
-import com.itmecasey.heirloomkitchen.KitchenPortBlockEntity;
-// core-bypass: see the fallback below
-import net.fabricmc.fabric.api.transfer.v1.item.ContainerStorage;
-// core-bypass: see the fallback below
-import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import com.itmecasey.barelycore.api.entity.BarelyCoreEntities;
 import com.itmecasey.heirloomkitchen.ModInfo;
 import net.minecraft.nbt.CompoundTag;
@@ -28,11 +23,6 @@ public final class Loader {
     public static void register() {
         CustomIngredientSerializer.register(SlicedIngredient.SERIALIZER);
         ResourceConditions.register(EasyRecipesCondition.TYPE);
-        // core-bypass: Fabric keeps one item lookup per block, and both halves of a tall station are one block, so
-        // Barely Core's lookup for the upper half is never asked; this answers for it
-        ItemStorage.SIDED.registerFallback((level, pos, state, entity, side) ->
-                side != null && entity instanceof KitchenPortBlockEntity port && port.station() != null
-                        ? ContainerStorage.of(port.station(), side) : null);
         saved = BarelyCoreEntities.data(ModInfo.ID, "saved", CompoundTag.CODEC, ByteBufCodecs.COMPOUND_TAG.cast());
     }
 
