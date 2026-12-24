@@ -44,7 +44,7 @@ Spend: none
 ## Ports
 - [x] NeoForge 26.1.2, 26.2, 26.3 and 26.4 pass the self test (w:4)
 - [ ] The new NeoForge builds seen on a real client, item icons above all (w:2)
-- [ ] Forge and Fabric on 26.x, which need load conditions, custom ingredients and item models in Barely Core (w:5)
+- [x] Forge and Fabric on 26.x: all 12 builds pass the self test (w:5)
 - [ ] 1.21.1 and 1.20.1 on NeoForge, Forge and Fabric (w:5)
 - [ ] Ports released (w:2)
 
