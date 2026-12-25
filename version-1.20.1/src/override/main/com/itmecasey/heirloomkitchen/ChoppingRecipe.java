@@ -57,4 +57,10 @@ public final class ChoppingRecipe extends SingleItemRecipe {
             buf.writeVarInt(recipe.chops);
         }
     };
+
+    /** Cut at the butcher block, so the recipe book does not list it. */
+    @Override
+    public boolean isSpecial() {
+        return true;
+    }
 }

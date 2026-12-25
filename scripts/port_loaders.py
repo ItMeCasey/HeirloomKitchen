@@ -28,9 +28,19 @@ def members(tag, seen=()):
     return out
 
 
+def optional_items(tag):
+    """The named items of a tag that is nothing but optional entries: without them it is normally empty."""
+    namespace, path = tag.split(":")
+    file = DATA / namespace / "tags/item" / f"{path}.json"
+    values = json.loads(file.read_text(encoding="utf-8"))["values"] if file.exists() else []
+    if not all(isinstance(value, dict) and value.get("required") is False for value in values):
+        return None
+    return [value["id"] for value in values if not value["id"].startswith("#")] or None
+
+
 def has_items(tag):
     """Forge's tag_empty sees no tags when the server starts, so its recipes ask for the items instead."""
-    items = members(tag)
+    items = members(tag) or optional_items(tag)
     if items is None or any(item.split(":")[0] in MODS_OWN for item in items):
         return None
     each = [{"type": "forge:item_exists", "item": item} for item in items]

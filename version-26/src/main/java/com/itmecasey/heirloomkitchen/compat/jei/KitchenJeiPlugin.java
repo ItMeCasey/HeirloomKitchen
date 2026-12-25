@@ -82,7 +82,7 @@ public class KitchenJeiPlugin implements IModPlugin {
     /** Looking any plate up shows what went into that one. */
     @Override
     public void registerAdvanced(IAdvancedRegistration registration) {
-        registration.addTypedRecipeManagerPlugin(TYPES.get("assembly"), new ISimpleRecipeManagerPlugin<Pages.Page>() {
+        registration.addSimpleRecipeManagerPlugin(TYPES.get("assembly"), new ISimpleRecipeManagerPlugin<Pages.Page>() {
             @Override
             public boolean isHandledInput(ITypedIngredient<?> input) {
                 return false;

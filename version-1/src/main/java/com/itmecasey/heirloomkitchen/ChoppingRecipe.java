@@ -54,4 +54,10 @@ public final class ChoppingRecipe extends SingleItemRecipe {
     public RecipeSerializer<?> getSerializer() {
         return ButcherContent.SERIALIZER.get();
     }
+
+    /** Cut at the butcher block, so the recipe book does not list it. */
+    @Override
+    public boolean isSpecial() {
+        return true;
+    }
 }
