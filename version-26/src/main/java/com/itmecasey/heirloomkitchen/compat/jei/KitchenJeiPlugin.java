@@ -144,11 +144,13 @@ public class KitchenJeiPlugin implements IModPlugin {
     private static IJeiRuntime opened;
 
     /** For the dev check: opens one station's pages. */
+    @SuppressWarnings("removal") // the replacement, getGuiRuntime, is not in the 26.1.2 JEI
     public static void show(String station) {
         opened.getRecipesGui().showTypes(java.util.List.of(TYPES.get(station)));
     }
 
     /** For the dev check: opens the recipes that make one item. */
+    @SuppressWarnings("removal") // the replacement, getGuiRuntime, is not in the 26.1.2 JEI
     public static void showMaking(ItemStack stack) {
         opened.getRecipesGui().show(opened.getJeiHelpers().getFocusFactory()
                 .createFocus(mezz.jei.api.recipe.RecipeIngredientRole.OUTPUT, VanillaTypes.ITEM_STACK, stack));
