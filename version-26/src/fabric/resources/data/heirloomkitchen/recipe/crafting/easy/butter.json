@@ -6,7 +6,7 @@
   {
    "condition": "fabric:tags_populated",
    "values": [
-    "heirloomkitchen:ing/milk"
+    "heirloomkitchen:ing/cream_jug"
    ]
   }
  ],
@@ -14,7 +14,7 @@
  "easy": true,
  "category": "misc",
  "ingredients": [
-  "#heirloomkitchen:ing/milk",
+  "#heirloomkitchen:ing/cream_jug",
   "heirloomkitchen:butter_churn"
  ],
  "result": {

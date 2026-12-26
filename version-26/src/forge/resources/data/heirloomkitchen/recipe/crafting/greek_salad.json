@@ -1,7 +1,29 @@
 {
  "forge:condition": {
-  "type": "forge:item_exists",
-  "item": "heirloomorchards:olive"
+  "type": "forge:and",
+  "values": [
+   {
+    "type": "forge:item_exists",
+    "item": "heirloomfields:cucumber"
+   },
+   {
+    "type": "forge:item_exists",
+    "item": "heirloomorchards:olive"
+   },
+   {
+    "type": "forge:or",
+    "values": [
+     {
+      "type": "forge:item_exists",
+      "item": "heirloomfields:tomato"
+     },
+     {
+      "type": "forge:item_exists",
+      "item": "heirloomfields:striped_tomato"
+     }
+    ]
+   }
+  ]
  },
  "type": "heirloomkitchen:shapeless",
  "easy": false,

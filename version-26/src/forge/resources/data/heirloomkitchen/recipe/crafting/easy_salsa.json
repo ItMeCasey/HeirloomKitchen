@@ -8,6 +8,23 @@
    {
     "type": "forge:item_exists",
     "item": "heirloomorchards:lime"
+   },
+   {
+    "type": "forge:item_exists",
+    "item": "heirloomfields:onion"
+   },
+   {
+    "type": "forge:or",
+    "values": [
+     {
+      "type": "forge:item_exists",
+      "item": "heirloomfields:tomato"
+     },
+     {
+      "type": "forge:item_exists",
+      "item": "heirloomfields:striped_tomato"
+     }
+    ]
    }
   ]
  },

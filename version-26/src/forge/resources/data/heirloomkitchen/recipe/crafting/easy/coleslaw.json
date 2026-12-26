@@ -1,6 +1,24 @@
 {
  "forge:condition": {
-  "type": "heirloomkitchen:easy_recipes"
+  "type": "forge:and",
+  "values": [
+   {
+    "type": "heirloomkitchen:easy_recipes"
+   },
+   {
+    "type": "forge:or",
+    "values": [
+     {
+      "type": "forge:item_exists",
+      "item": "heirloomfields:cabbage"
+     },
+     {
+      "type": "forge:item_exists",
+      "item": "heirloomfields:giant_cabbage"
+     }
+    ]
+   }
+  ]
  },
  "type": "heirloomkitchen:shapeless",
  "easy": true,

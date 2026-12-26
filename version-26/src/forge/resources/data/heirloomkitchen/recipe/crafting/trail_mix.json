@@ -1,7 +1,41 @@
 {
  "forge:condition": {
-  "type": "forge:item_exists",
-  "item": "heirloomfields:raisins"
+  "type": "forge:and",
+  "values": [
+   {
+    "type": "forge:or",
+    "values": [
+     {
+      "type": "forge:item_exists",
+      "item": "heirloomorchards:shelled_almond"
+     },
+     {
+      "type": "forge:item_exists",
+      "item": "heirloomorchards:shelled_chestnut"
+     },
+     {
+      "type": "forge:item_exists",
+      "item": "heirloomorchards:shelled_hazelnut"
+     },
+     {
+      "type": "forge:item_exists",
+      "item": "heirloomorchards:shelled_pecan"
+     },
+     {
+      "type": "forge:item_exists",
+      "item": "heirloomorchards:shelled_pistachio"
+     },
+     {
+      "type": "forge:item_exists",
+      "item": "heirloomorchards:shelled_walnut"
+     }
+    ]
+   },
+   {
+    "type": "forge:item_exists",
+    "item": "heirloomfields:raisins"
+   }
+  ]
  },
  "type": "heirloomkitchen:shapeless",
  "easy": false,

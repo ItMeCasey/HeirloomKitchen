@@ -7,7 +7,19 @@
    },
    {
     "type": "forge:item_exists",
+    "item": "heirloomfields:beans"
+   },
+   {
+    "type": "forge:item_exists",
+    "item": "heirloomfields:garlic"
+   },
+   {
+    "type": "forge:item_exists",
     "item": "heirloomorchards:lemon"
+   },
+   {
+    "type": "forge:item_exists",
+    "item": "heirloomorchards:olive_oil"
    }
   ]
  },

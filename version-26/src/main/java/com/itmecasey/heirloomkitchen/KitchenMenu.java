@@ -30,8 +30,13 @@ public final class KitchenMenu extends AbstractContainerMenu {
     private final int blockSlots;
     private final net.minecraft.world.level.Level level;
 
+    private static Station station(int index) {
+        Station[] values = Station.values();
+        return values[Math.clamp(index, 0, values.length - 1)];
+    }
+
     static KitchenMenu fromNetwork(int id, Inventory inventory, Open open) {
-        Station station = Station.values()[open.station()];
+        Station station = station(open.station());
         return new KitchenMenu(id, inventory, new SimpleContainer(KitchenBlockEntity.STORAGE + station.storage),
                 new SimpleContainerData(2), open);
     }
@@ -41,7 +46,7 @@ public final class KitchenMenu extends AbstractContainerMenu {
         this.level = inventory.player.level();
         this.container = container;
         this.data = data;
-        this.station = Station.values()[open.station()];
+        this.station = station(open.station());
         int rows = (station.storage + 8) / 9;
         int storageTop = station.recipes ? 76 : 18;
         this.top = storageTop + rows * 18 + (rows > 0 ? 4 : 0);

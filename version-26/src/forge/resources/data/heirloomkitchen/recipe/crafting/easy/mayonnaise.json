@@ -17,6 +17,10 @@
       "item": "heirloomorchards:lemon"
      }
     ]
+   },
+   {
+    "type": "forge:item_exists",
+    "item": "heirloomorchards:olive_oil"
    }
   ]
  },

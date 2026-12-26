@@ -14,6 +14,12 @@
    "values": [
     "heirloomkitchen:ing/salt"
    ]
+  },
+  {
+   "condition": "fabric:tags_populated",
+   "values": [
+    "heirloomkitchen:ing/water"
+   ]
   }
  ],
  "type": "heirloomkitchen:shapeless",
@@ -22,6 +28,7 @@
  "ingredients": [
   "#heirloomkitchen:ing/curds",
   "#heirloomkitchen:ing/salt",
+  "#heirloomkitchen:ing/water",
   "heirloomkitchen:cheese_press"
  ],
  "result": {

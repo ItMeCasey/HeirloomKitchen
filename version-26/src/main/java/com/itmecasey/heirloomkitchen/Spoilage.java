@@ -145,7 +145,11 @@ public final class Spoilage {
                     ItemStack stack = slot.getItem();
                     ItemStack aged = age(stack, now, 0);
                     if (aged != stack) {
+                        ItemStack back = container(stack);
                         slot.set(aged);
+                        if (!back.isEmpty()) {
+                            player.handleExtraItemsCreatedOnUse(back);
+                        }
                     }
                 }
             }

@@ -180,9 +180,16 @@ public final class Pages {
 
     /** The results of the recipes that carry load conditions. */
     private static List<Item> gated() {
-        var stream = Pages.class.getResourceAsStream("/assets/" + ModInfo.ID + "/gated.json");
-        return JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonArray().asList().stream()
-                .map(id -> BuiltInRegistries.ITEM.get(new ResourceLocation(id.getAsString()))).toList();
+        String path = "/assets/" + ModInfo.ID + "/gated.json";
+        try (var stream = Pages.class.getResourceAsStream(path)) {
+            if (stream == null) {
+                throw new IllegalStateException("cannot read " + path);
+            }
+            return JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonArray().asList().stream()
+                    .map(id -> BuiltInRegistries.ITEM.get(new ResourceLocation(id.getAsString()))).toList();
+        } catch (java.io.IOException e) {
+            throw new IllegalStateException("cannot read " + path, e);
+        }
     }
 
     /** A few example plates, bowls and cups, put together as the crafting grid would. */

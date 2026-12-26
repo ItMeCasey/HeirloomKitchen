@@ -1,6 +1,24 @@
 {
  "forge:condition": {
-  "type": "heirloomkitchen:easy_recipes"
+  "type": "forge:and",
+  "values": [
+   {
+    "type": "heirloomkitchen:easy_recipes"
+   },
+   {
+    "type": "forge:or",
+    "values": [
+     {
+      "type": "forge:item_exists",
+      "item": "heirloomfields:lettuce"
+     },
+     {
+      "type": "forge:item_exists",
+      "item": "heirloomfields:giant_lettuce"
+     }
+    ]
+   }
+  ]
  },
  "type": "heirloomkitchen:shapeless",
  "easy": true,

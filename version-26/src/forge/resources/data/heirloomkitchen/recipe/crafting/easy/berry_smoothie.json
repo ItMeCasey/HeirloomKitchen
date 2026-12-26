@@ -1,6 +1,28 @@
 {
  "forge:condition": {
-  "type": "heirloomkitchen:easy_recipes"
+  "type": "forge:and",
+  "values": [
+   {
+    "type": "heirloomkitchen:easy_recipes"
+   },
+   {
+    "type": "forge:item_exists",
+    "item": "heirloomfields:blueberry"
+   },
+   {
+    "type": "forge:or",
+    "values": [
+     {
+      "type": "forge:item_exists",
+      "item": "heirloomfields:strawberry"
+     },
+     {
+      "type": "forge:item_exists",
+      "item": "heirloomfields:pineberry"
+     }
+    ]
+   }
+  ]
  },
  "type": "heirloomkitchen:shapeless",
  "easy": true,

@@ -1,7 +1,16 @@
 {
  "forge:condition": {
-  "type": "forge:item_exists",
-  "item": "heirloomfields:rice"
+  "type": "forge:and",
+  "values": [
+   {
+    "type": "forge:item_exists",
+    "item": "heirloomfields:beans"
+   },
+   {
+    "type": "forge:item_exists",
+    "item": "heirloomfields:rice"
+   }
+  ]
  },
  "type": "heirloomkitchen:shapeless",
  "easy": false,

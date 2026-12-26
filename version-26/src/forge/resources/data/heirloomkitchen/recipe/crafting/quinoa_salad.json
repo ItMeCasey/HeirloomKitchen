@@ -3,6 +3,10 @@
   "type": "forge:and",
   "values": [
    {
+    "type": "forge:item_exists",
+    "item": "heirloomfields:cucumber"
+   },
+   {
     "type": "forge:or",
     "values": [
      {
