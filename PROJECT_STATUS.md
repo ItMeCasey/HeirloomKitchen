@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
-Updated: 2026-12-24
-Summary: Every loader and version from 1.20.1 to 26.x is built and passes the self test; the new builds are not pushed, not seen on a real client and not released.
+Updated: 2026-12-25
+Summary: 2026.12.3 is released for every loader and version; the independent code review and a playtest are still to do.
 Spend: none
 
 ## Artwork
@@ -48,7 +48,7 @@ Spend: none
 - [x] Forge and Fabric builds on Barely Core 2026.12.30, the two Core workarounds removed (w:1)
 - [x] 1.21.1 and 1.20.1 on NeoForge, Forge and Fabric (w:5)
 - [~] Recipe viewers, Jade, SMWTI and scripting on 1.20.1 and 1.21.1: compiled, server side run; viewer pages not seen in game (w:3)
-- [ ] Ports released (w:2)
+- [x] Ports released in 2026.12.3: GitHub (Latest), our Maven, CurseForge uploads (waiting for approval) (w:2)
 
 ## Testing and release
 - [x] Shared CI installed and green (w:1)
