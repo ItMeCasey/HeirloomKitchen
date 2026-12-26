@@ -1,7 +1,16 @@
 {
  "forge:condition": {
-  "type": "forge:item_exists",
-  "item": "heirloomorchards:shelled_walnut"
+  "type": "forge:and",
+  "values": [
+   {
+    "type": "forge:item_exists",
+    "item": "heirloomfields:grape"
+   },
+   {
+    "type": "forge:item_exists",
+    "item": "heirloomorchards:shelled_walnut"
+   }
+  ]
  },
  "type": "heirloomkitchen:shapeless",
  "easy": false,

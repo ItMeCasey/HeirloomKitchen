@@ -1,6 +1,15 @@
 {
  "forge:condition": {
-  "type": "heirloomkitchen:easy_recipes"
+  "type": "forge:and",
+  "values": [
+   {
+    "type": "heirloomkitchen:easy_recipes"
+   },
+   {
+    "type": "forge:item_exists",
+    "item": "heirloomfields:pepper"
+   }
+  ]
  },
  "type": "heirloomkitchen:shapeless",
  "easy": true,

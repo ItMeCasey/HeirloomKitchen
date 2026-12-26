@@ -1,7 +1,16 @@
 {
  "forge:condition": {
-  "type": "forge:item_exists",
-  "item": "heirloomorchards:lemon"
+  "type": "forge:and",
+  "values": [
+   {
+    "type": "forge:item_exists",
+    "item": "heirloomorchards:lemon"
+   },
+   {
+    "type": "forge:item_exists",
+    "item": "heirloomfields:raspberry"
+   }
+  ]
  },
  "type": "heirloomkitchen:shapeless",
  "easy": false,

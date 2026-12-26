@@ -46,6 +46,7 @@ public final class StationRenderer implements BlockEntityRenderer<KitchenBlockEn
         Station station;
         Direction facing = Direction.NORTH;
         TextureAtlasSprite tool;
+        TextureAtlasSprite whisk;
         String toolName = "";
         float stroke = -1.0F;
         float toolBack;
@@ -73,6 +74,7 @@ public final class StationRenderer implements BlockEntityRenderer<KitchenBlockEn
         state.facing = block.getBlockState().hasProperty(StationBlock.FACING)
                 ? block.getBlockState().getValue(StationBlock.FACING) : Direction.NORTH;
         state.tool = null;
+        state.whisk = null;
         state.toolName = "";
         state.stroke = -1.0F;
         state.toolBack = 0.0F;
@@ -97,6 +99,9 @@ public final class StationRenderer implements BlockEntityRenderer<KitchenBlockEn
             float age = block.getLevel().getGameTime() - block.lastStroke() + partialTicks;
             if (block.lastStroke() > 0 && age >= 0 && age < STROKE_TICKS) {
                 state.stroke = age / STROKE_TICKS;
+                if (state.toolName.equals("mixing_bowl")) {
+                    state.whisk = icon(new ItemStack(com.itmecasey.heirloomkitchen.Content.item("whisk")), block);
+                }
             }
         } else if (state.station == Station.SPICE_RACK) {
             for (int i = 0; i < state.station.storage; i++) {
@@ -173,8 +178,7 @@ public final class StationRenderer implements BlockEntityRenderer<KitchenBlockEn
         }
         if (whisking) {
             double turn = state.stroke * Math.PI * 4;
-            TextureAtlasSprite whisk = icon(new ItemStack(com.itmecasey.heirloomkitchen.Content.item("whisk")), null);
-            standing(state, pose, collector, whisk, (float) Math.cos(turn) * 0.1F, 1.08F, (float) Math.sin(turn) * 0.1F, 0.5F, true);
+            standing(state, pose, collector, state.whisk, (float) Math.cos(turn) * 0.1F, 1.08F, (float) Math.sin(turn) * 0.1F, 0.5F, true);
         }
         // three shelves of three jars on the front of the rack
         for (int i = 0; i < state.jars.size(); i++) {
